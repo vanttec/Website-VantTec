@@ -24,7 +24,7 @@ const Footer = () => {
                     <div className="flex flex-row flex-wrap justify-center gap-1 md:gap-2">
                         {socialLinks.map(({ name, href, icon }) => (
                             <a key={name} href={href} target='_blank' rel='noopener noreferrer' aria-label={`VantTec on ${name}`} className='inline-flex items-center justify-center min-w-11 min-h-11'>
-                                <FontAwesomeIcon icon={icon} size='2x' />
+                                <FontAwesomeIcon icon={icon} size='2x' aria-hidden='true' />
                             </a>
                         ))}
                     </div>
