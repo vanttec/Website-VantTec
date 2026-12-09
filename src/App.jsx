@@ -8,7 +8,7 @@ import SDVProject from "./projectsPage/SDVProject";
 // Route /#/uuv (UUVPage) is the active submarine entry point.
 import ContactUs from "./components/homePage/ContactUs";
 import FooterCIMA from "./components/cimaPage/FooterCIMA";
-import Hero from "./components/homePage/Hero";
+import HomeTop from "./components/homePage/HomeTop";
 import Projects from "./components/homePage/Projects";
 import WhatDrivesUs from './components/homePage/WhatDrivesUs';
 
@@ -44,7 +44,7 @@ const App = () => {
             <div>
               
               <Navbar />
-              <Hero />
+              <HomeTop />
               <Projects />
               <About />
               <WhatDrivesUs />

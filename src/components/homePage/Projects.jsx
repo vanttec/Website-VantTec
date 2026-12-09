@@ -1,8 +1,40 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { boat, submarine, sdv, swarm, uav } from "../../assets";
+import { boat, submarine, sdv, swarm, uav, humanoid } from "../../assets";
+
+// Frosty-blue accent used by the "new project" highlight (border, glow, label)
+const FROSTY_BORDER = "1.5px solid #7fd4ff";
+const FROSTY_GLOW =
+  "0 0 0 5px rgba(127,212,255,0.10), 0 0 90px rgba(127,212,255,0.20)";
+// Dark panel with a blue radial glow, sits behind the cut-out robot so it reads
+// as its own tile inside the card (matches the design reference).
+const PANEL_BG =
+  "radial-gradient(circle at 50% 36%, #2f6fd0 0%, #1d4a94 26%, #0e2a60 55%, #071530 100%)";
+const PANEL_RING = "inset 0 0 0 1px rgba(127,212,255,0.18)";
+
+const labelStyle = {
+  margin: 0,
+  fontFamily: "'Urbanist', sans-serif",
+  fontWeight: 700,
+  fontSize: "14px",
+  lineHeight: "20px",
+  letterSpacing: "1.4px",
+  textTransform: "uppercase",
+  color: "#9fe0ff",
+};
 
 const projects = [
+  {
+    img: humanoid,
+    title: "Humanoid Robot",
+    subtitle: null,
+    label: "New project",
+    highlight: true,
+    imgPosition: "50% 22%",
+    desc: "AI has learned to write, see, and speak. We're teaching it to move. Our humanoid is where intelligence meets the physical world: we train models in simulation, then bring them into a real body that has to balance, react, and act on its own. Code you can watch walk. Trained. Embodied. Real.",
+    page: null,
+    showButton: false,
+  },
   {
     img: boat,
     title: "USV",
@@ -54,6 +86,11 @@ const ProjectCard = ({ project, index }) => {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="relative rounded-[30px] overflow-hidden w-full"
+      style={
+        project.highlight
+          ? { border: FROSTY_BORDER, boxShadow: FROSTY_GLOW }
+          : undefined
+      }
     >
       {/* Watermark background */}
       <div
@@ -67,14 +104,36 @@ const ProjectCard = ({ project, index }) => {
 
       {/* Mobile layout — image on top full width, text below */}
       <div className="relative z-10 flex flex-col md:hidden">
-        <div className="w-full h-[240px] overflow-hidden rounded-t-[30px]">
-          <img
-            src={project.img}
-            alt={project.title}
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {project.highlight ? (
+          // Square glow tile, inset from the card edges
+          <div className="p-6 pb-0">
+            <div
+              className="w-full aspect-square rounded-2xl overflow-hidden"
+              style={{ background: PANEL_BG, boxShadow: PANEL_RING }}
+            >
+              <img
+                src={project.img}
+                alt={project.title}
+                className="w-full h-full object-cover"
+                style={
+                  project.imgPosition
+                    ? { objectPosition: project.imgPosition }
+                    : undefined
+                }
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="w-full h-[240px] overflow-hidden rounded-t-[30px]">
+            <img
+              src={project.img}
+              alt={project.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
         <div className="flex flex-col gap-3 p-6">
+          {project.label && <p style={labelStyle}>{project.label}</p>}
           <div>
             <h2
               className="text-white font-bold text-4xl leading-none"
@@ -116,16 +175,29 @@ const ProjectCard = ({ project, index }) => {
       {/* Desktop layout — square image left, text right */}
       <div className="relative z-10 hidden md:flex flex-row md:aspect-video items-center">
         <div className="flex-shrink-0 p-10 flex items-center justify-center">
-          <div className="w-[420px] h-[420px] rounded-2xl overflow-hidden">
+          <div
+            className="w-[420px] h-[420px] rounded-2xl overflow-hidden"
+            style={
+              project.highlight
+                ? { background: PANEL_BG, boxShadow: PANEL_RING }
+                : undefined
+            }
+          >
             <img
               src={project.img}
               alt={project.title}
               className="w-full h-full object-cover"
+              style={
+                project.imgPosition
+                  ? { objectPosition: project.imgPosition }
+                  : undefined
+              }
             />
           </div>
         </div>
 
         <div className="flex flex-col justify-center gap-4 p-10 flex-1">
+          {project.label && <p style={labelStyle}>{project.label}</p>}
           <div>
             <h2
               className="text-white font-bold text-5xl lg:text-6xl leading-none"
@@ -183,7 +255,7 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-12 md:mb-16 text-center"
+          className="mb-20 md:mb-28 text-center"
         >
           <h2
             className="text-white font-extrabold uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none mb-6"
@@ -197,9 +269,9 @@ const Projects = () => {
           >
             Autonomous systems are reshaping industries from logistics to defense
             to exploration. At VantTEC, we&apos;re not waiting to graduate to make
-            an impact,{" "}
-            <span className="text-white font-semibold italic">
-              we&apos;re doing it now, one vehicle at a time.
+            an impact,
+            <span className="block text-white font-semibold italic">
+              we&apos;re doing it now, one project at a time.
             </span>
           </p>
         </motion.div>

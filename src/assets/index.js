@@ -34,8 +34,10 @@ import Paper10 from "./Paper10.png";
 import Paper11 from "./Paper11.png";
 import Paper12 from "./Paper12.png";
 import heroCollage from "./hero_collage.png";
+import heroCollageV2 from "./hero_collage_v2.png";
 import swarm from "./swarm.png";
 import uav from "./uav.png";
+import humanoid from "./humanoid.png";
 
 // USV Boat page assets
 import boat_backdrop1 from "./boat_backdrop1.png";
@@ -115,8 +117,10 @@ export {
   always_sunny,
   meca_labs,
   heroCollage,
+  heroCollageV2,
   swarm,
   uav,
+  humanoid,
   vanttecarrow,
   papers1,
   papers2,
