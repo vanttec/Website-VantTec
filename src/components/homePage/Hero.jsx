@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { heroCollage } from "../../assets";
+import { heroCollageV2 } from "../../assets";
 
 const Hero = () => {
   const [visible, setVisible] = useState(false);
@@ -49,7 +49,7 @@ const Hero = () => {
         }`}
       >
         <img
-          src={heroCollage}
+          src={heroCollageV2}
           alt="VANTTEC — Navigating the Future"
           className="w-full h-auto object-contain"
           style={{ mixBlendMode: "screen" }}
