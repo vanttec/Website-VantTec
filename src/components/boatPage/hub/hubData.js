@@ -8,7 +8,7 @@ export const timeline = [
   {
     year: 2017,
     vehicle: "MTM Definity First",
-    report: { label: "Download 2017 paper (PDF)", url: `${base}/2019/10/TecMonterrey_RB17_Paper.pdf` },
+    report: { label: "Download 2017 report (PDF)", url: `${base}/2019/10/TecMonterrey_RB17_Paper.pdf` },
     events: [
       {
         title: "RoboBoat 2017",

@@ -15,7 +15,7 @@ const HeroUSV = () => (
             </div>
 
             {/* Text Content */}
-            <div className="relative z-10 max-w-7xl mx-48 pt-28">
+            <div className="relative z-10 max-w-7xl mx-6 md:mx-48 pt-28">
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white text-left">
                     Introducing our<br />unmanned surface vehicle
                 </h1>

@@ -1,12 +1,26 @@
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BoatMark, EventBlock, ReportLink } from "./HubParts";
 import { eras, timeline } from "./hubData";
+import { prefersReducedMotion } from "./useHubMotion";
 
 // Direction B: one instrument panel, one year at a time. The section keeps the
 // same height for every year, and takes about one screen instead of many.
+// The year picker is the Course's wake line turned on its side: the boat sails
+// along it, left to right, through one buoy gate per season.
 
 const SWIPE_MIN_PX = 44;
+
+const WAVE_AMPLITUDE = 5;
+const WAVE_LENGTH = 120; // matches the width of the wave tile in hub.css
+const LANE_Y = 24; // vertical centre of the wake line inside the rail
+const EASE_MS = 120; // lower feels tighter, higher feels floatier
+const TAU = Math.PI * 2;
+
+const waveY = (x) => WAVE_AMPLITUDE * Math.sin((TAU * x) / WAVE_LENGTH);
+// Heading right, so a rising slope (y grows downwards) turns the bow clockwise.
+const waveYaw = (x) =>
+  Math.atan(((WAVE_AMPLITUDE * TAU) / WAVE_LENGTH) * Math.cos((TAU * x) / WAVE_LENGTH)) * (180 / Math.PI);
 
 const eraOf = (year) => eras.find(({ entries }) => entries.some((e) => e.year === year));
 
@@ -37,6 +51,65 @@ const LogbookHub = () => {
   const [index, setIndex] = useState(count - 1);
   const tabRefs = useRef([]);
   const touch = useRef(null);
+  const rulerRef = useRef(null);
+  const coverRef = useRef(null);
+  const boatRef = useRef(null);
+  const indexRef = useRef(index);
+  indexRef.current = index;
+  const sail = useRef({ width: 0, x: null, raf: 0 });
+
+  const gateX = (i) => ((i + 0.5) * sail.current.width) / count;
+
+  // Boat and cover are written straight to the DOM, so a sail never re-renders.
+  const paint = (x) => {
+    coverRef.current.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    boatRef.current.style.transform =
+      `translate3d(${x.toFixed(2)}px, ${(LANE_Y + waveY(x)).toFixed(2)}px, 0) rotate(${(waveYaw(x) - 90).toFixed(2)}deg)`;
+  };
+
+  // Measure once up front, then only when the ruler changes size.
+  useLayoutEffect(() => {
+    const ruler = rulerRef.current;
+    const s = sail.current;
+    const measure = () => {
+      s.width = ruler.clientWidth;
+      tabRefs.current.forEach((el, i) => {
+        el.style.setProperty("--gate-y", `${waveY(gateX(i)).toFixed(2)}px`);
+      });
+      s.x = gateX(indexRef.current);
+      paint(s.x);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(ruler);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Sail to the chosen season with exponential smoothing: identical at 60Hz and 120Hz.
+  useEffect(() => {
+    const s = sail.current;
+    cancelAnimationFrame(s.raf);
+    const target = gateX(index);
+    if (prefersReducedMotion() || s.x === null) {
+      s.x = target;
+      paint(target);
+      return undefined;
+    }
+    let last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      const goal = gateX(indexRef.current);
+      s.x += (goal - s.x) * (1 - Math.exp(-dt / EASE_MS));
+      if (Math.abs(goal - s.x) < 0.25) s.x = goal;
+      paint(s.x);
+      if (s.x !== goal) s.raf = requestAnimationFrame(step);
+    };
+    s.raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(s.raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
 
   const select = (next, moveFocus = false) => {
     const bounded = Math.min(count - 1, Math.max(0, next));
@@ -64,16 +137,23 @@ const LogbookHub = () => {
     }
   };
 
-  const positionOf = (i) => {
-    if (i === index) return "active";
-    return i < index ? "before" : "after";
+  const positionOf = (i, before = "before", active = "active", after = "after") => {
+    if (i === index) return active;
+    return i < index ? before : after;
   };
 
   return (
     <div className="log" style={{ "--i": index, "--n": count }} data-reveal>
-      <div className="log-ruler" role="tablist" aria-label="Season" onKeyDown={onTabKey}>
-        <span className="log-track" aria-hidden="true"><span className="log-track-fill" /></span>
-        <span className="log-marker" aria-hidden="true"><BoatMark className="log-marker-boat" /></span>
+      <div ref={rulerRef} className="log-ruler" role="tablist" aria-label="Season" onKeyDown={onTabKey}>
+        <div className="log-rail" aria-hidden="true">
+          <div className="log-lane">
+            <div ref={coverRef} className="log-lane-cover" />
+          </div>
+          <div ref={boatRef} className="log-boat">
+            <span className="log-boat-halo" />
+            <BoatMark className="log-boat-mark" />
+          </div>
+        </div>
         {timeline.map(({ year }, i) => (
           <button
             key={year}
@@ -86,8 +166,13 @@ const LogbookHub = () => {
             aria-label={String(year)}
             tabIndex={i === index ? 0 : -1}
             className="log-tab"
+            data-state={positionOf(i, "passed", "current", "ahead")}
             onClick={() => select(i)}
           >
+            <span className="log-gate" aria-hidden="true">
+              <i className="log-buoy log-buoy-port" />
+              <i className="log-buoy log-buoy-star" />
+            </span>
             <span className="log-tab-short" aria-hidden="true">’{String(year).slice(2)}</span>
             <span className="log-tab-full" aria-hidden="true">{year}</span>
           </button>
