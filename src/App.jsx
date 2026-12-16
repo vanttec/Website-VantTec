@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import { About, Navbar, Research, Awards, Sponsors, Footer } from "./components";
 import BoatProject from "./projectsPage/BoatProject";
+import USVPerception from "./projectsPage/USVPerception";
 import DroneProject from "./projectsPage/DroneProject";
 import SDVProject from "./projectsPage/SDVProject";
 // SubmarineProject is kept in projectsPage/ for future reuse but is not routed here.
@@ -61,6 +62,16 @@ const App = () => {
             <div>
               <Navbar />
               <BoatProject />
+              <Footer />
+            </div>
+          }
+        />
+        <Route
+          path="/Boat/perception"
+          element={
+            <div>
+              <Navbar />
+              <USVPerception />
               <Footer />
             </div>
           }

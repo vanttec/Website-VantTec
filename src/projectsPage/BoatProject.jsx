@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Carousel from '../components/shared/Carousel';
 import {home_aboutus_images, tabsDataBoat} from "../constants/index.js";
 import HeroUSV from '../components/boatPage/HeroUSV.jsx';
@@ -47,6 +48,14 @@ const BoatProject = () => {
   return (
      <div className="min-h-screen bg-black text-white">
         <HeroUSV />
+        <div className="flex justify-center py-12">
+          <Link
+            to="/Boat/perception"
+            className="px-8 py-3 rounded-full bg-[#0165C5] text-white text-lg font-semibold hover:bg-[#0150a0] transition-colors"
+          >
+            Perception
+          </Link>
+        </div>
         <TeamUSV />
         <SponsorsUSV />
   </div>
