@@ -3,6 +3,7 @@ import Reveal from "./Reveal";
 import CameraView from "./CameraView";
 import { RememberArt, PlanArt } from "./illustrations";
 import { pipeline } from "./content";
+import { EYEBROW, HEADING_FONT } from "./theme";
 
 const Visual = ({ id }) => {
   if (id === "remember") return <RememberArt />;
@@ -12,13 +13,13 @@ const Visual = ({ id }) => {
 
 // Frame around each visual, with the node and topic of the stage.
 const Panel = ({ stage }) => (
-  <figure className="overflow-hidden rounded-xl border border-white/10 bg-[#0A1640] shadow-2xl shadow-black/40">
+  <figure className="overflow-hidden rounded-xl border border-[#E5E8EF]/10 bg-[#01072E] shadow-2xl shadow-black/40">
     <Visual id={stage.id} />
-    <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 px-4 py-3 font-mono text-xs">
-      <span className="text-white/50">node</span>
-      <span className="text-[#9FD8FF]">{stage.node}</span>
-      <span className="text-white/50">→</span>
-      <span className="text-[#2FD6A3]">{stage.topic}</span>
+    <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#E5E8EF]/10 px-4 py-3 font-mono text-xs">
+      <span className="text-[#E5E8EF]/60">node</span>
+      <span className="text-[#E5E8EF]">{stage.node}</span>
+      <span className="text-[#E5E8EF]/60">→</span>
+      <span className="text-[#CCEAFF]">{stage.topic}</span>
     </figcaption>
   </figure>
 );
@@ -43,12 +44,12 @@ const Pipeline = () => {
 
   const stages = pipeline.stages;
   return (
-    <section className="bg-[#020B2D] py-32 text-white">
+    <section className="bg-[#01072E] py-32 text-[#FEFEFE]">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <Reveal className="max-w-2xl">
-          <p className="font-mono text-sm uppercase tracking-[0.25em] text-[#5BC8FF]">{pipeline.eyebrow}</p>
+          <p className={EYEBROW}>{pipeline.eyebrow}</p>
           <h2 className="mt-4 text-4xl font-bold md:text-5xl">{pipeline.title}</h2>
-          <p className="mt-6 text-lg leading-relaxed text-white/70">{pipeline.text}</p>
+          <p className="mt-6 text-lg leading-relaxed text-[#E5E8EF]">{pipeline.text}</p>
         </Reveal>
 
         <div className="mt-20 md:grid md:grid-cols-12 md:gap-12">
@@ -69,7 +70,7 @@ const Pipeline = () => {
               </div>
               <ol className="mt-6 flex gap-2" aria-hidden="true">
                 {stages.map((s, i) => (
-                  <li key={s.id} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${i <= active ? "bg-[#5BC8FF]" : "bg-white/15"}`} />
+                  <li key={s.id} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${i <= active ? "bg-[#0165C5]" : "bg-[#E5E8EF]/15"}`} />
                 ))}
               </ol>
             </div>
@@ -84,9 +85,9 @@ const Pipeline = () => {
                 data-index={i}
                 className={`flex flex-col justify-center py-12 transition-opacity duration-300 md:min-h-[75vh] md:py-0 ${i === active ? "md:opacity-100" : "md:opacity-35"}`}
               >
-                <p className="font-mono text-sm text-[#5BC8FF]">{s.step}</p>
+                <p className={`${HEADING_FONT} text-sm font-bold text-[#CCEAFF]`}>{s.step}</p>
                 <h3 className="mt-3 text-3xl font-bold leading-tight">{s.title}</h3>
-                <p className="mt-5 leading-relaxed text-white/75">{s.text}</p>
+                <p className="mt-5 leading-relaxed text-[#E5E8EF]">{s.text}</p>
                 <div className="mt-8 md:hidden">
                   <Panel stage={s} />
                 </div>

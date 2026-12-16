@@ -70,7 +70,8 @@ const App = () => {
           path="/Boat/perception"
           element={
             <div>
-              <Navbar />
+              {/* The hero of this page is white, so the navbar needs a solid dark background. */}
+              <Navbar background="bg-[#01072E]/90 backdrop-blur-md border-white/10 px-6" />
               <USVPerception />
               <Footer />
             </div>

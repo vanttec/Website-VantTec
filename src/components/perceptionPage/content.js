@@ -7,6 +7,7 @@ export const CALIBRATION_DOCS_URL =
   "https://vanttec-documentation.readthedocs.io/en/latest/usv/usv_software/usv_software_perception/usv_software_perception_lidar_camera_calibration.html";
 
 export const hero = {
+  name: "V-TEC S-IV",
   eyebrow: "VantTec USV · Perception",
   title: "How our boat sees the water",
   text: "A camera, a 16-channel LiDAR, and a neural network on an NVIDIA Jetson. Together they turn a lake full of buoys into a map that the boat can plan on, many times each second.",

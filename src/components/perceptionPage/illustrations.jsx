@@ -4,9 +4,9 @@ const useSvgId = () => `m${useId().replace(/:/g, "")}`;
 
 // Top-down SVG maps for the pipeline stages "remember" and "decide". viewBox 0 0 640 400.
 
+// VantTEC design system: Principal and Neutral. See theme.js.
 const BLUE = "#0165C5";
-const TEAL = "#2FD6A3";
-const CYAN = "#5BC8FF";
+const NEUTRAL = "#CCEAFF";
 const BUOY = {
   red: "#E5484D",
   green: "#30C77B",
@@ -18,10 +18,10 @@ const BUOY = {
 // Top-down catamaran, pointing to +x.
 export const BoatGlyph = ({ x = 0, y = 0, rotate = 0, scale = 1 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}>
-    <path d="M-30 -17 H16 Q32 -17 35 -11.5 Q32 -6 16 -6 H-30 Z" fill="#1B2458" stroke="#9FB3FF" strokeWidth="1.5" />
-    <path d="M-30 6 H16 Q32 6 35 11.5 Q32 17 16 17 H-30 Z" fill="#1B2458" stroke="#9FB3FF" strokeWidth="1.5" />
-    <rect x="-23" y="-10" width="34" height="20" rx="4" fill="#26306E" stroke="#9FB3FF" strokeWidth="1.5" />
-    <circle cx="3" cy="0" r="4.5" fill={BLUE} stroke="#9FB3FF" strokeWidth="1" />
+    <path d="M-30 -17 H16 Q32 -17 35 -11.5 Q32 -6 16 -6 H-30 Z" fill="#23447F" stroke="#CCEAFF" strokeWidth="1.5" />
+    <path d="M-30 6 H16 Q32 6 35 11.5 Q32 17 16 17 H-30 Z" fill="#23447F" stroke="#CCEAFF" strokeWidth="1.5" />
+    <rect x="-23" y="-10" width="34" height="20" rx="4" fill="#1042A2" stroke="#CCEAFF" strokeWidth="1.5" />
+    <circle cx="3" cy="0" r="4.5" fill={BLUE} stroke="#CCEAFF" strokeWidth="1" />
   </g>
 );
 
@@ -29,10 +29,10 @@ const MapBase = ({ id }) => (
   <>
     <defs>
       <pattern id={id} width="32" height="32" patternUnits="userSpaceOnUse">
-        <path d="M32 0H0V32" fill="none" stroke="#1A2558" strokeWidth="1" />
+        <path d="M32 0H0V32" fill="none" stroke="#23447F" strokeWidth="1" />
       </pattern>
     </defs>
-    <rect width="640" height="400" fill="#0B1030" />
+    <rect width="640" height="400" fill="#01072E" />
     <rect width="640" height="400" fill={`url(#${id})`} />
   </>
 );
@@ -60,14 +60,14 @@ export const RememberArt = () => {
           <circle key={k} cx={b.x + k * 6} cy={b.y + k * 4} r="5" fill={b.c} opacity={0.12 * (4 - k)} />
         ))}
         <circle cx={b.x} cy={b.y} r="9" fill={b.c} stroke={b.c === BUOY.black ? "#8A8FA8" : "none"} />
-        <circle cx={b.x} cy={b.y} r="20" fill="none" stroke={TEAL} strokeOpacity="0.7" strokeDasharray="3 4" />
-        <text x={b.x + 26} y={b.y + 4} fontFamily="ui-monospace, monospace" fontSize="11" fill="#C9D3FF">
+        <circle cx={b.x} cy={b.y} r="20" fill="none" stroke={NEUTRAL} strokeOpacity="0.7" strokeDasharray="3 4" />
+        <text x={b.x + 26} y={b.y + 4} fontFamily="ui-monospace, monospace" fontSize="11" fill="#E5E8EF">
           id {b.id}
         </text>
       </g>
     ))}
-    <g transform="translate(470 310)" fontFamily="ui-monospace, monospace" fontSize="11" fill="#C9D3FF">
-      <rect x="-14" y="-24" width="170" height="72" rx="6" fill="#121A48" stroke="#26306E" />
+    <g transform="translate(470 310)" fontFamily="ui-monospace, monospace" fontSize="11" fill="#E5E8EF">
+      <rect x="-14" y="-24" width="170" height="72" rx="6" fill="#01072E" stroke="#1042A2" />
       <text x="0" y="-6">id 1 · color vote</text>
       <rect x="0" y="6" width="110" height="8" rx="2" fill={BUOY.red} />
       <text x="118" y="14">12</text>
@@ -89,20 +89,20 @@ export const PlanArt = () => {
     <defs>
       <linearGradient id={`${uid}-path`} x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stopColor={BLUE} />
-        <stop offset="1" stopColor={TEAL} />
+        <stop offset="1" stopColor={NEUTRAL} />
       </linearGradient>
     </defs>
     {/* Cells the A* search explored */}
     {Array.from({ length: 24 }).map((_, i) => (
-      <rect key={i} x={224 + ((i * 3) % 4) * 32} y={340 - Math.floor(i / 2) * 26} width="32" height="26" fill={CYAN} fillOpacity="0.07" />
+      <rect key={i} x={224 + ((i * 3) % 4) * 32} y={340 - Math.floor(i / 2) * 26} width="32" height="26" fill={NEUTRAL} fillOpacity="0.07" />
     ))}
     {/* Safety margins around obstacles */}
     {MAP.filter((b) => b.id >= 5).map((b) => (
       <circle key={b.id} cx={b.x} cy={b.y} r="34" fill={b.c} fillOpacity="0.12" stroke={b.c === BUOY.black ? "#8A8FA8" : b.c} strokeOpacity="0.5" strokeDasharray="3 4" />
     ))}
-    <line x1="250" y1="110" x2="390" y2="105" stroke="#C9D3FF" strokeOpacity="0.3" strokeDasharray="3 5" />
-    <line x1="280" y1="40" x2="370" y2="36" stroke="#C9D3FF" strokeOpacity="0.3" strokeDasharray="3 5" />
-    <path d={ROUTE} fill="none" stroke="#0B1030" strokeWidth="16" strokeLinecap="round" />
+    <line x1="250" y1="110" x2="390" y2="105" stroke="#E5E8EF" strokeOpacity="0.3" strokeDasharray="3 5" />
+    <line x1="280" y1="40" x2="370" y2="36" stroke="#E5E8EF" strokeOpacity="0.3" strokeDasharray="3 5" />
+    <path d={ROUTE} fill="none" stroke="#01072E" strokeWidth="16" strokeLinecap="round" />
     <path d={ROUTE} fill="none" stroke={`url(#${uid}-path)`} strokeWidth="8" strokeLinecap="round" />
     {MAP.map((b) => (
       <circle key={b.id} cx={b.x} cy={b.y} r="9" fill={b.c} stroke={b.c === BUOY.black ? "#8A8FA8" : "none"} />
