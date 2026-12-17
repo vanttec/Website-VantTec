@@ -8,7 +8,7 @@ const Footer = () => {
         <section
             className="relative w-full bg-cover bg-center"
         >
-            <div className="bg-black/80 flex flex-row justify-between items-center px-10 py-8 text-white">
+            <div className="bg-black/80 flex flex-col gap-8 items-center text-center px-6 py-8 text-white md:flex-row md:justify-between md:gap-6 md:text-left md:px-10">
                 {/* Address */}
                 <div className="text-sm">
                     <p className="font-bold text-base mb-1">Address</p>
@@ -40,7 +40,7 @@ const Footer = () => {
                 </div>
 
                 {/* Tec Logo */}
-                <img src={TecLogo} alt="Tec de Monterrey" className="h-16" />
+                <img src={TecLogo} alt="Tec de Monterrey" className="h-16 w-auto max-w-full object-contain" />
             </div>
         </section>
     );

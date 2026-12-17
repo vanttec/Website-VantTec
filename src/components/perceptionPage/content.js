@@ -8,10 +8,14 @@ export const CALIBRATION_DOCS_URL =
 
 export const hero = {
   name: "V-TEC S-IV",
-  eyebrow: "VantTec USV · Perception",
-  title: "How our boat sees the water",
-  text: "A camera, a 16-channel LiDAR, and a neural network on an NVIDIA Jetson. Together they turn a lake full of buoys into a map that the boat can plan on, many times each second.",
-  topics: ["/bebblebrox/video", "/velodyne_points", "/yolo/detections", "/bebblebrox/objects/yolo", "/obj_list_global"],
+};
+
+// The overview under the hero, beside the team's 2026 RoboBoat video.
+export const overview = {
+  text: "This is how our boat sees the water: a camera, a 16-channel LiDAR, and a neural network on an NVIDIA Jetson. Together they turn a lake full of buoys into a map that the boat can plan on, many times each second.",
+  videoId: "sU8FpylVm00",
+  videoTitle: "Introduction Video 2026 Vanttec - Roboboat 2026",
+  caption: "Watch the video",
 };
 
 export const pipeline = {

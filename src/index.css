@@ -16,6 +16,49 @@
   font-display: swap;
 }
 
+/* VantTec design system fonts, taken from the team's Mediabook. Garet is a
+   Spacetype font under its own license; Glacial Indifference and League
+   Spartan are under the SIL Open Font License. */
+@font-face {
+  font-family: 'Garet';
+  src: url('./assets/fonts/Garet-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Garet';
+  src: url('./assets/fonts/Garet-ExtraBold.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Glacial Indifference';
+  src: url('./assets/fonts/GlacialIndifference-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Glacial Indifference';
+  src: url('./assets/fonts/GlacialIndifference-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'League Spartan';
+  src: url('./assets/fonts/LeagueSpartan-Regular.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

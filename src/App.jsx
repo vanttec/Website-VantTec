@@ -71,7 +71,7 @@ const App = () => {
           element={
             <div>
               {/* The hero of this page is white, so the navbar needs a solid dark background. */}
-              <Navbar background="bg-[#01072E]/90 backdrop-blur-md border-white/10 px-6" />
+              <Navbar solid />
               <USVPerception />
               <Footer />
             </div>
@@ -112,7 +112,7 @@ const App = () => {
           element={
             <div className="bg-[#F8EDE8]">
               <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-                <Navbar background={"bg-primary"} />
+                <Navbar solid />
               </div>
               <HeroCIMA />
               <AboutCIMA />
@@ -131,7 +131,7 @@ const App = () => {
               backgroundAttachment: 'fixed',
               minHeight: '100vh'
             }}>
-              <Navbar background={"bg-slate-900/95"} />
+              <Navbar solid />
               <HeroSMALC />
               <AboutSMALC />
               <TestimonialsSMALC />
