@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useId, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import boatTop from "../../assets/perception/boat-top.webp";
 import LidarCloud from "./LidarCloud";
+import CameraCone from "./CameraCone";
 
 // The boat seen from above, with the LiDAR around it, like the car in the
 // Waymo "multiple dimensions" section. viewBox 0 0 1010 722, the shape of
-// Waymo's stage. For now only the LiDAR is animated: the other sensors show
-// the boat alone, until their animations are made again.
+// Waymo's stage. For now the LiDAR and the camera are animated: the other
+// sensors show the boat alone, until their animations are made again.
 
 const W = 1010;
 const H = 722;
@@ -22,37 +23,103 @@ BOAT.y = H / 2 - BOAT.h / 2;
 // render file, placed on the turned boat.
 const at = (fx, fy) => ({ x: BOAT.x + (1 - fx) * BOAT.w, y: BOAT.y + (1 - fy) * BOAT.h });
 const LIDAR = at(0.58, 0.413);
+// The rays of the camera cone meet at the stern, under the render, so the
+// cone comes out of the bow already about as wide as the boat.
+const CAMERA = at(0, 0.5);
 
-// sensor: "lidar", "camera", "ins", "compute", or "all". With "all" the
-// stage shows the LiDAR with its name to the left of the boat, like the
-// label of Waymo's compilation video.
+// The overview ("all") plays the sensors one after the other, like Waymo's
+// compilation video: the LiDAR, then the camera, then the LiDAR again. Each
+// part lasts until its animation has faded out. Its name slides out of the
+// bow while the part starts, and slides back into the bow before it ends.
+// label: when the name comes out and when it starts to go back in, in s.
+const SEQUENCE = [
+  { id: "lidar", length: 4, label: [0.3, 3.6] },
+  { id: "camera", length: 3.8, label: [0.05, 3.4] },
+];
+
+// The name moves 80 units and fades in 0.35 s. A clip at the bow hides it
+// while it is inside the boat. Its right end rests 36 units from the bow.
+const LABEL = { move: 80, time: 0.35, gap: 36, size: 15 };
+const EASE_OUT = [0.23, 1, 0.32, 1];
+
+// The name of one part of the sequence, for the whole length of the part.
+const SensorLabel = ({ text, part, clip, reduce }) => {
+  const [inAt, outAt] = part.label;
+  const { move, time } = LABEL;
+  const at = (s) => s / part.length;
+  // With reduced motion the name does not move: it stays, and only fades in.
+  const motionProps = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: time } }
+    : {
+        initial: { x: move, opacity: 0 },
+        animate: { x: [move, move, 0, 0, move], opacity: [0, 0, 1, 1, 0] },
+        transition: {
+          duration: part.length,
+          times: [0, at(inAt), at(inAt + time), at(outAt), at(outAt + time)],
+          ease: ["linear", EASE_OUT, "linear", EASE_OUT],
+        },
+      };
+  return (
+    <motion.g clipPath={`url(#${clip})`} {...motionProps}>
+      <text
+        x={BOAT.x - LABEL.gap}
+        y={H / 2}
+        textAnchor="end"
+        dominantBaseline="central"
+        fontSize={LABEL.size}
+        letterSpacing="0.3em"
+        fill="#FEFEFE"
+      >
+        {text.toUpperCase()}
+      </text>
+    </motion.g>
+  );
+};
+
+// sensor: "lidar", "camera", "ins", "compute", or "all". With one sensor the
+// stage shows that sensor alone, with no name.
 const SensorStage = ({ sensor, names, className = "" }) => {
   const reduce = useReducedMotion();
   const ref = useRef(null);
+  const clip = useId().replace(/:/g, "");
   const [onScreen, setOnScreen] = useState(false);
+  const [step, setStep] = useState(0);
 
-  // The LiDAR runs only while the stage is on screen.
+  // The animations run only while the stage is on screen.
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
-  const lidar = sensor === "all" || sensor === "lidar";
+  // The overview starts again from the LiDAR each time it comes back.
+  useEffect(() => setStep(0), [sensor, onScreen]);
+
+  // Move to the next part when this one ends. With reduced motion the
+  // overview stays on the LiDAR.
+  const sequence = sensor === "all" && onScreen && !reduce;
+  useEffect(() => {
+    if (!sequence) return undefined;
+    const part = SEQUENCE[step % SEQUENCE.length];
+    const timer = setTimeout(() => setStep((n) => n + 1), part.length * 1000);
+    return () => clearTimeout(timer);
+  }, [sequence, step]);
+
+  const part = SEQUENCE[sensor === "all" ? step % SEQUENCE.length : 0];
+  const shown = sensor === "all" ? part.id : sensor;
+  // A new key at each step starts the part's animation from the beginning.
+  const key = `${step}-${onScreen}`;
   return (
     <div ref={ref} className={`relative ${className}`} style={{ aspectRatio: `${W} / ${H}` }}>
-      {lidar && <LidarCloud center={LIDAR} playing={onScreen} reduce={reduce} />}
+      {shown === "lidar" && <LidarCloud key={key} center={LIDAR} playing={onScreen} reduce={reduce} />}
+      {shown === "camera" && <CameraCone key={key} apex={CAMERA} playing={onScreen} reduce={reduce} />}
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <clipPath id={clip}>
+          <rect x={0} y={0} width={BOAT.x} height={H} />
+        </clipPath>
+        {sensor === "all" && <SensorLabel key={key} text={names[part.id]} part={part} clip={clip} reduce={reduce} />}
         <image href={boatTop} x={BOAT.x} y={BOAT.y} width={BOAT.w} height={BOAT.h} transform={`rotate(180 ${W / 2} ${H / 2})`} />
       </svg>
-      {sensor === "all" && (
-        <p
-          className="absolute top-1/2 -translate-y-1/2 text-right text-xs uppercase tracking-[0.3em] text-[#FEFEFE] md:text-sm"
-          style={{ right: `${((W - BOAT.x + 36) / W) * 100}%` }}
-        >
-          {names.lidar}
-        </p>
-      )}
     </div>
   );
 };
