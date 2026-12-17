@@ -2,6 +2,7 @@ import React from 'react';
 import Carousel from '../components/shared/Carousel';
 import {home_aboutus_images, tabsDataBoat} from "../constants/index.js";
 import HeroUSV from '../components/boatPage/HeroUSV.jsx';
+import DevTimeline2026 from '../components/boatPage/timeline/DevTimeline2026.jsx';
 import TeamUSV from '../components/boatPage/TeamUSV.jsx';
 import SponsorsUSV from '../components/boatPage/SponsorsUSV.jsx';
 import TabsComponent from '../components/shared/Tabs.jsx';
@@ -47,6 +48,7 @@ const BoatProject = () => {
   return (
      <div className="min-h-screen bg-black text-white">
         <HeroUSV />
+        <DevTimeline2026 />
         <TeamUSV />
         <SponsorsUSV />
   </div>
