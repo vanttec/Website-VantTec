@@ -6,16 +6,69 @@ export const DOCS_URL =
 export const CALIBRATION_DOCS_URL =
   "https://vanttec-documentation.readthedocs.io/en/latest/usv/usv_software/usv_software_perception/usv_software_perception_lidar_camera_calibration.html";
 
+// The overview keeps the /Boat/perception route until the team approves it.
+// Then the overview moves to /Boat, and the perception page moves to
+// /Boat/perception. Until then, the perception page is here.
+export const PERCEPTION_PAGE = "/Boat/perception/details";
+
 export const hero = {
   name: "V-TEC S-IV",
 };
 
-// The overview under the hero, beside the team's 2026 RoboBoat video.
+// The overview under the hero, beside the team's 2026 RoboBoat video. This
+// page is now the overview of the whole boat project, so the text speaks for
+// the whole boat, not only for its vision.
 export const overview = {
-  text: "This is how our boat sees the water: a camera, a 16-channel LiDAR, and a neural network on an NVIDIA Jetson. Together they turn a lake full of buoys into a map that the boat can plan on, many times each second.",
+  text: "The V-TEC S-IV is our autonomous boat. Students at Tec de Monterrey build its hull and its electronics, and write the software that lets it see the buoys, plan a route, and finish each RoboBoat mission with no one at the controls. (TODO)",
   videoId: "sU8FpylVm00",
   videoTitle: "Introduction Video 2026 Vanttec - Roboboat 2026",
   caption: "Watch the video",
+};
+
+// The top of the perception page.
+export const perceptionHeader = {
+  back: { label: "V-TEC S-IV overview", to: "/Boat/perception" },
+  eyebrow: "V-TEC S-IV",
+  title: "Perception",
+  text: "How the boat sees the water: a camera, a 16-channel LiDAR, and a neural network on an NVIDIA Jetson turn a lake full of buoys into a map that the boat can plan on.",
+};
+
+// The perception section of the overview. It follows the layout and the
+// behavior of the "Seeing the road in multiple dimensions" section of the
+// Waymo Driver page, with the boat seen from above in place of the car. The
+// boat has no radar, and the INS takes its place: the INS puts each detection
+// on the global map. One tab per sensor: the tab sets the sensor around the
+// boat, its text, and the wide view of what it sees.
+export const perceptionSection = {
+  title: "Four sensors, one picture of the course.",
+  text: "The LiDAR, the camera, and the INS work with the onboard computer as one system. Together they tell the boat what is around it, how far away each object is, and where the boat itself is, by day or by night.",
+  sensors: [
+    {
+      id: "lidar",
+      name: "LiDAR",
+      text: "A Velodyne VLP-16 spins on the mast and sends laser pulses all around the boat. It measures how long each pulse takes to come back, so every object gets a distance. A LiDAR point has no color, so the LiDAR alone cannot tell a red buoy from a green one.",
+      view: { kind: "camera", stage: "points", alt: "The LiDAR points on the course, with no color and no class" },
+    },
+    {
+      id: "camera",
+      name: "Camera",
+      text: "A Logitech C920 looks ahead of the boat at 1280 × 720. The camera sees the colors and the shapes of the buoys, but a single image cannot tell how far away they are.",
+      view: { kind: "camera", stage: "camera", alt: "The camera image of the course, with buoys and poles" },
+    },
+    {
+      id: "ins",
+      name: "INS",
+      text: "An SBG Ellipse-2D combines two GNSS antennas with an inertial sensor. It gives the position and the heading of the boat many times each second, so every buoy that the boat detects goes to its correct place on the global map.",
+      view: { kind: "map", alt: "The global map of the course, with every buoy at its place" },
+    },
+    {
+      id: "compute",
+      name: "Computer",
+      text: "An NVIDIA Jetson runs a YOLO model on every frame and finds eight classes of buoys and markers. It joins each box with the LiDAR points inside it, so each buoy gets both its class and its distance.",
+      view: { kind: "camera", stage: "range", alt: "The camera image with a box, a class, and a distance on every buoy" },
+    },
+  ],
+  more: { label: "Explore how the boat sees the course", to: PERCEPTION_PAGE },
 };
 
 export const pipeline = {

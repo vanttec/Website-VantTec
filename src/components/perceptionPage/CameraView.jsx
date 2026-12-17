@@ -131,7 +131,7 @@ const LidarPoints = ({ offset = { dx: 0, dy: 0 } }) => {
 };
 
 /**
- * stage: "camera" | "detect" | "range"
+ * stage: "camera" | "detect" | "points" (LiDAR points only) | "range"
  * profile: undefined | "ideal" | "real" | "harsh" (simulator degradation)
  * lidarOffset: shifts the LiDAR points, to show a bad calibration
  */
@@ -161,7 +161,7 @@ const CameraView = ({ stage = "camera", profile, lidarOffset, className = "", ti
           ))}
         </g>
       )}
-      {stage === "range" && <LidarPoints offset={lidarOffset} />}
+      {(stage === "range" || stage === "points") && <LidarPoints offset={lidarOffset} />}
       {showBoxes &&
         OBJECTS.map((o, i) =>
           missed.includes(o.id) ? null : <Detection key={o.id} o={o} i={i} jitter={jitter} showRange={stage === "range" && !lidarOffset} />

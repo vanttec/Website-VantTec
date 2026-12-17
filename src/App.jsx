@@ -2,7 +2,9 @@ import { Routes, Route } from "react-router-dom";
 
 import { About, Navbar, Research, Awards, Sponsors, Footer } from "./components";
 import BoatProject from "./projectsPage/BoatProject";
+import USVOverview from "./projectsPage/USVOverview";
 import USVPerception from "./projectsPage/USVPerception";
+import { PERCEPTION_PAGE } from "./components/perceptionPage/content";
 import DroneProject from "./projectsPage/DroneProject";
 import SDVProject from "./projectsPage/SDVProject";
 // SubmarineProject is kept in projectsPage/ for future reuse but is not routed here.
@@ -71,6 +73,16 @@ const App = () => {
           element={
             <div>
               {/* The hero of this page is white, so the navbar needs a solid dark background. */}
+              <Navbar solid />
+              <USVOverview />
+              <Footer />
+            </div>
+          }
+        />
+        <Route
+          path={PERCEPTION_PAGE}
+          element={
+            <div>
               <Navbar solid />
               <USVPerception />
               <Footer />
