@@ -6,7 +6,7 @@ import { EYEBROW } from "./theme";
 // The top of the perception page: a link back to the overview, the system
 // name, and one sentence on what the page follows.
 const PerceptionHeader = () => (
-  <header className="bg-[#01072E] pt-36 text-[#FEFEFE] md:pt-44">
+  <header className="bg-[#1F233B] pt-36 text-[#FEFEFE] md:pt-44">
     <div className="mx-auto max-w-6xl px-6 md:px-12">
       <Link
         to={perceptionHeader.back.to}

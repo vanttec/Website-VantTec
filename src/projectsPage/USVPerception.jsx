@@ -16,7 +16,7 @@ const USVPerception = () => {
   }, []);
 
   return (
-    <div className={`bg-[#01072E] ${PAGE_FONTS}`} style={fontVars(DEFAULT_FONTS)}>
+    <div className={`bg-[#1F233B] ${PAGE_FONTS}`} style={fontVars(DEFAULT_FONTS)}>
       <PerceptionHeader />
       <Pipeline />
       <Classes />

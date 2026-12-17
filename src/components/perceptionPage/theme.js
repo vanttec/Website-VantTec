@@ -1,6 +1,10 @@
 // VantTEC design system on the perception page. The colors and fonts follow
 // smalcPage/shared/designSystem.js:
-//   Dark #01072E: page background.
+//   Page background #1F233B: Dark #01072E made lighter and less saturated,
+//   and turned a little toward the VantTEC violet (OKLCH 0.265 0.045 275),
+//   like the muted navy of the Waymo page. Blue dots and white text stand
+//   out on it more than on a saturated navy.
+//   Dark #01072E: cards and frames inside the page.
 //   Principal #0165C5: accents, active states, the path behind the boat.
 //   Intern #23447F and Light #1042A2: panels, cards, map details.
 //   Neutral #CCEAFF: accent text, detections, the path ahead of the boat.

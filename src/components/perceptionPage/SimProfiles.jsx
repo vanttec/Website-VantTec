@@ -7,7 +7,7 @@ const SimProfiles = () => {
   const [id, setId] = useState("real");
   const profile = simulation.profiles.find((p) => p.id === id);
   return (
-    <section className="bg-[#01072E] py-32 text-[#FEFEFE]">
+    <section className="bg-[#1F233B] py-32 text-[#FEFEFE]">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <Reveal className="grid gap-8 md:grid-cols-2">
           <h2 className="text-4xl font-bold md:text-5xl">{simulation.title}</h2>

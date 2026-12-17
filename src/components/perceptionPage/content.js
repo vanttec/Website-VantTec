@@ -40,8 +40,8 @@ export const perceptionHeader = {
 // on the global map. One tab per sensor: the tab sets the sensor around the
 // boat, its text, and the wide view of what it sees.
 export const perceptionSection = {
-  title: "Four sensors, one picture of the course.",
-  text: "The LiDAR, the camera, and the INS work with the onboard computer as one system. Together they tell the boat what is around it, how far away each object is, and where the boat itself is, by day or by night.",
+  title: "Four sensors, one picture of the course. (TODO)",
+  text: "The LiDAR, the camera, and the INS work with the onboard computer as one system. Together they tell the boat what is around it, how far away each object is, and where the boat itself is, by day or by night. (TODO)",
   sensors: [
     {
       id: "lidar",
@@ -68,7 +68,7 @@ export const perceptionSection = {
       view: { kind: "camera", stage: "range", alt: "The camera image with a box, a class, and a distance on every buoy" },
     },
   ],
-  more: { label: "Explore how the boat sees the course", to: PERCEPTION_PAGE },
+  more: { label: "Explore how the boat sees the course (TODO)", to: PERCEPTION_PAGE },
 };
 
 export const pipeline = {

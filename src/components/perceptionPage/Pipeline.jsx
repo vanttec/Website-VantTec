@@ -44,7 +44,7 @@ const Pipeline = () => {
 
   const stages = pipeline.stages;
   return (
-    <section className="bg-[#01072E] py-32 text-[#FEFEFE]">
+    <section className="bg-[#1F233B] py-32 text-[#FEFEFE]">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <Reveal className="max-w-2xl">
           <p className={EYEBROW}>{pipeline.eyebrow}</p>

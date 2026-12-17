@@ -25,8 +25,20 @@ import { perceptionSection as P } from "./content";
 const STAGE_ASPECT = 1010 / 722;
 const REST_SCALE = 0.6;
 const SWITCH_SCALE = 0.725;
+// How far the stage moves sideways, as a fraction of the column width:
+// negative is to the left. At full size it sits left of center, like the car
+// on Waymo, so the boat clears the title. As it shrinks it moves to the right
+// and comes to rest right of its place beside the sensor text, so the
+// camera's cone ends about 60px short of the text.
+const STAGE_SHIFT = { start: -0.038, rest: 0.1 };
 const WIDE_ASPECT = 1015 / 360;
 const VIEW_ASPECT = 640 / 400;
+// As on Waymo, the wide view sticks out of the dark section into the white
+// one under it by 10% of its height. A margin in percent is a part of the
+// column width, so the overhang is 0.1 / WIDE_ASPECT of the width, 3.5%.
+// Tailwind reads whole class names, so the classes below hold that value.
+const OVERHANG = "md:-mb-[3.5%]";
+const UNDER_OVERHANG = "md:pt-[3.5%]";
 
 const names = Object.fromEntries(P.sensors.map((s) => [s.id, s.name]));
 
@@ -37,18 +49,7 @@ const names = Object.fromEntries(P.sensors.map((s) => [s.id, s.name]));
 const View = ({ view, wide }) => {
   const art = view.kind === "map" ? <RememberArt /> : <CameraView stage={view.stage} title={view.alt} />;
   if (!wide) return art;
-  if (view.kind === "map") {
-    return (
-      <div className="relative flex justify-center overflow-hidden" style={{ aspectRatio: WIDE_ASPECT }}>
-        <div
-          className="h-full [mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]"
-          style={{ aspectRatio: VIEW_ASPECT }}
-        >
-          {art}
-        </div>
-      </div>
-    );
-  }
+  // Every view, the INS map too, fills the width and is cut at the top and bottom.
   const top = 50 - 0.5 * (WIDE_ASPECT / VIEW_ASPECT) * 100;
   return (
     <div className="relative overflow-hidden" style={{ aspectRatio: WIDE_ASPECT }}>
@@ -150,7 +151,8 @@ const PerceptionSection = () => {
       const stuck = -rail.current.getBoundingClientRect().top;
       const p = Math.min(Math.max((stuck - 0.06 * vh) / (0.8 * vh), 0), 1);
       const scale = 1 - (1 - REST_SCALE) * p;
-      box.current.style.transform = `scale(${scale})`;
+      const shift = (STAGE_SHIFT.start + (STAGE_SHIFT.rest - STAGE_SHIFT.start) * p) * rail.current.offsetWidth;
+      box.current.style.transform = `translateX(${shift}px) scale(${scale})`;
       setMode(scale <= SWITCH_SCALE ? "sensor" : "all");
     };
     const onScroll = () => {
@@ -168,68 +170,84 @@ const PerceptionSection = () => {
 
   const sensor = P.sensors[active];
   return (
-    <section className="bg-[#01072E] pb-24 pt-16 text-[#FEFEFE] md:pb-[170px] md:pt-0">
-      <div className="mx-auto max-w-6xl px-6 md:px-12">
-        <div ref={area} className="relative">
-          {/* The rail of the stage, desktop only. */}
-          <div ref={rail} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[100px] hidden md:block" style={{ height: railHeight }}>
-            <div ref={box} className="sticky top-0 origin-right will-change-transform">
-              <SensorStage sensor={mode === "all" ? "all" : sensor.id} names={names} />
+    <>
+      <section className="overflow-x-clip bg-[#1F233B] pb-24 pt-16 text-[#FEFEFE] md:pb-0 md:pt-0">
+        <div className="mx-auto max-w-6xl px-6 md:px-12">
+          <div ref={area} className="relative">
+            {/* The rail of the stage, desktop only. */}
+            <div ref={rail} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[100px] hidden md:block" style={{ height: railHeight }}>
+              <div ref={box} className="sticky top-0 origin-right will-change-transform">
+                <SensorStage sensor={mode === "all" ? "all" : sensor.id} names={names} />
+              </div>
+            </div>
+
+            {/* The boat spans 42% to 58% of the stage, and the stage is as wide
+                as this column and moved left by STAGE_SHIFT.start. As on Waymo,
+                the text starts right of the boat with a gap of about 0.6 boat
+                widths, so the boat stays clear of it. */}
+            <div className="relative md:ml-[64%] md:pt-[278px]">
+              <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[40px] md:leading-[44px]">{P.title}</h2>
+              <p className="mt-6 text-lg leading-7 text-[#E5E8EF] md:mt-[240px]">{P.text}</p>
+            </div>
+
+            {/* On a phone the stage stands still between the text and the tabs. */}
+            <SensorStage sensor={sensor.id} names={names} className="mt-10 md:hidden" />
+
+            <div ref={text} className="relative hidden md:mt-[800px] md:block md:w-[45.5%]">
+              <SensorTexts active={active} />
             </div>
           </div>
 
-          <div className="relative md:ml-[54.5%] md:pt-[278px]">
-            <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[40px] md:leading-[44px]">{P.title}</h2>
-            <p className="mt-6 text-lg leading-7 text-[#E5E8EF] md:mt-[240px]">{P.text}</p>
-          </div>
-
-          {/* On a phone the stage stands still between the text and the tabs. */}
-          <SensorStage sensor={sensor.id} names={names} className="mt-10 md:hidden" />
-
-          <div ref={text} className="relative hidden md:mt-[800px] md:block md:w-[45.5%]">
-            <SensorTexts active={active} />
+          {/* z-10 keeps the view over the white section where it sticks out. */}
+          <div className={`relative z-10 mt-6 md:mt-[53px] ${OVERHANG}`}>
+            <Tabs active={active} setActive={setActive} />
+            {P.sensors.map((s, i) => (
+              <div
+                key={s.id}
+                role="tabpanel"
+                id={`sensor-panel-${s.id}`}
+                aria-labelledby={`sensor-tab-${s.id}`}
+                hidden={i !== active}
+                className="md:mt-8"
+              >
+                <div className="relative -mx-6 md:hidden">
+                  <View view={s.view} />
+                </div>
+                <div className="relative hidden md:block">
+                  <View view={s.view} wide />
+                  {/* The sensor name on the right edge, read from bottom to top. */}
+                  <span aria-hidden="true" className="pointer-events-none absolute right-9 top-1/2 -translate-y-1/2 rotate-180 text-[63px] leading-none text-[#FEFEFE] [writing-mode:vertical-rl]">
+                    {s.name}
+                  </span>
+                </div>
+                <p className="mt-9 text-lg leading-7 text-[#E5E8EF] md:hidden">{s.text}</p>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="relative mt-6 md:mt-[53px]">
-          <Tabs active={active} setActive={setActive} />
-          {P.sensors.map((s, i) => (
-            <div
-              key={s.id}
-              role="tabpanel"
-              id={`sensor-panel-${s.id}`}
-              aria-labelledby={`sensor-tab-${s.id}`}
-              hidden={i !== active}
-              className="md:mt-8"
-            >
-              <div className="relative -mx-6 md:hidden">
-                <View view={s.view} />
-              </div>
-              <div className="relative hidden md:block">
-                <View view={s.view} wide />
-                {/* The sensor name on the right edge, read from bottom to top. */}
-                <span aria-hidden="true" className="pointer-events-none absolute right-9 top-1/2 -translate-y-1/2 rotate-180 text-[63px] leading-none text-[#FEFEFE] [writing-mode:vertical-rl]">
-                  {s.name}
+      {/* The next section, white and empty for now. As on Waymo, the bottom of
+          the wide view above sticks into it, and the link to the perception
+          page is the first thing in it. */}
+      <section className="bg-[#FEFEFE] pb-32 text-[#1F233B] md:min-h-[60svh]">
+        <div className="mx-auto max-w-6xl px-6 md:px-12">
+          <div className={UNDER_OVERHANG}>
+            <div className="pt-10 text-center">
+              <Link
+                to={P.more.to}
+                className="group inline-flex items-center gap-3 text-base text-[#1F233B] [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0165C5]"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#1F233B]/80">
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
                 </span>
-              </div>
-              <p className="mt-9 text-lg leading-7 text-[#E5E8EF] md:hidden">{s.text}</p>
+                {P.more.label}
+              </Link>
             </div>
-          ))}
+          </div>
         </div>
-
-        <div className="mt-9 text-center">
-          <Link
-            to={P.more.to}
-            className="group inline-flex items-center gap-3 text-base text-[#FEFEFE] [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0165C5]"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#FEFEFE]/80">
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
-            </span>
-            {P.more.label}
-          </Link>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
 

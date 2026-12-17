@@ -3,11 +3,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import boatTop from "../../assets/perception/boat-top.webp";
 import LidarCloud from "./LidarCloud";
 import CameraCone from "./CameraCone";
+import InsFix from "./InsFix";
 
 // The boat seen from above, with the LiDAR around it, like the car in the
 // Waymo "multiple dimensions" section. viewBox 0 0 1010 722, the shape of
-// Waymo's stage. For now the LiDAR and the camera are animated: the other
-// sensors show the boat alone, until their animations are made again.
+// Waymo's stage. The LiDAR, the camera, and the INS are animated. The
+// computer has no area around the boat, so its tab shows the boat alone.
 
 const W = 1010;
 const H = 722;
@@ -26,15 +27,27 @@ const LIDAR = at(0.58, 0.413);
 // The rays of the camera cone meet at the stern, under the render, so the
 // cone comes out of the bow already about as wide as the boat.
 const CAMERA = at(0, 0.5);
+// The two GNSS antennas of the INS, as on the real boat: one at the stern on
+// the right hull (the white disk of the render), and one at the bow on the
+// left hull, at the same distance from the stern as the render's other disk.
+// The heading starts in the middle of the electronics box. The map of the
+// INS is centered on the boat.
+const ANTENNAS = [at(0.13, 0.842), at(0.619, 0.147)];
+const BOX = at(0.278, 0.452);
+const CENTER = { x: W / 2, y: H / 2 };
+// How far the heading goes past the bow. In the overview it stops short of
+// the sensor's name, which rests in front of the bow.
+const REACH = { all: 14, alone: 150 };
 
 // The overview ("all") plays the sensors one after the other, like Waymo's
-// compilation video: the LiDAR, then the camera, then the LiDAR again. Each
+// compilation video: the LiDAR, the camera, the INS, then the LiDAR again. Each
 // part lasts until its animation has faded out. Its name slides out of the
 // bow while the part starts, and slides back into the bow before it ends.
 // label: when the name comes out and when it starts to go back in, in s.
 const SEQUENCE = [
   { id: "lidar", length: 4, label: [0.3, 3.6] },
   { id: "camera", length: 3.8, label: [0.05, 3.4] },
+  { id: "ins", length: 3.8, label: [0.05, 3.4] },
 ];
 
 // The name moves 80 units and fades in 0.35 s. A clip at the bow hides it
@@ -113,6 +126,7 @@ const SensorStage = ({ sensor, names, className = "" }) => {
     <div ref={ref} className={`relative ${className}`} style={{ aspectRatio: `${W} / ${H}` }}>
       {shown === "lidar" && <LidarCloud key={key} center={LIDAR} playing={onScreen} reduce={reduce} />}
       {shown === "camera" && <CameraCone key={key} apex={CAMERA} playing={onScreen} reduce={reduce} />}
+      {shown === "ins" && <InsFix key={`${key}-under`} layer="under" center={CENTER} antennas={ANTENNAS} origin={BOX} bow={BOAT.x} reach={sensor === "all" ? REACH.all : REACH.alone} playing={onScreen} reduce={reduce} />}
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
         <clipPath id={clip}>
           <rect x={0} y={0} width={BOAT.x} height={H} />
@@ -120,6 +134,7 @@ const SensorStage = ({ sensor, names, className = "" }) => {
         {sensor === "all" && <SensorLabel key={key} text={names[part.id]} part={part} clip={clip} reduce={reduce} />}
         <image href={boatTop} x={BOAT.x} y={BOAT.y} width={BOAT.w} height={BOAT.h} transform={`rotate(180 ${W / 2} ${H / 2})`} />
       </svg>
+      {shown === "ins" && <InsFix key={`${key}-over`} layer="over" center={CENTER} antennas={ANTENNAS} origin={BOX} bow={BOAT.x} reach={sensor === "all" ? REACH.all : REACH.alone} playing={onScreen} reduce={reduce} />}
     </div>
   );
 };
