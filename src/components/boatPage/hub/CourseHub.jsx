@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { BoatMark, EventBlock, ReportLink } from "./HubParts";
 import { timeline } from "./hubData";
 import { clamp, useScrollFrame } from "./useHubMotion";
+import DevTimeline2026 from "../timeline/DevTimeline2026.jsx";
 
 // Direction A: the boat sails a wake line through one buoy gate per year.
 
@@ -130,7 +131,7 @@ const CourseHub = () => {
           </div>
         </li>
 
-        {timeline.map(({ year, vehicle, report, events }, i) => (
+        {timeline.map(({ year, vehicle, report, events, devTimeline }, i) => (
           <li
             key={year}
             ref={(el) => { stopRefs.current[i] = el; }}
@@ -148,6 +149,12 @@ const CourseHub = () => {
               </h3>
               {events.map((event) => <EventBlock key={event.title} {...event} />)}
               <ReportLink report={report} />
+              {/* 2026: the season's full timeline unfolds in this stop */}
+              {devTimeline && (
+                <div className="mt-10">
+                  <DevTimeline2026 stacked level={4} />
+                </div>
+              )}
             </div>
           </li>
         ))}

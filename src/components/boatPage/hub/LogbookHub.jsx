@@ -1,8 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { BoatMark, EventBlock, ReportLink } from "./HubParts";
 import { eras, timeline } from "./hubData";
 import { prefersReducedMotion } from "./useHubMotion";
+import DevTimeline2026, { DEV_TIMELINE_ID } from "../timeline/DevTimeline2026.jsx";
+import Season2026Summary from "../timeline/Season2026Summary.jsx";
+import { scrollToAnchor } from "../timeline/useTimelineHooks.js";
 
 // Direction B: one instrument panel, one year at a time. The section keeps the
 // same height for every year, and takes about one screen instead of many.
@@ -143,83 +146,106 @@ const LogbookHub = () => {
   };
 
   return (
-    <div className="log" style={{ "--i": index, "--n": count }} data-reveal>
-      <div ref={rulerRef} className="log-ruler" role="tablist" aria-label="Season" onKeyDown={onTabKey}>
-        <div className="log-rail" aria-hidden="true">
-          <div className="log-lane">
-            <div ref={coverRef} className="log-lane-cover" />
+    <>
+      <div className="log" style={{ "--i": index, "--n": count }} data-reveal>
+        <div ref={rulerRef} className="log-ruler" role="tablist" aria-label="Season" onKeyDown={onTabKey}>
+          <div className="log-rail" aria-hidden="true">
+            <div className="log-lane">
+              <div ref={coverRef} className="log-lane-cover" />
+            </div>
+            <div ref={boatRef} className="log-boat">
+              <span className="log-boat-halo" />
+              <BoatMark className="log-boat-mark" />
+            </div>
           </div>
-          <div ref={boatRef} className="log-boat">
-            <span className="log-boat-halo" />
-            <BoatMark className="log-boat-mark" />
-          </div>
-        </div>
-        {timeline.map(({ year }, i) => (
-          <button
-            key={year}
-            ref={(el) => { tabRefs.current[i] = el; }}
-            type="button"
-            role="tab"
-            id={`log-tab-${year}`}
-            aria-controls={`log-panel-${year}`}
-            aria-selected={i === index}
-            aria-label={String(year)}
-            tabIndex={i === index ? 0 : -1}
-            className="log-tab"
-            data-state={positionOf(i, "passed", "current", "ahead")}
-            onClick={() => select(i)}
-          >
-            <span className="log-gate" aria-hidden="true">
-              <i className="log-buoy log-buoy-port" />
-              <i className="log-buoy log-buoy-star" />
-            </span>
-            <span className="log-tab-short" aria-hidden="true">’{String(year).slice(2)}</span>
-            <span className="log-tab-full" aria-hidden="true">{year}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="log-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <Contours />
-        {/* All panels share one grid cell, so the tallest one sets the height. */}
-        <div className="log-panels">
-          {timeline.map(({ year, vehicle, report, events }, i) => (
-            <section
+          {timeline.map(({ year }, i) => (
+            <button
               key={year}
-              id={`log-panel-${year}`}
-              role="tabpanel"
-              aria-labelledby={`log-tab-${year}`}
-              className="log-panel"
-              data-state={positionOf(i)}
+              ref={(el) => { tabRefs.current[i] = el; }}
+              type="button"
+              role="tab"
+              id={`log-tab-${year}`}
+              aria-controls={`log-panel-${year}`}
+              aria-selected={i === index}
+              aria-label={String(year)}
+              tabIndex={i === index ? 0 : -1}
+              className="log-tab"
+              data-state={positionOf(i, "passed", "current", "ahead")}
+              onClick={() => select(i)}
             >
-              <div className="log-id">
-                <h3 className="log-year">{year}</h3>
-                <p className="log-vehicle">{vehicle}</p>
-              </div>
-              <div className="log-body">
-                {events.length > 0
-                  ? events.map((event) => <EventBlock key={event.title} {...event} />)
-                  : <p className="log-empty">This season is documented in the technical report.</p>}
-                <div className="log-report"><ReportLink report={report} /></div>
-                {events.length === 0 && <SeasonPhoto year={year} />}
-              </div>
-            </section>
+              <span className="log-gate" aria-hidden="true">
+                <i className="log-buoy log-buoy-port" />
+                <i className="log-buoy log-buoy-star" />
+              </span>
+              <span className="log-tab-short" aria-hidden="true">’{String(year).slice(2)}</span>
+              <span className="log-tab-full" aria-hidden="true">{year}</span>
+            </button>
           ))}
         </div>
 
-        <div className="log-controls">
-          <span className="log-count" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-          <div className="log-arrows">
-            <button type="button" className="log-arrow" onClick={() => select(index - 1)} disabled={index === 0} aria-label="Previous season">
-              <ChevronLeft size={20} aria-hidden="true" />
-            </button>
-            <button type="button" className="log-arrow" onClick={() => select(index + 1)} disabled={index === count - 1} aria-label="Next season">
-              <ChevronRight size={20} aria-hidden="true" />
-            </button>
+        <div className="log-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <Contours />
+          {/* All panels share one grid cell, so the tallest one sets the height. */}
+          <div className="log-panels">
+            {timeline.map(({ year, vehicle, report, events, devTimeline }, i) => (
+              <section
+                key={year}
+                id={`log-panel-${year}`}
+                role="tabpanel"
+                aria-labelledby={`log-tab-${year}`}
+                className="log-panel"
+                data-state={positionOf(i)}
+              >
+                <div className="log-id">
+                  <h3 className="log-year">{year}</h3>
+                  <p className="log-vehicle">{vehicle}</p>
+                </div>
+                <div className="log-body">
+                  {devTimeline ? (
+                    <Season2026Summary>
+                      <a
+                        className="hub-link"
+                        href={`#${DEV_TIMELINE_ID}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToAnchor(DEV_TIMELINE_ID, prefersReducedMotion());
+                        }}
+                      >
+                        <span className="hub-link-text">See the full 2026 timeline</span>
+                        <ArrowDown className="hub-link-arrow" size={16} aria-hidden="true" />
+                      </a>
+                    </Season2026Summary>
+                  ) : events.length > 0
+                    ? events.map((event) => <EventBlock key={event.title} {...event} />)
+                    : <p className="log-empty">This season is documented in the technical report.</p>}
+                  <div className="log-report"><ReportLink report={report} /></div>
+                  {events.length === 0 && !devTimeline && <SeasonPhoto year={year} />}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <div className="log-controls">
+            <span className="log-count" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
+            <div className="log-arrows">
+              <button type="button" className="log-arrow" onClick={() => select(index - 1)} disabled={index === 0} aria-label="Previous season">
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <button type="button" className="log-arrow" onClick={() => select(index + 1)} disabled={index === count - 1} aria-label="Next season">
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      {/* 2026 selected: the season's full timeline opens under the card */}
+      {timeline[index].devTimeline && (
+        <div className="mt-12 md:mt-16">
+          <DevTimeline2026 level={3} />
+        </div>
+      )}
+    </>
   );
 };
 

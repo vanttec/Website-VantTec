@@ -1,7 +1,13 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { EventBlock, ReportLink } from "./HubParts";
 import { eras } from "./hubData";
-import { clamp, useScrollFrame } from "./useHubMotion";
+import { clamp, prefersReducedMotion, useScrollFrame } from "./useHubMotion";
+import DevTimeline2026, { DEV_TIMELINE_ID } from "../timeline/DevTimeline2026.jsx";
+import Season2026Summary from "../timeline/Season2026Summary.jsx";
+import { scrollToAnchor } from "../timeline/useTimelineHooks.js";
+
+const PANEL_ID = "fleet-2026-timeline";
 
 // Direction C: one sticky card per vehicle generation, each sliding over the last.
 
@@ -16,6 +22,12 @@ const FleetHub = () => {
   const cardRefs = useRef([]);
   const dimRefs = useRef([]);
   const state = useRef({ vh: 0, items: [], last: [] });
+  const [open, setOpen] = useState(false);
+
+  // on open, bring the timeline into view and move focus to it
+  useEffect(() => {
+    if (open) scrollToAnchor(DEV_TIMELINE_ID, prefersReducedMotion());
+  }, [open]);
 
   useScrollFrame(listRef, {
     measure(top, vh) {
@@ -67,48 +79,77 @@ const FleetHub = () => {
   });
 
   return (
-    <ol ref={listRef} role="list" className="fleet">
-      {eras.map(({ id, name, span, summary, photo, alt, entries }, i) => (
-        <li key={id} ref={(el) => { slotRefs.current[i] = el; }} className="fleet-slot">
-          <div ref={(el) => { cardRefs.current[i] = el; }} className={`fleet-card fleet-card-${id}`}>
-            <figure className="fleet-photo">
-              <img
-                src={`/boat/hub/${photo}-1120.webp`}
-                srcSet={`/boat/hub/${photo}-640.webp 640w, /boat/hub/${photo}-1120.webp 1120w`}
-                sizes="(min-width: 1152px) 480px, (min-width: 1024px) 42vw, 100vw"
-                width="1120"
-                height="840"
-                loading="lazy"
-                decoding="async"
-                alt={alt}
-              />
-            </figure>
-            <div className="fleet-intro">
-              <p className="fleet-span">{span}</p>
-              <h3 className="fleet-name">{name}</h3>
-              <p className="fleet-summary">{summary}</p>
+    <>
+      <ol ref={listRef} role="list" className="fleet">
+        {eras.map(({ id, name, span, summary, photo, alt, entries }, i) => (
+          <li key={id} ref={(el) => { slotRefs.current[i] = el; }} className="fleet-slot">
+            <div ref={(el) => { cardRefs.current[i] = el; }} className={`fleet-card fleet-card-${id}`}>
+              <figure className="fleet-photo">
+                <img
+                  src={`/boat/hub/${photo}-1120.webp`}
+                  srcSet={`/boat/hub/${photo}-640.webp 640w, /boat/hub/${photo}-1120.webp 1120w`}
+                  sizes="(min-width: 1152px) 480px, (min-width: 1024px) 42vw, 100vw"
+                  width="1120"
+                  height="840"
+                  loading="lazy"
+                  decoding="async"
+                  alt={alt}
+                />
+              </figure>
+              <div className="fleet-intro">
+                <p className="fleet-span">{span}</p>
+                <h3 className="fleet-name">{name}</h3>
+                <p className="fleet-summary">{summary}</p>
+              </div>
+              <div className="fleet-log">
+                <ul role="list" className="fleet-years">
+                  {entries.map(({ year, vehicle, report, events, devTimeline }) => (
+                    <li key={year} className="fleet-year">
+                      <div className="fleet-year-id">
+                        <h4 className="fleet-year-num">{year}</h4>
+                        <p className="fleet-year-vehicle">{vehicle}</p>
+                      </div>
+                      <div className="fleet-year-body">
+                        {events.map((event) => <EventBlock key={event.title} {...event} />)}
+                        {devTimeline && (
+                          <Season2026Summary>
+                            <button
+                              type="button"
+                              className="hub-link"
+                              aria-expanded={open}
+                              aria-controls={PANEL_ID}
+                              onClick={() => setOpen((o) => !o)}
+                            >
+                              <span className="hub-link-text">{open ? "Close the 2026 timeline" : "Open the 2026 timeline"}</span>
+                              <ChevronDown
+                                className={`hub-link-arrow transition-transform ${open ? "rotate-180" : ""}`}
+                                size={16}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </Season2026Summary>
+                        )}
+                        <ReportLink report={report} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <span ref={(el) => { dimRefs.current[i] = el; }} className="fleet-dim" aria-hidden="true" />
             </div>
-            <div className="fleet-log">
-              <ul role="list" className="fleet-years">
-                {entries.map(({ year, vehicle, report, events }) => (
-                  <li key={year} className="fleet-year">
-                    <div className="fleet-year-id">
-                      <h4 className="fleet-year-num">{year}</h4>
-                      <p className="fleet-year-vehicle">{vehicle}</p>
-                    </div>
-                    <div className="fleet-year-body">
-                      {events.map((event) => <EventBlock key={event.title} {...event} />)}
-                      <ReportLink report={report} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <span ref={(el) => { dimRefs.current[i] = el; }} className="fleet-dim" aria-hidden="true" />
+          </li>
+        ))}
+      </ol>
+
+      {/* 2026 opened: the season's full timeline follows the last card */}
+      <div id={PANEL_ID}>
+        {open && (
+          <div className="mt-12 md:mt-16">
+            <DevTimeline2026 level={3} />
           </div>
-        </li>
-      ))}
-    </ol>
+        )}
+      </div>
+    </>
   );
 };
 

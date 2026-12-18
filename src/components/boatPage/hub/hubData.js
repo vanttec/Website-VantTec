@@ -112,6 +112,7 @@ export const timeline = [
     vehicle: "VTec S-IV",
     report: { label: "Download 2026 report (PDF)", url: `${base}/2026/02/TDR_VantTec_2026.pdf` },
     events: [],
+    devTimeline: true, // opens the Road to RoboBoat 2027 timeline (boatPage/timeline)
   },
 ];
 
