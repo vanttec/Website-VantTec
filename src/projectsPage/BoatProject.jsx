@@ -5,6 +5,7 @@ import HeroUSV from '../components/boatPage/HeroUSV.jsx';
 import DevTimeline2026 from '../components/boatPage/timeline/DevTimeline2026.jsx';
 import TeamUSV from '../components/boatPage/TeamUSV.jsx';
 import SponsorsUSV from '../components/boatPage/SponsorsUSV.jsx';
+import DocumentsUSV from '../components/boatPage/DocumentsUSV.jsx';
 import TabsComponent from '../components/shared/Tabs.jsx';
 import VideoCarousel from '../components/shared/VideoCarousel.jsx';
 
@@ -51,6 +52,7 @@ const BoatProject = () => {
         <DevTimeline2026 />
         <TeamUSV />
         <SponsorsUSV />
+        <DocumentsUSV />
   </div>
 
     )
