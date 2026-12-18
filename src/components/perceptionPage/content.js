@@ -40,7 +40,7 @@ export const perceptionHeader = {
 // on the global map. One tab per sensor: the tab sets the sensor around the
 // boat, its text, and the wide view of what it sees.
 export const perceptionSection = {
-  title: "Four sensors, one picture of the course. (TODO)",
+  title: "Three sensors, one picture of the course. (TODO)",
   text: "The LiDAR, the camera, and the INS work with the onboard computer as one system. Together they tell the boat what is around it, how far away each object is, and where the boat itself is, by day or by night. (TODO)",
   sensors: [
     {
@@ -63,7 +63,7 @@ export const perceptionSection = {
     },
     {
       id: "compute",
-      name: "Computer",
+      name: "Fusion",
       text: "An NVIDIA Jetson runs a YOLO model on every frame and finds eight classes of buoys and markers. It joins each box with the LiDAR points inside it, so each buoy gets both its class and its distance.",
       view: { kind: "camera", stage: "range", alt: "The camera image with a box, a class, and a distance on every buoy" },
     },

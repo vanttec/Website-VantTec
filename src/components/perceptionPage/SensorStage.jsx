@@ -4,11 +4,14 @@ import boatTop from "../../assets/perception/boat-top.webp";
 import LidarCloud from "./LidarCloud";
 import CameraCone from "./CameraCone";
 import InsFix from "./InsFix";
+import FusionPulse from "./FusionPulse";
 
 // The boat seen from above, with the LiDAR around it, like the car in the
 // Waymo "multiple dimensions" section. viewBox 0 0 1010 722, the shape of
-// Waymo's stage. The LiDAR, the camera, and the INS are animated. The
-// computer has no area around the boat, so its tab shows the boat alone.
+// Waymo's stage. The LiDAR, the camera, and the INS are animated. The fusion
+// tab shows a ring of dots that breathes out of the boat. It is not part of
+// the overview's sequence, because it is not a sensor: it shows only when
+// its tab is open, as Compute does on Waymo.
 
 const W = 1010;
 const H = 722;
@@ -89,7 +92,7 @@ const SensorLabel = ({ text, part, clip, reduce }) => {
   );
 };
 
-// sensor: "lidar", "camera", "ins", "compute", or "all". With one sensor the
+// sensor: "lidar", "camera", "ins", "compute" (the fusion tab), or "all". With one sensor the
 // stage shows that sensor alone, with no name.
 const SensorStage = ({ sensor, names, className = "" }) => {
   const reduce = useReducedMotion();
@@ -126,6 +129,7 @@ const SensorStage = ({ sensor, names, className = "" }) => {
     <div ref={ref} className={`relative ${className}`} style={{ aspectRatio: `${W} / ${H}` }}>
       {shown === "lidar" && <LidarCloud key={key} center={LIDAR} playing={onScreen} reduce={reduce} />}
       {shown === "camera" && <CameraCone key={key} apex={CAMERA} playing={onScreen} reduce={reduce} />}
+      {shown === "compute" && <FusionPulse key={key} center={CENTER} playing={onScreen} reduce={reduce} />}
       {shown === "ins" && <InsFix key={`${key}-under`} layer="under" center={CENTER} antennas={ANTENNAS} origin={BOX} bow={BOAT.x} reach={sensor === "all" ? REACH.all : REACH.alone} playing={onScreen} reduce={reduce} />}
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
         <clipPath id={clip}>
