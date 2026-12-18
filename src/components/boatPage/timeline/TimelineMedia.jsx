@@ -50,7 +50,7 @@ const LoopVideo = ({ src, poster, alt }) => {
         preload="none"
         controls={reduced}
         disablePictureInPicture
-        className="h-full w-full object-cover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9cc9c4]"
+        className="h-full w-full object-cover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7ad6cb]"
       />
     </div>
   );
