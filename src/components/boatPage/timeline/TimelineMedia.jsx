@@ -2,7 +2,8 @@
 import { useEffect } from "react";
 import { useInView, usePrefersReducedMotion } from "./useTimelineHooks.js";
 
-const MD_COLS = { 1: "md:grid-cols-1", 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" };
+// strip columns from md up; 4-item strips go 2×2 on md, one row on lg
+const MD_COLS = { 1: "md:grid-cols-1", 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" };
 
 // fixed 16:9 frame
 const Frame = ({ children }) => (
