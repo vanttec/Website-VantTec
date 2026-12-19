@@ -150,7 +150,7 @@ const MobileCard = ({ name, role, linkedin, img }) => {
     <div className="flex flex-col items-center">
 
       {/* Photo */}
-      <div className={`relative overflow-hidden ${isNoPerson ? 'w-44 h-64 sm:w-52 sm:h-72 -translate-y-2 z-30' : 'w-36 h-48 sm:w-44 sm:h-56'} rounded-sm`}>
+      <div className={`relative overflow-hidden ${isNoPerson ? 'w-44 h-64 sm:w-52 sm:h-72 -translate-y-2 z-30' : 'w-36 h-48 sm:w-44 sm:h-56'} rounded-[2px]`}>
         {img ? (
           <img
             src={img}
@@ -158,7 +158,7 @@ const MobileCard = ({ name, role, linkedin, img }) => {
             className={`w-full h-full object-cover object-top grayscale ${isNoPerson ? 'scale-105' : ''}`}
           />
         ) : (
-          <div className="w-full h-full bg-[#0491AD]/20 flex items-center justify-center rounded-sm">
+          <div className="w-full h-full bg-[#0491AD]/20 flex items-center justify-center rounded-[2px]">
             <span className="font-quicksand text-[#49C1D2]/30 text-[10px] uppercase tracking-widest text-center px-2">
               Photo<br />coming soon
             </span>

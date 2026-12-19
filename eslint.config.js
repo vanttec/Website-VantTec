@@ -35,4 +35,10 @@ export default [
       ],
     },
   },
+  {
+    // RoboBoat 2027 components are plain JSX with JSDoc types; the repo does
+    // not ship the prop-types package, so this rule would fire on every one.
+    files: ['src/components/roboboat2027/**/*.jsx', 'src/pages/roboboat2027/**/*.jsx'],
+    rules: { 'react/prop-types': 'off' },
+  },
 ]

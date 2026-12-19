@@ -1,0 +1,123 @@
+import { Link } from 'react-router-dom';
+
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
+import { Container, MediaSlot, Pending, Enter } from '../../components/roboboat2027/primitives';
+import { FOCUS } from '../../components/roboboat2027/utils';
+import FleetCard from '../../components/roboboat2027/FleetCard';
+import AreaCard from '../../components/roboboat2027/AreaCard';
+import MemberStrip from '../../components/roboboat2027/MemberStrip';
+import LogoGrid from '../../components/roboboat2027/LogoGrid';
+
+import { boats } from '../../content/roboboat2027/boats';
+import { team } from '../../content/roboboat2027/team';
+import { sponsors } from '../../content/roboboat2027/sponsors';
+import { AREA_IDS } from '../../content/roboboat2027/types';
+
+// Page 1 — RoboBoat 2027 overview (build spec §3).
+// Order: title → hero → fleet → one section per boat → team → sponsors → footer.
+
+const BoatSection = ({ boat }) => (
+  <Enter className="flex flex-col gap-8">
+    <div className="flex items-center justify-between gap-6 flex-wrap">
+      <h2 className="font-display text-m-h2 md:text-h2 text-text">{boat.name}</h2>
+      <Link
+        to={`/roboboat-2027/${boat.slug}`}
+        className={`border border-border-strong text-text font-bold rounded-sm min-h-12 px-5 inline-flex items-center gap-2.5 hover:bg-surface-raised transition-colors duration-hover ease-sea ${FOCUS}`}
+      >
+        Open {boat.name} page →
+      </Link>
+    </div>
+
+    <MediaSlot
+      label={boat.video.label}
+      src={boat.video.src}
+      alt={boat.video.alt}
+      ratio="aspect-[16/7]"
+    />
+
+    <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">
+      {AREA_IDS.map((id) => (
+        <AreaCard
+          key={id}
+          area={boat.areas[id]}
+          variant="link"
+          href={`/roboboat-2027/${boat.slug}?tab=subsystems&area=${id}`}
+        />
+      ))}
+    </div>
+  </Enter>
+);
+
+const RoboBoat2027 = () => (
+  <div className="rb27 min-h-screen">
+    <Navbar />
+
+    <Container className="pt-28 md:pt-32">
+      {/* Title */}
+      <h1 className="font-display text-m-h1 md:text-h1 text-text">RoboBoat 2027</h1>
+
+      {/* Hero */}
+      <Enter className="mt-8 h-auto aspect-[4/5] md:aspect-auto md:h-[600px] rounded-lg overflow-hidden relative">
+        <MediaSlot
+          label="Both boats on the water"
+          ratio="absolute inset-0 w-full h-full"
+          rounded="rounded-none"
+        />
+        {/* Scrim: the only gradient in the system (guide §7) */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0F2240]/80 to-transparent"
+        />
+        <div className="absolute left-5 right-5 bottom-8 md:left-14 md:right-14 md:bottom-13 flex flex-col gap-5">
+          <h2 className="font-display text-[40px] leading-[44px] md:text-[72px] md:leading-[74px] font-bold text-text max-w-[900px]">
+            Two boats, one autonomous mission.
+          </h2>
+          <div className="max-w-[560px]">
+            <Pending
+              kind="DATA"
+              missing="Hero intro — 1 to 2 lines on the 2027 campaign"
+              minH="min-h-[56px]"
+            />
+          </div>
+        </div>
+      </Enter>
+
+      {/* Meet the fleet */}
+      <Enter className="pt-18 md:pt-32 flex flex-col gap-10">
+        <h2 className="font-display text-m-h2 md:text-h2 text-text">Meet the fleet</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {boats.map((b) => (
+            <FleetCard key={b.slug} boat={b} />
+          ))}
+        </div>
+      </Enter>
+
+      {/* One section per boat */}
+      {boats.map((b) => (
+        <div key={b.slug} className="pt-18 md:pt-32">
+          <BoatSection boat={b} />
+        </div>
+      ))}
+
+      {/* Team */}
+      <Enter className="pt-18 md:pt-32">
+        <MemberStrip
+          members={team}
+          teamPhoto={{ label: 'Team photo', alt: 'VantTEC RoboBoat 2027 team' }}
+        />
+      </Enter>
+
+      {/* Sponsors */}
+      <Enter className="pt-18 md:pt-32">
+        <LogoGrid sponsors={sponsors} />
+      </Enter>
+    </Container>
+
+    <div className="mt-32">
+      <Footer />
+    </div>
+  </div>
+);
+
+export default RoboBoat2027;

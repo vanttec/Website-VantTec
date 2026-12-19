@@ -85,7 +85,7 @@ const MemberCard = ({ name, role, img }) => (
 
 const MobileCard = ({ name, role, img }) => (
   <div className="flex flex-col items-center">
-    <div className="relative overflow-hidden w-36 h-48 sm:w-44 sm:h-56 rounded-sm">
+    <div className="relative overflow-hidden w-36 h-48 sm:w-44 sm:h-56 rounded-[2px]">
       <img
         src={img}
         alt={name}

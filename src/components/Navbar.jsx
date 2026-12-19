@@ -77,7 +77,7 @@ const Navbar = ({ background, backgroundStyle }) => {
             onClick={() => setActive("Community")}
           >
             <div className="flex items-center">Community</div>
-            <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all flex-col absolute top-full right-0 mt-2 min-w-[150px] bg-primary rounded-md shadow-lg z-50 p-2">
+            <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all flex-col absolute top-full right-0 mt-2 min-w-[150px] bg-primary rounded-[6px] shadow-lg z-50 p-2">
               <Link
                 to="/cima"
                 className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 rounded"

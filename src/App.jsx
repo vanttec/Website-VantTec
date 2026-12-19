@@ -11,6 +11,8 @@ import FooterCIMA from "./components/cimaPage/FooterCIMA";
 import HomeTop from "./components/homePage/HomeTop";
 import Projects from "./components/homePage/Projects";
 import WhatDrivesUs from './components/homePage/WhatDrivesUs';
+import RoboBoat2027 from "./pages/roboboat2027/RoboBoat2027";
+import BoatPage from "./pages/roboboat2027/BoatPage";
 
 import {
   sdv,
@@ -55,6 +57,10 @@ const App = () => {
             </div>
           }
         />
+        {/* RoboBoat 2027. These pages bring their own Navbar and Footer
+            because they run on Theme C (see docs/roboboat-2027/). */}
+        <Route path="/roboboat-2027" element={<RoboBoat2027 />} />
+        <Route path="/roboboat-2027/:boat" element={<BoatPage />} />
         <Route
           path="/Boat"
           element={
