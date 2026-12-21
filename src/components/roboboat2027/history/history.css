@@ -1,0 +1,146 @@
+/* RoboBoat history designs: only what Tailwind can't express.
+   Layout, type and color live in the components as theme tokens.
+   Everything that moves animates transform or opacity only, so the browser
+   never redoes page layout while you scroll. Scoped under .rb27. */
+
+.rb27 .hub {
+  /* Buoys follow nautical colors: port red, starboard green (theme tokens). */
+  --port: var(--color-error);
+  --star: var(--color-success);
+}
+
+/* ---- Wave tiles. An SVG background can't read CSS variables, so these two
+   strokes repeat the dark theme's `data` and `muted` values. ---- */
+.rb27 .course-rail {
+  --wake-lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='120'%3E%3Cpath d='M18 -60C11.33 -40 11.33 -20 18 0C24.67 20 24.67 40 18 60S11.33 100 18 120S24.67 160 18 180' fill='none' stroke='%238FD8FF' stroke-width='2'/%3E%3C/svg%3E");
+  --wake-dim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='120'%3E%3Cpath d='M18 -60C11.33 -40 11.33 -20 18 0C24.67 20 24.67 40 18 60S11.33 100 18 120S24.67 160 18 180' fill='none' stroke='%23B3C3DC' stroke-opacity='.35' stroke-width='2' stroke-dasharray='2 7' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ---- A · Course ---- */
+
+.rb27 .course-rail-holder {
+  position: absolute;
+  z-index: 1; /* painted last, so the stops don't need their own GPU layers */
+  inset: 0 auto 0 0;
+  width: 36px;
+  pointer-events: none;
+}
+.rb27 .course-rail {
+  position: absolute;
+  inset: 0 0 auto 0;
+  overflow: hidden;
+  background: var(--wake-lit) 0 0 / 36px 120px repeat-y;
+}
+/* Slides down to uncover the bright line. Matches the section background. */
+.rb27 .course-rail-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  will-change: transform;
+}
+.rb27 .course-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wake-dim) 0 0 / 36px 120px repeat-y;
+}
+.rb27 .course-boat {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 22px;
+  height: 30px;
+  margin: -15px 0 0 -11px;
+  color: var(--color-text);
+  will-change: transform;
+}
+
+/* A red and a green buoy straddle the line at each gate. */
+.rb27 .course-gate {
+  position: absolute;
+  z-index: 2; /* above the rail's cover, or upcoming buoys would be hidden */
+  top: 24px;
+  left: 18px;
+  transform: translate3d(var(--gate-x, 0), 0, 0);
+}
+.rb27 .course-buoy,
+.rb27 .log-buoy {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  transition: background-color 180ms cubic-bezier(.22, .8, .24, 1);
+}
+.rb27 .course-buoy { top: -5px; }
+.rb27 .course-buoy-port { left: -18px; color: var(--port); }
+.rb27 .course-buoy-star { left: 8px; color: var(--star); }
+.rb27 [data-state="passed"] > .course-gate .course-buoy,
+.rb27 [data-state="current"] > .course-gate .course-buoy { background: currentColor; }
+
+/* ---- B · Logbook ---- */
+
+.rb27 .log-ruler { position: relative; }
+.rb27 .log-rail {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 48px;
+  pointer-events: none;
+}
+.rb27 .log-lane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --wake-lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3Cpath d='M-60 24C-40 17.33 -20 17.33 0 24C20 30.67 40 30.67 60 24S100 17.33 120 24S160 30.67 180 24' fill='none' stroke='%238FD8FF' stroke-width='2'/%3E%3C/svg%3E");
+  --wake-dim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3Cpath d='M-60 24C-40 17.33 -20 17.33 0 24C20 30.67 40 30.67 60 24S100 17.33 120 24S160 30.67 180 24' fill='none' stroke='%23B3C3DC' stroke-opacity='.35' stroke-width='2' stroke-dasharray='2 7' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--wake-lit) 0 0 / 120px 48px repeat-x;
+}
+.rb27 .log-lane-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  will-change: transform;
+}
+.rb27 .log-lane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wake-dim) 0 0 / 120px 48px repeat-x;
+}
+.rb27 .log-boat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 18px;
+  height: 25px;
+  margin: -12.5px 0 0 -9px;
+  color: var(--color-text);
+  will-change: transform;
+}
+.rb27 .log-gate {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translate3d(0, var(--gate-y, 0), 0);
+}
+.rb27 .log-buoy { left: -5px; }
+.rb27 .log-buoy-port { top: -18px; color: var(--port); }
+.rb27 .log-buoy-star { top: 8px; color: var(--star); }
+.rb27 .log-tab:not([data-state="ahead"]) .log-buoy { background: currentColor; }
+
+/* Panels swap with the 200ms fade the tabs use (guide §6). */
+.rb27 .log-panel {
+  transition: opacity 200ms cubic-bezier(.22, .8, .24, 1), visibility 0s linear 200ms;
+}
+.rb27 .log-panel[data-state="hidden"] { opacity: 0; visibility: hidden; }
+.rb27 .log-panel[data-state="active"] { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* ---- Reduced motion: same content, nothing travels ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rb27 .course-boat,
+  .rb27 .course-rail-cover,
+  .rb27 .log-boat { display: none; }
+  .rb27 .course-gate .course-buoy { background: currentColor; }
+}

@@ -61,6 +61,8 @@
  * @property {string} date
  * @property {string} title
  * @property {boolean} done
+ * @property {string} [summary] About 40 words, shown when the milestone is selected.
+ * @property {{src?: string, alt: string, caption?: string}} [image] 4:3 photo for the detail.
  */
 
 /**
@@ -94,6 +96,7 @@
  * @property {Spec[]} specs
  * @property {Record<AreaId, AreaContent>} areas
  * @property {Milestone[]} timeline
+ * @property {{chapters: Object[], parts: Object[], partsPhoto: Object}} [season] Extra data for the season views
  * @property {Test[]} tests
  * @property {{wentWrong: string, changed: string}} lessons
  * @property {Doc[]} docs

@@ -8,6 +8,8 @@ import FleetCard from '../../components/roboboat2027/FleetCard';
 import AreaCard from '../../components/roboboat2027/AreaCard';
 import MemberStrip from '../../components/roboboat2027/MemberStrip';
 import LogoGrid from '../../components/roboboat2027/LogoGrid';
+import HistoryDesigns from '../../components/roboboat2027/history/HistoryDesigns';
+import { ScrollMemory } from '../../components/roboboat2027/useScrollMemory';
 
 import { boats } from '../../content/roboboat2027/boats';
 import { team } from '../../content/roboboat2027/team';
@@ -36,7 +38,7 @@ const BoatSection = ({ boat }) => (
       ratio="aspect-[16/7]"
     />
 
-    <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
       {AREA_IDS.map((id) => (
         <AreaCard
           key={id}
@@ -51,6 +53,8 @@ const BoatSection = ({ boat }) => (
 
 const RoboBoat2027 = () => (
   <div className="rb27 min-h-screen">
+    {/* Top when arriving from a link; last position when coming back */}
+    <ScrollMemory />
     <Navbar />
 
     <Container className="pt-28 md:pt-32">
@@ -70,7 +74,7 @@ const RoboBoat2027 = () => (
           className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0F2240]/80 to-transparent"
         />
         <div className="absolute left-5 right-5 bottom-8 md:left-14 md:right-14 md:bottom-13 flex flex-col gap-5">
-          <h2 className="font-display text-[40px] leading-[44px] md:text-[72px] md:leading-[74px] font-bold text-text max-w-[900px]">
+          <h2 className="font-display text-[34px] leading-[38px] min-[360px]:text-[40px] min-[360px]:leading-[44px] md:text-[72px] md:leading-[74px] font-bold text-text max-w-[900px]">
             Two boats, one autonomous mission.
           </h2>
           <div className="max-w-[560px]">
@@ -99,6 +103,22 @@ const RoboBoat2027 = () => (
           <BoatSection boat={b} />
         </div>
       ))}
+
+      {/* RoboBoat history: design options A–C (history/HistoryDesigns.jsx) */}
+      <Enter as="section" id="history" className="pt-18 md:pt-32 flex flex-col gap-8 md:gap-12">
+        {/* Section header (guide §10.1): eyebrow with the yellow line, h2, intro */}
+        <header className="flex flex-col gap-3 md:gap-4 max-w-prose">
+          <p className="font-mono text-[11px] md:text-eyebrow uppercase tracking-[.14em] text-muted inline-flex items-center gap-3">
+            <span className="w-6 h-0.5 bg-accent" aria-hidden="true" />
+            History
+          </p>
+          <h2 className="font-display text-m-h2 md:text-h2 text-text">Our RoboBoat history</h2>
+          <p className="text-m-body-lg md:text-body-lg text-text-2">
+            Every season since 2017, with the boat we raced and its design report.
+          </p>
+        </header>
+        <HistoryDesigns />
+      </Enter>
 
       {/* Team */}
       <Enter className="pt-18 md:pt-32">

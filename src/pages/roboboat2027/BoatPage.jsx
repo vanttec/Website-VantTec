@@ -7,10 +7,11 @@ import { FOCUS } from '../../components/roboboat2027/utils';
 import BoatTabs from '../../components/roboboat2027/BoatTabs';
 import AreaCard from '../../components/roboboat2027/AreaCard';
 import SubsystemDetail from '../../components/roboboat2027/SubsystemDetail';
-import Timeline from '../../components/roboboat2027/Timeline';
+import SeasonViews from '../../components/roboboat2027/season/SeasonViews';
 import TestList from '../../components/roboboat2027/TestList';
 import DocCard from '../../components/roboboat2027/DocCard';
 import Pager from '../../components/roboboat2027/Pager';
+import { useScrollMemory } from '../../components/roboboat2027/useScrollMemory';
 
 import { getBoat, getNextBoat } from '../../content/roboboat2027/boats';
 import { AREA_IDS, TAB_IDS } from '../../content/roboboat2027/types';
@@ -25,6 +26,9 @@ const DEFAULT_AREA = 'mechanical';
 const BoatPage = () => {
   const { boat: slug } = useParams();
   const [params, setParams] = useSearchParams();
+  // Top when arriving from a link; last position when coming back.
+  // (Hooks must run before the early return below.)
+  useScrollMemory();
 
   const boat = getBoat(slug);
   // Unknown slug → back to the overview, the HashRouter equivalent of notFound().
@@ -63,7 +67,7 @@ const BoatPage = () => {
           alt={boat.video.alt}
           ratio="aspect-[16/7]"
         />
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {boat.stats.map((s, i) => (
             <StatBlock key={s.label || `stat-${i}`} {...s} />
           ))}
@@ -104,7 +108,7 @@ const BoatPage = () => {
       </div>
     ),
 
-    timeline: <Timeline milestones={boat.timeline} />,
+    timeline: <SeasonViews boat={boat} />,
     testing: <TestList tests={boat.tests} lessons={boat.lessons} />,
     documents: (
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
