@@ -1,4 +1,5 @@
 import { AREA_IDS, AREA_CARD_LABEL, AREA_NAME } from './types';
+import { timeline2026, chapters2026, boatParts, boatPhoto } from './timeline2026';
 
 // Everything the RoboBoat 2027 pages render lives here, never hard-coded in a
 // component (build spec §7). Fields the boat team hasn't sent yet are left
@@ -70,7 +71,9 @@ export const boats = [
     description: '',
     specs: [],
     areas: allAreas(),
-    timeline: [],
+    timeline: timeline2026,
+    // Extra data for the season views (season/SeasonViews.jsx)
+    season: { chapters: chapters2026, parts: boatParts, partsPhoto: boatPhoto },
     tests: [],
     lessons: { wentWrong: '', changed: '' },
     docs: defaultDocs(),
