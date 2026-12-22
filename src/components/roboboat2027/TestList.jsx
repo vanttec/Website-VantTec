@@ -10,7 +10,8 @@ const STATUS = {
   'in-progress': { variant: 'pending', icon: Clock, label: 'In progress' },
 };
 
-const TestRow = ({ test }) => {
+/** One logged test. Also used inside a subsystem's detail. */
+export const TestRow = ({ test }) => {
   const status = STATUS[test.status] ?? STATUS['in-progress'];
   return (
     <li className="grid gap-3 xl:grid-cols-[140px_1fr_150px_130px] xl:gap-5 xl:items-center py-4 border-t border-border">
@@ -29,9 +30,9 @@ const TestRow = ({ test }) => {
           href={test.evidence}
           target="_blank"
           rel="noopener noreferrer"
-          className={`text-data font-bold inline-flex items-center gap-2 hover:underline xl:justify-self-end ${FOCUS}`}
+          className={`text-data font-bold inline-flex items-center gap-2 min-h-11 justify-self-start hover:underline xl:justify-self-end ${FOCUS}`}
         >
-          Evidence
+          Evidence<span className="sr-only">: {test.name}</span>
           <ArrowRight size={20} strokeWidth={1.75} aria-hidden="true" />
         </a>
       ) : (

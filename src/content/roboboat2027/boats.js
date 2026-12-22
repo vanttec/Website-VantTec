@@ -1,4 +1,5 @@
 import { AREA_IDS, AREA_CARD_LABEL, AREA_NAME } from './types';
+import { controlArea, controlTests, controlLessons } from './control';
 
 // Everything the RoboBoat 2027 pages render lives here, never hard-coded in a
 // component (build spec §7). Fields the boat team hasn't sent yet are left
@@ -69,10 +70,10 @@ export const boats = [
     ],
     description: '',
     specs: [],
-    areas: allAreas(),
+    areas: { ...allAreas(), control: controlArea },
     timeline: [],
-    tests: [],
-    lessons: { wentWrong: '', changed: '' },
+    tests: controlTests,
+    lessons: controlLessons,
     docs: defaultDocs(),
   },
   {

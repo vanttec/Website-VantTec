@@ -1,0 +1,20 @@
+/* Season views: the two things Tailwind can't express on its own. */
+
+/* Lightbox (Expand pattern, guide §6): backdrop fades in 200ms, content scales in 320ms. */
+.rb27-backdrop {
+  background: color-mix(in srgb, var(--color-bg) 96%, transparent);
+  /* Blur what's behind, so page text doesn't read through the dark layer. */
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: rb27-fade 200ms cubic-bezier(.22, .8, .24, 1) both;
+}
+.rb27-expand { animation: rb27-expand 320ms cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes rb27-expand {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+/* rb27-fade comes from index.css */
+
+@media (prefers-reduced-motion: reduce) {
+  .rb27-backdrop, .rb27-expand { animation: rb27-fade 150ms linear both; }
+}

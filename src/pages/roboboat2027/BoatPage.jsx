@@ -100,7 +100,10 @@ const BoatPage = () => {
             />
           ))}
         </div>
-        <SubsystemDetail area={boat.areas[areaId]} />
+        <SubsystemDetail
+          area={boat.areas[areaId]}
+          tests={boat.tests.filter((t) => t.area === areaId)}
+        />
       </div>
     ),
 

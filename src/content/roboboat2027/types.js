@@ -11,6 +11,8 @@
  * @property {string} [src]   Real asset once it exists. Missing = Pending state.
  * @property {string} alt
  * @property {string} label   Placeholder text shown while src is missing.
+ * @property {string} [poster]  Set it when src is a video: still shown before Play.
+ * @property {string} [caption]
  */
 
 /**
@@ -42,6 +44,38 @@
  * @property {string} title
  * @property {'CIRCUIT'|'CAD'|'SOFTWARE'|'MECHANICAL'} source
  * @property {string} [src]
+ * @property {string} [srcMobile]  Tall version, used below lg.
+ * @property {string} [alt]
+ * @property {string} caption
+ */
+
+/**
+ * One module of an area (components and specs).
+ * @typedef {Object} AreaComponent
+ * @property {string} title
+ * @property {string} tag       Status, in words.
+ * @property {boolean} [pending]
+ * @property {string} body      What it does.
+ * @property {string} when      When we use it.
+ * @property {string} [href]    Documentation page.
+ */
+
+/**
+ * The same run seen from several cameras, played together.
+ * @typedef {Object} Simulation
+ * @property {string} title
+ * @property {string} intro
+ * @property {{src: string, poster: string, title: string, alt: string}[]} views
+ * @property {string} legend
+ * @property {string} note
+ */
+
+/**
+ * @typedef {Object} GalleryItem
+ * @property {'photo'|'video'} type
+ * @property {string} src
+ * @property {string} [poster]  Videos only.
+ * @property {string} alt
  * @property {string} caption
  */
 
@@ -54,6 +88,11 @@
  * @property {string} summary
  * @property {Feature[]} features  Exactly 3 in the layout.
  * @property {Diagram} [diagram]
+ * @property {Stat[]} [stats]                Optional from here down: areas without
+ * @property {AreaComponent[]} [components]  the data keep the base layout.
+ * @property {Simulation} [simulation]
+ * @property {GalleryItem[]} [gallery]
+ * @property {{label: string, href: string}} [docs]
  */
 
 /**

@@ -1,25 +1,29 @@
-import { useEffect } from 'react';
-import { Maximize2, X, Clock } from 'lucide-react';
+import { Maximize2, Clock } from 'lucide-react';
 import { Badge } from './primitives';
 import { FOCUS } from './utils';
+import Lightbox from './season/Lightbox';
+import './season/season.css';
+
+// Below lg the tall version of a diagram is used, when there is one
+const TALL = '(max-width: 1023px)';
 
 /**
  * Technical diagrams come from KiCad, CAD and draw.io. We never restyle them
  * (guide §8) — we frame them all the same way and let them expand.
  */
 const DiagramFrame = ({ diagram, expanded, onExpand, onClose }) => {
-  // Esc closes the lightbox.
-  useEffect(() => {
-    if (!expanded) return undefined;
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [expanded, onClose]);
-
   if (!diagram) return null;
 
   const plate = diagram.src ? (
-    <img src={diagram.src} alt={diagram.title} className="w-full h-full object-contain" />
+    // Tall version on phones and tablets, so the text stays readable
+    <picture>
+      {diagram.srcMobile && <source media={TALL} srcSet={diagram.srcMobile} />}
+      <img
+        src={diagram.src}
+        alt={diagram.alt ?? diagram.title}
+        className={diagram.srcMobile ? 'w-full h-auto max-w-[380px] lg:max-w-none mx-auto' : 'w-full h-full object-contain'}
+      />
+    </picture>
   ) : (
     <div className="w-full h-full pending-hatch rounded-sm flex flex-col items-center justify-center gap-2 text-center px-6">
       <span className="font-mono text-[11px] tracking-[.1em] uppercase text-pending inline-flex items-center gap-2">
@@ -43,7 +47,7 @@ const DiagramFrame = ({ diagram, expanded, onExpand, onClose }) => {
           <Badge>{diagram.source}</Badge>
         </figcaption>
 
-        <div className={diagram.src ? 'bg-white rounded-sm p-6 h-[420px]' : 'h-[420px]'}>
+        <div className={diagram.src ? `bg-white rounded-sm p-4 md:p-6 ${diagram.srcMobile ? '' : 'h-[420px]'}` : 'h-[420px]'}>
           {plate}
         </div>
 
@@ -63,29 +67,21 @@ const DiagramFrame = ({ diagram, expanded, onExpand, onClose }) => {
         </div>
       </figure>
 
+      {/* Same lightbox as the gallery: portal over the navbar, focus, X and Esc */}
       {expanded && diagram.src && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={diagram.title}
-          onClick={onClose}
-          className="fixed inset-0 z-50 bg-[rgb(6_18_40/.80)] flex items-center justify-center p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative bg-white rounded-lg shadow-float max-w-[90vw] max-h-[90vh] overflow-auto p-6"
-          >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close diagram"
-              className={`absolute top-3 right-3 w-11 h-11 rounded-full bg-surface text-text flex items-center justify-center ${FOCUS}`}
-            >
-              <X size={20} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <img src={diagram.src} alt={diagram.title} className="max-w-full" />
-          </div>
-        </div>
+        <Lightbox
+          items={[
+            {
+              type: 'photo',
+              src: diagram.srcMobile && window.matchMedia(TALL).matches ? diagram.srcMobile : diagram.src,
+              alt: diagram.alt ?? diagram.title,
+              caption: diagram.caption || diagram.title,
+            },
+          ]}
+          index={0}
+          onIndex={() => {}}
+          onClose={onClose}
+        />
       )}
     </>
   );
