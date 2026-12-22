@@ -22,6 +22,7 @@
  * @property {string} [prefix]
  * @property {string} label
  * @property {boolean} [unofficial]
+ * @property {string} [component]  Title of the component this number describes.
  */
 
 /**
@@ -44,6 +45,7 @@
  * @property {string} title
  * @property {'CIRCUIT'|'CAD'|'SOFTWARE'|'MECHANICAL'} source
  * @property {string} [src]
+ * @property {boolean} [dark]  Drawn in the dark page palette: no white plate behind it.
  * @property {string} [srcMobile]  Tall version, used below lg.
  * @property {string} [alt]
  * @property {string} caption
@@ -54,6 +56,7 @@
  * @typedef {Object} AreaComponent
  * @property {string} title
  * @property {string} tag       Status, in words.
+ * @property {boolean} [slot]   One of several options for the same place.
  * @property {boolean} [pending]
  * @property {string} body      What it does.
  * @property {string} when      When we use it.
@@ -89,6 +92,7 @@
  * @property {Feature[]} features  Exactly 3 in the layout.
  * @property {Diagram} [diagram]
  * @property {Stat[]} [stats]                Optional from here down: areas without
+ * @property {string} [slotTitle]             Heading over the `slot` components.
  * @property {AreaComponent[]} [components]  the data keep the base layout.
  * @property {Simulation} [simulation]
  * @property {GalleryItem[]} [gallery]
@@ -110,6 +114,8 @@
  * @property {AreaId} area
  * @property {'passed'|'failed'|'in-progress'} status
  * @property {string} [evidence]
+ * @property {{src: string, alt: string}} [image]  Still from the evidence.
+ * @property {boolean} [lead]  The test this area opens with.
  */
 
 /**

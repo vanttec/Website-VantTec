@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { MediaSlot, Pending, SpecList, StatBlock, Enter } from './primitives';
+import { MediaSlot, Pending, SpecList, Enter } from './primitives';
 import { FOCUS } from './utils';
 import Carousel from './Carousel';
-import ComponentCard from './ComponentCard';
 import DiagramFrame from './DiagramFrame';
 import MediaGallery from './MediaGallery';
 import SimulationPair from './SimulationPair';
-import { TestRow } from './TestList';
 import VideoSlot from './VideoSlot';
+import ComponentsViews from './area/ComponentsViews';
+import TestsViews from './area/TestsViews';
 
 /** Title + content for the blocks below the diagram. */
 const Block = ({ title, children }) => (
-  <Enter className="pt-18 md:pt-24 flex flex-col gap-6 md:gap-8">
-    {title && <h3 className="font-sans text-m-h3 md:text-h3 text-text">{title}</h3>}
+  <Enter className="pt-18 md:pt-24 flex flex-col gap-8 md:gap-12">
+    {title && <h3 className="font-display text-m-h2 md:text-h2 text-text">{title}</h3>}
     {children}
   </Enter>
 );
@@ -68,25 +68,32 @@ const SubsystemDetail = ({ area, tests = [] }) => {
     <div className="pt-12 mt-12 border-t border-border">
       <h2 className="font-display text-m-h2 md:text-h2 text-text mb-10">{area.name}</h2>
 
-      <div className="grid gap-10 xl:gap-16 items-center xl:grid-cols-[7fr_5fr]">
-        {area.video.poster ? (
-          <VideoSlot video={area.video} />
-        ) : (
-          <MediaSlot
-            label={area.video.label}
-            src={area.video.src}
-            alt={area.video.alt}
-            ratio="aspect-video"
-          />
-        )}
-        {area.summary ? (
-          <p className="text-m-body-lg md:text-body-lg text-text-2 max-w-prose">{area.summary}</p>
-        ) : (
-          <Pending
-            kind="DATA"
-            missing={`${area.name} summary — 2 sentences on what this subsystem does`}
-          />
-        )}
+      {/* Overview: text on the left (5fr), clip on the right (7fr). The first
+          feature row below puts its photo on the left (7fr), so the images
+          zigzag instead of stacking on one side. On phones the clip stays first. */}
+      <div className="grid gap-10 xl:gap-16 items-center xl:grid-cols-[5fr_7fr]">
+        <div className="xl:order-2">
+          {area.video.poster ? (
+            <VideoSlot video={area.video} />
+          ) : (
+            <MediaSlot
+              label={area.video.label}
+              src={area.video.src}
+              alt={area.video.alt}
+              ratio="aspect-video"
+            />
+          )}
+        </div>
+        <div className="xl:order-1">
+          {area.summary ? (
+            <p className="text-m-body-lg md:text-body-lg text-text-2 max-w-prose">{area.summary}</p>
+          ) : (
+            <Pending
+              kind="DATA"
+              missing={`${area.name} summary — 2 sentences on what this subsystem does`}
+            />
+          )}
+        </div>
       </div>
 
       {area.features.map((feature, i) => (
@@ -104,18 +111,7 @@ const SubsystemDetail = ({ area, tests = [] }) => {
 
       {area.components?.length > 0 && (
         <Block title="Components and specs">
-          {area.stats?.length > 0 && (
-            <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-8 md:gap-6">
-              {area.stats.map((s) => (
-                <StatBlock key={s.label} {...s} />
-              ))}
-            </div>
-          )}
-          <ul className="grid gap-4 md:gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {area.components.map((item) => (
-              <ComponentCard key={item.title} item={item} />
-            ))}
-          </ul>
+          <ComponentsViews area={area} />
         </Block>
       )}
 
@@ -127,11 +123,7 @@ const SubsystemDetail = ({ area, tests = [] }) => {
 
       {tests.length > 0 && (
         <Block title="Tests and results">
-          <ul className="flex flex-col border-b border-border">
-            {tests.map((t) => (
-              <TestRow key={`${t.date}-${t.name}`} test={t} />
-            ))}
-          </ul>
+          <TestsViews tests={tests} />
         </Block>
       )}
 

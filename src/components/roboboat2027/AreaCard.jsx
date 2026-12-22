@@ -29,9 +29,7 @@ const AreaCard = ({ area, variant = 'link', href, selected = false, onSelect }) 
         aria-pressed={selected}
         onClick={() => onSelect?.(area.id)}
         className={`bg-surface border-2 rounded-md p-4 text-left flex flex-col gap-3 min-h-11 ${FOCUS} ${HOVER} ${
-          selected
-            ? 'border-accent shadow-[0_0_0_4px_rgb(255_210_63/.18)]'
-            : 'border-border'
+          selected ? 'border-accent' : 'border-border'
         }`}
       >
         {inner}

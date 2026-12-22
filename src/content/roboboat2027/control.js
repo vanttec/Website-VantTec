@@ -8,6 +8,7 @@ import damTestPoster from '../../assets/roboboat2027/control/dam-path-test-poste
 import damApproach from '../../assets/roboboat2027/control/dam-approach.webp';
 import damBehind from '../../assets/roboboat2027/control/dam-behind-buoy.webp';
 import damAround from '../../assets/roboboat2027/control/dam-around-buoy.webp';
+import mapMissedGate from '../../assets/roboboat2027/control/map-missed-gate.webp';
 import mapRoute from '../../assets/roboboat2027/control/map-route.webp';
 import simGazebo from '../../assets/roboboat2027/control/sim-gazebo.mp4';
 import simGazeboPoster from '../../assets/roboboat2027/control/sim-gazebo-poster.webp';
@@ -45,6 +46,11 @@ export const controlTests = [
     area: 'control',
     status: 'failed',
     evidence: simMap,
+    lead: true,
+    image: {
+      src: mapMissedGate,
+      alt: 'Map: the orange route passes between both pairs of buoys, but the blue line shows the boat to the right of the second pair',
+    },
   },
   {
     date: '8 Dec 2026',
@@ -54,6 +60,7 @@ export const controlTests = [
     area: 'control',
     status: 'passed',
     evidence: damTest,
+    image: { src: damAround, alt: 'V-TEC-S-IV beside a green buoy at the dam' },
   },
   {
     date: '31 Oct 2026',
@@ -130,6 +137,7 @@ export const controlArea = {
 
   diagram: {
     fig: 'FIG. 01',
+    dark: true,
     title: 'The control loop',
     source: 'SOFTWARE',
     src: loopWide,
@@ -140,10 +148,13 @@ export const controlArea = {
 
   stats: [
     { value: '200', unit: '/s', label: 'Position and heading updates' },
-    { value: '68', label: 'Automated checks passed by the route planner' },
-    { value: '0.3', unit: 'm', label: 'Safety margin added around each buoy' },
+    { value: '68', label: 'Automated checks passed by the route planner', component: 'Route planner' },
+    { value: '0.3', unit: 'm', label: 'Safety margin added around each buoy', component: 'Route planner' },
     { value: '0.44', unit: '°', label: 'Heading noise', unofficial: true },
   ],
+
+  // Components marked `slot: true` are alternatives for the same place
+  slotTitle: 'Only one controller runs at a time.',
 
   components: [
     {
@@ -169,13 +180,15 @@ export const controlArea = {
     },
     {
       title: 'Simple controller',
+      slot: true,
       tag: 'One of two',
       body: 'Pushes harder the further the boat is from its heading and speed. Easy to understand and to tune.',
-      when: 'As our baseline. Only one controller runs at a time.',
+      when: 'As our baseline.',
       href: `${CONTROL_DOCS}/usv_software_control_classic_pid.html`,
     },
     {
       title: 'Adaptive controller',
+      slot: true,
       tag: 'One of two',
       body: 'Adjusts its own strength to push back against wind and current. Built on research published by VantTEC.',
       when: 'In place of the simple controller.',
@@ -183,6 +196,7 @@ export const controlArea = {
     },
     {
       title: 'Predictive controller',
+      slot: true,
       tag: 'Not on the boat yet',
       pending: true,
       body: 'Looks ahead and picks the best set of moves before making the first one. We are setting it up; it does not steer the boat yet.',
@@ -192,7 +206,7 @@ export const controlArea = {
   ],
 
   simulation: {
-      title: 'Two gates, two views',
+    title: 'Two gates in simulation',
     intro:
       'The same run from our simulator, seen from the water and on the boat’s map. The route is right, but the boat drifts off it after the first gate. We caught it here, before our next day on the water.',
     views: [

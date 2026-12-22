@@ -10,6 +10,8 @@ const TALL = '(max-width: 1023px)';
 /**
  * Technical diagrams come from KiCad, CAD and draw.io. We never restyle them
  * (guide §8) — we frame them all the same way and let them expand.
+ * Exception: a diagram the team drew itself in the page palette sets
+ * `dark: true` and sits on the page background instead of a white plate.
  */
 const DiagramFrame = ({ diagram, expanded, onExpand, onClose }) => {
   if (!diagram) return null;
@@ -47,7 +49,7 @@ const DiagramFrame = ({ diagram, expanded, onExpand, onClose }) => {
           <Badge>{diagram.source}</Badge>
         </figcaption>
 
-        <div className={diagram.src ? `bg-white rounded-sm p-4 md:p-6 ${diagram.srcMobile ? '' : 'h-[420px]'}` : 'h-[420px]'}>
+        <div className={diagram.src ? `${diagram.dark ? 'bg-bg' : 'bg-white'} rounded-sm p-4 md:p-6 ${diagram.srcMobile ? '' : 'h-[420px]'}` : 'h-[420px]'}>
           {plate}
         </div>
 
