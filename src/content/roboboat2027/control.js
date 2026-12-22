@@ -2,7 +2,7 @@
 // Copy: plain language, no algorithm or code names. Detail lives in the docs.
 // Every number comes from the team's documentation or a logged test.
 
-import cardImage from '../../assets/roboboat2027/control/card-control.webp';
+import cardImage from '../../assets/roboboat2027/control/card-control.svg';
 import damTest from '../../assets/roboboat2027/control/dam-path-test.mp4';
 import damTestPoster from '../../assets/roboboat2027/control/dam-path-test-poster.webp';
 import damApproach from '../../assets/roboboat2027/control/dam-approach.webp';
@@ -20,7 +20,12 @@ import onCart from '../../assets/roboboat2027/season/s05-on-cart.webp';
 import launch from '../../assets/roboboat2027/season/s07-launch.webp';
 import curvedRoute from '../../assets/roboboat2027/season/s06-route.webp';
 import firstMeeting from '../../assets/roboboat2027/season/s04-control-onboarding.webp';
-import buoysOut from '../../assets/roboboat2027/timeline/m07-presa-2.webp';
+import openWaterClip from '../../assets/roboboat2027/control/dam-open-water.mp4';
+import openWaterPoster from '../../assets/roboboat2027/control/dam-open-water-poster.webp';
+import riggingBuoy from '../../assets/roboboat2027/season/s07-rigging-buoy.webp';
+import poolTest from '../../assets/roboboat2027/timeline/m02-pool-tests.webp';
+import openWater from '../../assets/roboboat2027/timeline/m05-open-water.webp';
+import atTheDam from '../../assets/roboboat2027/timeline/m08-roboboat-2027.webp';
 
 const DOCS = 'https://vanttec-documentation.readthedocs.io/en/latest/usv/usv_software';
 const CONTROL_DOCS = `${DOCS}/usv_software_control`;
@@ -81,7 +86,7 @@ export const controlLessons = {
 export const controlArea = {
   id: 'control',
   name: 'Control',
-  cardImage: image(cardImage, 'V-TEC-S-IV turning beside a green buoy at the dam'),
+  cardImage: image(cardImage, 'Icon: an arrow following a route between two buoys to its goal'),
   video: {
     src: damTest,
     poster: damTestPoster,
@@ -130,7 +135,6 @@ export const controlArea = {
       images: [
         image(damApproach, 'V-TEC-S-IV seen from behind, heading out past a green buoy'),
         image(damBehind, 'V-TEC-S-IV passing behind the green buoy'),
-        image(damAround, 'V-TEC-S-IV coming back around the green buoy'),
       ],
     },
   ],
@@ -227,31 +231,46 @@ export const controlArea = {
     note: 'Simulation, 20 Dec 2026. Shown at 3× speed.',
   },
 
+  // Nothing here repeats media from higher on the page
   gallery: [
+    // Newest first, so the dates read in one direction.
     {
-      type: 'video',
-      src: damTest,
-      poster: damTestPoster,
-      alt: 'V-TEC-S-IV driving around a green buoy on a lake',
-      caption: 'Path test at the dam, 8 Dec 2026.',
+      type: 'photo',
+      src: atTheDam,
+      alt: 'V-TEC-S-IV floating near the shore of a lake with mountains behind it',
+      caption: 'Back at the dam for more tests, 8 Dec 2026.',
+    },
+    {
+      type: 'photo',
+      src: riggingBuoy,
+      alt: 'Four team members sitting on the shore, tying an anchor to a red buoy',
+      caption: 'Rigging our own buoys, 8 Dec 2026.',
+    },
+    {
+      type: 'photo',
+      src: firstMeeting,
+      alt: 'Control members gathered around a desk with a whiteboard behind them',
+      caption: 'The control area’s first meeting, 20 Nov 2026.',
+    },
+    {
+      type: 'photo',
+      src: openWater,
+      alt: 'V-TEC-S-IV moving across a lake with mountains behind it',
+      caption: 'First time on open water since RoboBoat 2026, 14 Nov 2026.',
     },
     {
       type: 'video',
-      src: simGazebo,
-      poster: simGazeboPoster,
-      alt: 'Simulated boat driving through two pairs of buoys',
-      caption: 'Simulation: view from the water.',
+      src: openWaterClip,
+      poster: openWaterPoster,
+      alt: 'V-TEC-S-IV driving across the lake from left to right, leaving a small wake',
+      caption: 'Driving across the dam, 14 Nov 2026.',
     },
     {
-      type: 'video',
-      src: simMap,
-      poster: simMapPoster,
-      alt: 'Map view of the planned route and the boat drifting off it',
-      caption: 'Simulation: the boat’s map.',
+      type: 'photo',
+      src: poolTest,
+      alt: 'V-TEC-S-IV floating in a lane of an indoor swimming pool',
+      caption: 'Pool tests, Mar–Apr 2026.',
     },
-    { type: 'photo', src: buoysOut, alt: 'V-TEC-S-IV on the lake beside a red and a green buoy, with a team member on shore', caption: 'Our buoys, on the water, 8 Dec 2026.' },
-    { type: 'photo', src: launch, alt: 'A team member lowering V-TEC-S-IV into the lake', caption: 'Launching V-TEC-S-IV, 8 Dec 2026.' },
-    { type: 'photo', src: firstMeeting, alt: 'Control members gathered around a desk with a whiteboard behind them', caption: 'The control area’s first meeting, 20 Nov 2026.' },
   ],
 
   docs: { label: 'Read the control documentation', href: `${DOCS}/usv_software_control.html` },
