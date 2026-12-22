@@ -63,7 +63,7 @@ const BoatPage = () => {
           alt={boat.video.alt}
           ratio="aspect-[16/7]"
         />
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {boat.stats.map((s, i) => (
             <StatBlock key={s.label || `stat-${i}`} {...s} />
           ))}
@@ -89,7 +89,7 @@ const BoatPage = () => {
 
     subsystems: (
       <div className="flex flex-col">
-        <div role="group" aria-label="Choose a subsystem" className="grid grid-cols-2 xl:grid-cols-4 gap-6">
+        <div role="group" aria-label="Choose a subsystem" className="grid grid-cols-2 md:grid-cols-4 gap-4 xl:gap-6">
           {AREA_IDS.map((id) => (
             <AreaCard
               key={id}
@@ -132,12 +132,12 @@ const BoatPage = () => {
 
         <Link
           to="/roboboat-2027"
-          className={`mt-6 inline-block font-mono text-[13px] text-data hover:underline ${FOCUS}`}
+          className={`mt-3 inline-flex items-center min-h-11 font-mono text-[13px] text-data hover:underline ${FOCUS}`}
         >
           ← RoboBoat 2027
         </Link>
 
-        <h1 className="mt-2 font-display text-m-h1 md:text-h1 text-text">{boat.name}</h1>
+        <h1 className="font-display text-m-h1 md:text-h1 text-text">{boat.name}</h1>
 
         {/* Tab and area swaps are a 200ms fade only (guide §6) — never the
             scroll-triggered enter animation, which would leave the panel
@@ -155,7 +155,7 @@ const BoatPage = () => {
         <Pager nextBoat={nextBoat} />
       </Container>
 
-      <div className="mt-32">
+      <div className="mt-18 md:mt-32">
         <Footer />
       </div>
     </div>

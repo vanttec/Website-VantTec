@@ -20,7 +20,8 @@ const Block = ({ title, children }) => (
 
 /**
  * One feature row (spec §4.3). Rows alternate: odd rows put the media on the
- * left (7fr) and the text on the right (5fr); even rows flip.
+ * left (7fr) and the text on the right (5fr); even rows flip. Tablets get two
+ * equal columns; phones stack, media first.
  */
 const FeatureRow = ({ feature, flip }) => {
   const media = (
@@ -39,11 +40,11 @@ const FeatureRow = ({ feature, flip }) => {
   );
 
   return (
-    <Enter className="pt-24 grid gap-10 xl:gap-16 items-center xl:grid-cols-[7fr_5fr]">
+    <Enter className="pt-14 md:pt-24 grid gap-6 md:gap-8 xl:gap-16 items-center md:grid-cols-2 xl:grid-cols-[7fr_5fr]">
       {flip ? (
         <>
-          <div className="xl:order-2">{media}</div>
-          <div className="xl:order-1">{text}</div>
+          <div className="md:order-2">{media}</div>
+          <div className="md:order-1">{text}</div>
         </>
       ) : (
         <>
@@ -66,13 +67,13 @@ const SubsystemDetail = ({ area, tests = [] }) => {
 
   return (
     <div className="pt-12 mt-12 border-t border-border">
-      <h2 className="font-display text-m-h2 md:text-h2 text-text mb-10">{area.name}</h2>
+      <h2 className="font-display text-m-h2 md:text-h2 text-text mb-6 md:mb-10">{area.name}</h2>
 
       {/* Overview: text on the left (5fr), clip on the right (7fr). The first
           feature row below puts its photo on the left (7fr), so the images
           zigzag instead of stacking on one side. On phones the clip stays first. */}
-      <div className="grid gap-10 xl:gap-16 items-center xl:grid-cols-[5fr_7fr]">
-        <div className="xl:order-2">
+      <div className="grid gap-6 md:gap-8 xl:gap-16 items-center md:grid-cols-2 xl:grid-cols-[5fr_7fr]">
+        <div className="md:order-2">
           {area.video.poster ? (
             <VideoSlot video={area.video} />
           ) : (
@@ -84,7 +85,7 @@ const SubsystemDetail = ({ area, tests = [] }) => {
             />
           )}
         </div>
-        <div className="xl:order-1">
+        <div className="md:order-1">
           {area.summary ? (
             <p className="text-m-body-lg md:text-body-lg text-text-2 max-w-prose">{area.summary}</p>
           ) : (
@@ -100,7 +101,7 @@ const SubsystemDetail = ({ area, tests = [] }) => {
         <FeatureRow key={`${area.id}-${i}`} feature={feature} flip={i % 2 === 1} />
       ))}
 
-      <div className="pt-24">
+      <div className="pt-14 md:pt-24">
         <DiagramFrame
           diagram={area.diagram}
           expanded={expanded}
