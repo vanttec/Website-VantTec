@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { FOCUS } from './utils';
+import { FOCUS, useAutoplayInView } from './utils';
 
 const MAX_DRIFT = 0.12; // seconds
 
@@ -11,10 +11,14 @@ const MAX_DRIFT = 0.12; // seconds
 const SimulationPair = ({ simulation }) => {
   const { title, intro, views, legend, note } = simulation;
   const refs = useRef([]);
+  const boxRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const all = () => refs.current.filter(Boolean);
+
+  // Both clips start together when the player is on screen; the button still works.
+  useAutoplayInView(boxRef, { getVideos: all, threshold: 0.25 });
 
   const toggle = async () => {
     if (playing) {
@@ -49,7 +53,7 @@ const SimulationPair = ({ simulation }) => {
         <p className="text-m-body md:text-body text-text-2">{intro}</p>
       </div>
 
-      <div className="bg-surface border border-border rounded-md p-4 md:p-6 flex flex-col gap-4 md:gap-6">
+      <div ref={boxRef} className="bg-surface border border-border rounded-md p-4 md:p-6 flex flex-col gap-4 md:gap-6">
         <div className="grid gap-4 md:gap-6 md:grid-cols-2">
           {views.map((view, i) => (
             <figure key={view.src} className="flex flex-col gap-2">

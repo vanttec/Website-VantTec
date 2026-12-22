@@ -38,6 +38,65 @@ export const useEnter = () => {
   return ref;
 };
 
+/** True when the visitor asked for less motion. Clips then stay on their poster. */
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Plays clips by themselves while `ref`'s element is on screen and pauses them
+ * when it scrolls away. A clip the visitor paused (or that reached its end)
+ * stays paused until they press play again.
+ * `getVideos` returns the <video> elements to drive, default is `ref` itself.
+ * Clips must be `muted` and `playsInline` or browsers refuse to autoplay.
+ */
+export const useAutoplayInView = (ref, { getVideos, threshold = 0.4 } = {}) => {
+  const getRef = useRef(getVideos);
+  getRef.current = getVideos;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const videos = () => (getRef.current ? getRef.current() : [el]).filter(Boolean);
+    let visible = false;
+    let manual = false;
+
+    const onPause = () => {
+      if (visible) manual = true; // paused by the visitor, or the clip ended
+    };
+    const onPlay = () => {
+      manual = false;
+    };
+    const watched = videos();
+    watched.forEach((v) => {
+      v.muted = true; // React does not always reflect `muted` to the attribute
+      v.addEventListener('pause', onPause);
+      v.addEventListener('play', onPlay);
+    });
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !manual) {
+          Promise.all(videos().map((v) => v.play())).catch(() => {});
+        } else if (!visible) {
+          videos().forEach((v) => v.pause());
+        }
+      },
+      { threshold },
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      watched.forEach((v) => {
+        v.removeEventListener('pause', onPause);
+        v.removeEventListener('play', onPlay);
+      });
+    };
+  }, [ref, threshold]);
+};
+
 /** Hover pattern (guide §6), for cards that are links. */
 export const HOVER =
   'transition-all duration-hover ease-sea hover:-translate-y-0.5 hover:border-border-strong hover:shadow-float';
