@@ -1,4 +1,10 @@
 import { AREA_IDS, AREA_CARD_LABEL, AREA_NAME } from './types';
+import {
+  boat1Electronics,
+  boat1ElectronicsTests,
+  boat2Electronics,
+  boat2ElectronicsTests,
+} from './electronics';
 
 // Everything the RoboBoat 2027 pages render lives here, never hard-coded in a
 // component (build spec §7). Fields the boat team hasn't sent yet are left
@@ -10,11 +16,12 @@ import { AREA_IDS, AREA_CARD_LABEL, AREA_NAME } from './types';
 const slot = (label, alt = label) => ({ src: undefined, alt, label });
 
 /** One subsystem area, pre-shaped with the 3 feature rows the layout expects. */
-const area = (id, { summary = '', features, diagram } = {}) => ({
+const area = (id, { summary = '', features, diagram, model } = {}) => ({
   id,
   name: AREA_NAME[id],
   cardImage: slot(AREA_CARD_LABEL[id], `${AREA_NAME[id]} — ${AREA_CARD_LABEL[id]}`),
   video: slot(`${AREA_NAME[id]} video`),
+  model,
   summary,
   features:
     features ??
@@ -40,8 +47,9 @@ const area = (id, { summary = '', features, diagram } = {}) => ({
   },
 });
 
-const allAreas = () =>
-  Object.fromEntries(AREA_IDS.map((id) => [id, area(id)]));
+/** Every area, with real content for the ones that have sent it. */
+const allAreas = (content = {}) =>
+  Object.fromEntries(AREA_IDS.map((id) => [id, area(id, content[id])]));
 
 /** The four documents every boat page ships with (spec §4.6). */
 const defaultDocs = () => [
@@ -69,9 +77,9 @@ export const boats = [
     ],
     description: '',
     specs: [],
-    areas: allAreas(),
+    areas: allAreas({ electronics: boat1Electronics }),
     timeline: [],
-    tests: [],
+    tests: [...boat1ElectronicsTests],
     lessons: { wentWrong: '', changed: '' },
     docs: defaultDocs(),
   },
@@ -89,9 +97,9 @@ export const boats = [
     ],
     description: '',
     specs: [],
-    areas: allAreas(),
+    areas: allAreas({ electronics: boat2Electronics }),
     timeline: [],
-    tests: [],
+    tests: [...boat2ElectronicsTests],
     lessons: { wentWrong: '', changed: '' },
     docs: defaultDocs(),
   },

@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MediaSlot, Pending, SpecList, Enter } from './primitives';
 import Carousel from './Carousel';
 import DiagramFrame from './DiagramFrame';
+
+// three.js only loads for an area that has a model.
+const ModelViewer = lazy(() => import('./ModelViewer'));
 
 /**
  * One feature row (spec §4.3). Rows alternate: odd rows put the media on the
@@ -52,12 +55,18 @@ const SubsystemDetail = ({ area }) => {
       <h2 className="font-display text-m-h2 md:text-h2 text-text mb-10">{area.name}</h2>
 
       <div className="grid gap-10 xl:gap-16 items-center xl:grid-cols-[7fr_5fr]">
-        <MediaSlot
-          label={area.video.label}
-          src={area.video.src}
-          alt={area.video.alt}
-          ratio="aspect-video"
-        />
+        {area.model ? (
+          <Suspense fallback={<MediaSlot label={area.model.label} ratio="aspect-video" />}>
+            <ModelViewer model={area.model} />
+          </Suspense>
+        ) : (
+          <MediaSlot
+            label={area.video.label}
+            src={area.video.src}
+            alt={area.video.alt}
+            ratio="aspect-video"
+          />
+        )}
         {area.summary ? (
           <p className="text-m-body-lg md:text-body-lg text-text-2 max-w-prose">{area.summary}</p>
         ) : (

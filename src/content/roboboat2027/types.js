@@ -46,11 +46,20 @@
  */
 
 /**
+ * @typedef {Object} Model
+ * @property {string} src      .glb under public/ (meshopt compression is fine).
+ * @property {string} alt
+ * @property {string} label    Shown while the 3D viewer loads.
+ * @property {string} [caption]
+ */
+
+/**
  * @typedef {Object} AreaContent
  * @property {AreaId} id
  * @property {string} name
  * @property {Media} cardImage
  * @property {Media} video
+ * @property {Model} [model]   Interactive 3D model shown in place of the video.
  * @property {string} summary
  * @property {Feature[]} features  Exactly 3 in the layout.
  * @property {Diagram} [diagram]
