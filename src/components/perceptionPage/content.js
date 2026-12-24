@@ -1,3 +1,12 @@
+import lidarPhoto from "../../assets/perception/real/lidar.webp";
+import lidarVideo from "../../assets/perception/real/lidar.mp4";
+import cameraPhoto from "../../assets/perception/real/camera.webp";
+import cameraVideo from "../../assets/perception/real/camera.mp4";
+import insPhoto from "../../assets/perception/real/ins.webp";
+import insVideo from "../../assets/perception/real/ins.mp4";
+import fusionPhoto from "../../assets/perception/real/fusion.webp";
+import fusionVideo from "../../assets/perception/real/fusion.mp4";
+
 // Text of the USV perception page. Every claim here comes from the vanttec_usv repo
 // (src/visionsystemx README, SIM_VISION.md and config/).
 
@@ -47,25 +56,25 @@ export const perceptionSection = {
       id: "lidar",
       name: "LiDAR",
       text: "A Velodyne VLP-16 spins on the mast and sends laser pulses all around the boat. It measures how long each pulse takes to come back, so every object gets a distance. A LiDAR point has no color, so the LiDAR alone cannot tell a red buoy from a green one.",
-      view: { kind: "camera", stage: "points", alt: "The LiDAR points on the course, with no color and no class" },
+      view: { photo: lidarPhoto, video: lidarVideo, kind: "camera", stage: "points", alt: "A Velodyne VLP-16 scan: every point has a distance but no color" },
     },
     {
       id: "camera",
       name: "Camera",
       text: "A Logitech C920 looks ahead of the boat at 1280 × 720. The camera sees the colors and the shapes of the buoys, but a single image cannot tell how far away they are.",
-      view: { kind: "camera", stage: "camera", alt: "The camera image of the course, with buoys and poles" },
+      view: { photo: cameraPhoto, video: cameraVideo, kind: "camera", stage: "camera", alt: "The boat camera at Presa de la Boca, with a YOLO box on each pole" },
     },
     {
       id: "ins",
       name: "INS",
       text: "An SBG Ellipse-2D combines two GNSS antennas with an inertial sensor. It gives the position and the heading of the boat many times each second, so every buoy that the boat detects goes to its correct place on the global map.",
-      view: { kind: "map", alt: "The global map of the course, with every buoy at its place" },
+      view: { photo: insPhoto, video: insVideo, kind: "map", alt: "The INS position over 10 minutes, with the boat tied to the dock" },
     },
     {
       id: "compute",
       name: "Fusion",
       text: "An NVIDIA Jetson runs a YOLO model on every frame and finds eight classes of buoys and markers. It joins each box with the LiDAR points inside it, so each buoy gets both its class and its distance.",
-      view: { kind: "camera", stage: "range", alt: "The camera image with a box, a class, and a distance on every buoy" },
+      view: { photo: fusionPhoto, video: fusionVideo, kind: "camera", stage: "range", alt: "A YOLO box on a green pole, with the LiDAR points inside it" },
     },
   ],
   more: { label: "Explore how the boat sees the course (TODO)", to: PERCEPTION_PAGE },

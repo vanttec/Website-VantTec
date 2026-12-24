@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import SensorStage from "./SensorStage";
 import CameraView from "./CameraView";
 import { RememberArt } from "./illustrations";
@@ -47,6 +48,22 @@ const names = Object.fromEntries(P.sensors.map((s) => [s.id, s.name]));
 // buoys in a band, so it keeps its whole height, in the middle of the frame,
 // and fades out at its sides.
 const View = ({ view, wide }) => {
+  const reduce = useReducedMotion();
+  // A real clip from the boat, for the team review. It fills the same frame
+  // as the illustration and is cut to fit. The photo is its first image, and
+  // it stays still with reduced motion.
+  if (view.video || view.photo) {
+    const fill = "absolute inset-0 h-full w-full object-cover";
+    return (
+      <div className="relative overflow-hidden bg-[#0B0E1A]" style={{ aspectRatio: wide ? WIDE_ASPECT : VIEW_ASPECT }}>
+        {view.video && !reduce ? (
+          <video src={view.video} poster={view.photo} className={fill} autoPlay muted loop playsInline preload="metadata" aria-label={view.alt} />
+        ) : (
+          <img src={view.photo} alt={view.alt} className={fill} loading="lazy" decoding="async" />
+        )}
+      </div>
+    );
+  }
   const art = view.kind === "map" ? <RememberArt /> : <CameraView stage={view.stage} title={view.alt} />;
   if (!wide) return art;
   // Every view, the INS map too, fills the width and is cut at the top and bottom.
