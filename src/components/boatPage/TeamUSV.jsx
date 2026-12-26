@@ -73,7 +73,7 @@ const MemberCard = ({ name, role, img }) => (
       </span>
     </div>
     {/* Photo */}
-    <div className="relative overflow-hidden w-88 h-52 sm:w-88 sm:h-60 md:w-60 md:h-64 lg:w-72 lg:h-72 shrink-0">
+    <div className="relative overflow-hidden w-88 h-52 sm:w-88 sm:h-60 md:w-60 md:h-64 2xl:w-72 2xl:h-72 shrink-0">
       <img
         src={img}
         alt={name}
@@ -96,7 +96,7 @@ const MobileCard = ({ name, role, img }) => (
       <p className="text-white font-quicksand font-bold text-xs leading-tight">
         {name}
       </p>
-      <p className="text-gray-300 font-quicksand text-[10px]">{role}</p>
+      <p className="text-gray-300 font-quicksand text-xs">{role}</p>
     </div>
   </div>
 );
@@ -127,14 +127,14 @@ const DarkSeparator = ({ position }) => (
 const TeamUSV = () => (
   <section className="bg-[#1a1a1a] w-full py-16 md:py-24 overflow-hidden">
     {/* === Desktop Layout (md+) === */}
-    <div className="hidden md:block px-8 md:-px-16">
+    <div className="hidden xl:block px-8">
       {/* Row 1: Title + 2 members */}
       <div className="relative z-30">
         <DiagonalBand color="#427175" opacity={0.6} />
         <DarkSeparator position="top" />
         <div className="relative z-10 flex items-end justify-between" style={{ transform: "skewY(-3deg)" }}>
           {/* Title block — acts as the "first column" so members align with rows below */}
-          <div className="shrink-0 py-8 md:py-14 md:px-2">
+          <div className="min-w-0 py-14 px-2">
             <h2 className="font-quicksand text-white text-4xl md:text-3xl lg:text-6xl font-bold leading-tight">
               The minds behind the boat.
             </h2>
@@ -175,7 +175,7 @@ const TeamUSV = () => (
     </div>
 
     {/* === Mobile Layout (< md) === */}
-    <div className="md:hidden px-6">
+    <div className="xl:hidden px-6 md:px-10 max-w-5xl mx-auto">
       <div className="mb-10">
         <h2 className="font-quicksand text-white text-3xl font-bold leading-tight">
           The minds behind the boat.
@@ -184,7 +184,7 @@ const TeamUSV = () => (
           2026.
         </h2>
       </div>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {[...row1, ...row2, ...row3].map((m) => (
           <MobileCard key={m.name} {...m} />
         ))}
