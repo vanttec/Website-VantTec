@@ -259,7 +259,7 @@ const SessionCard = ({ number, title, objective, results,
       <div className="flex-1 px-8 py-8 flex flex-col gap-5">
 
         <div>
-          <p className="font-raleway text-[#F0900D] text-[10px] uppercase tracking-[0.2em] mb-2">
+          <p className="font-raleway text-[#F0900D] text-xs uppercase tracking-[0.2em] mb-2">
             Objective
           </p>
           <p className="font-raleway text-white text-sm leading-relaxed">
@@ -268,7 +268,7 @@ const SessionCard = ({ number, title, objective, results,
         </div>
 
         <div>
-          <p className="font-raleway text-[#F0900D] text-[10px] uppercase tracking-[0.2em] mb-2">
+          <p className="font-raleway text-[#F0900D] text-xs uppercase tracking-[0.2em] mb-2">
             Results
           </p>
           <div className="flex flex-col gap-1.5">
@@ -286,7 +286,7 @@ const SessionCard = ({ number, title, objective, results,
         </div>
 
         <div className="border-t border-[#49C1D2]/10 pt-4">
-          <p className="font-raleway text-[#EFA232] text-[10px] uppercase tracking-[0.2em] mb-2">
+          <p className="font-raleway text-[#EFA232] text-xs uppercase tracking-[0.2em] mb-2">
             Key Takeaway
           </p>
           <p className="font-raleway text-white/60 text-sm leading-relaxed italic">
@@ -317,10 +317,10 @@ const TestingUUV = () => (
         className="relative z-10 px-6 py-10"
         style={{ transform: "skewY(-3deg)" }}
       >
-        <h2 className="font-raleway text-white text-7xl font-extrabold leading-[0.9] uppercase">
+        <h2 className="font-raleway text-white text-[clamp(2.5rem,12vw,4.5rem)] font-extrabold leading-[0.9] uppercase">
           Testing &amp;
         </h2>
-        <h2 className="font-raleway text-[#49C1D2] text-7xl font-extrabold mt-1 leading-[0.9] uppercase">
+        <h2 className="font-raleway text-[#49C1D2] text-[clamp(2.5rem,12vw,4.5rem)] font-extrabold mt-1 leading-[0.9] uppercase">
           Validation.
         </h2>
       </div>
@@ -347,7 +347,7 @@ const TestingUUV = () => (
     {/* ── BLOCK 1: Pre-Test Procedures ─────────────────────────── */}
     <div className="px-6 md:px-16 mt-12">
       <BlockLabel>Pre-Test Procedures</BlockLabel>
-      <p className="font-raleway text-white/50 text-sm mb-6">
+      <p className="font-raleway text-white/70 text-sm mb-6">
         Executed before every water session without exception.
       </p>
 
@@ -369,7 +369,7 @@ const TestingUUV = () => (
     {/* ── BLOCK 2: Water Test Sessions ─────────────────────────── */}
     <div className="px-6 md:px-16 mt-16">
       <BlockLabel>Water Test Sessions</BlockLabel>
-      <p className="font-raleway text-white/50 text-sm mb-8">
+      <p className="font-raleway text-white/70 text-sm mb-8">
         6 sessions completed. Each session informed the next iteration.
       </p>
 
