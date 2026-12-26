@@ -9,61 +9,54 @@
   --star: var(--color-success);
 }
 
-/* ---- Wave tiles. An SVG background can't read CSS variables, so these two
-   strokes repeat the dark theme's `data` and `muted` values. ---- */
-.rb27 .course-rail {
-  --wake-lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='120'%3E%3Cpath d='M18 -60C11.33 -40 11.33 -20 18 0C24.67 20 24.67 40 18 60S11.33 100 18 120S24.67 160 18 180' fill='none' stroke='%238FD8FF' stroke-width='2'/%3E%3C/svg%3E");
-  --wake-dim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='120'%3E%3Cpath d='M18 -60C11.33 -40 11.33 -20 18 0C24.67 20 24.67 40 18 60S11.33 100 18 120S24.67 160 18 180' fill='none' stroke='%23B3C3DC' stroke-opacity='.35' stroke-width='2' stroke-dasharray='2 7' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-
 /* ---- A · Course ---- */
 
-.rb27 .course-rail-holder {
+/* A red and a green buoy at each gate, wide enough for the route boat. The
+   gates sit left and right in turn, so the route wiggles between them. They
+   move with `left`, not `transform`, because the route measures offsets. */
+.rb27 .course-gate {
+  --buoy: calc(8px + .2 * var(--route-channel));
+  --half: calc(6px + .3 * var(--route-channel)); /* half the opening */
   position: absolute;
-  z-index: 1; /* painted last, so the stops don't need their own GPU layers */
-  inset: 0 auto 0 0;
-  width: 36px;
-  pointer-events: none;
+  top: 24px;
+  left: calc(18px - .25 * var(--route-channel));
 }
-.rb27 .course-rail {
+.rb27 li:nth-child(even) > .course-gate { left: calc(18px + .25 * var(--route-channel)); }
+
+.rb27 .course-buoy {
   position: absolute;
-  inset: 0 0 auto 0;
-  overflow: hidden;
-  background: var(--wake-lit) 0 0 / 36px 120px repeat-y;
+  top: calc(var(--buoy) / -2);
+  width: var(--buoy);
+  height: var(--buoy);
 }
-/* Slides down to uncover the bright line. Matches the section background. */
-.rb27 .course-rail-cover {
-  position: absolute;
-  inset: 0;
-  background: var(--color-bg);
-  will-change: transform;
-}
-.rb27 .course-rail::after {
+.rb27 .course-buoy-port { left: calc(-1 * (var(--half) + var(--buoy))); }
+.rb27 .course-buoy-star { left: var(--half); }
+/* Ripple on the water around the buoy */
+.rb27 .course-buoy::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: var(--wake-dim) 0 0 / 36px 120px repeat-y;
+  inset: 58% -28% -14%;
+  border: 1px solid color-mix(in srgb, var(--color-data) 45%, transparent);
+  border-radius: 50%;
+  background: rgb(1 7 46 / .35);
 }
-.rb27 .course-boat {
-  position: absolute;
-  top: 0;
-  left: 18px;
-  width: 22px;
-  height: 30px;
-  margin: -15px 0 0 -11px;
-  color: var(--color-text);
-  will-change: transform;
+.rb27 .course-buoy img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  filter: saturate(.35) brightness(.7);
+  transition: filter 180ms cubic-bezier(.22, .8, .24, 1);
+  animation: rb27-bob 3.2s ease-in-out infinite alternate;
 }
+.rb27 .course-buoy-star img { animation-delay: -1.6s; }
+@keyframes rb27-bob { from { transform: translateY(-1px); } to { transform: translateY(1.5px); } }
+.rb27 [data-state="passed"] > .course-gate img,
+.rb27 [data-state="current"] > .course-gate img { filter: none; }
 
-/* A red and a green buoy straddle the line at each gate. */
-.rb27 .course-gate {
-  position: absolute;
-  z-index: 2; /* above the rail's cover, or upcoming buoys would be hidden */
-  top: 24px;
-  left: 18px;
-  transform: translate3d(var(--gate-x, 0), 0, 0);
-}
-.rb27 .course-buoy,
+/* ---- Logbook buoys ---- */
 .rb27 .log-buoy {
   position: absolute;
   width: 10px;
@@ -72,11 +65,6 @@
   background: var(--color-surface-raised);
   transition: background-color 180ms cubic-bezier(.22, .8, .24, 1);
 }
-.rb27 .course-buoy { top: -5px; }
-.rb27 .course-buoy-port { left: -18px; color: var(--port); }
-.rb27 .course-buoy-star { left: 8px; color: var(--star); }
-.rb27 [data-state="passed"] > .course-gate .course-buoy,
-.rb27 [data-state="current"] > .course-gate .course-buoy { background: currentColor; }
 
 /* ---- B · Logbook ---- */
 
@@ -139,8 +127,6 @@
 /* ---- Reduced motion: same content, nothing travels ---- */
 
 @media (prefers-reduced-motion: reduce) {
-  .rb27 .course-boat,
-  .rb27 .course-rail-cover,
   .rb27 .log-boat { display: none; }
-  .rb27 .course-gate .course-buoy { background: currentColor; }
+  .rb27 .course-gate img { filter: none; }
 }
