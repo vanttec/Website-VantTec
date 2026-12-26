@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import ContactUs from '../../components/homePage/ContactUs';
 import { Container, MediaSlot, Enter } from '../../components/roboboat2027/primitives';
 import { FOCUS } from '../../components/roboboat2027/utils';
 import FleetCard from '../../components/roboboat2027/FleetCard';
@@ -20,7 +20,7 @@ import { sponsors } from '../../content/roboboat2027/sponsors';
 import { AREA_IDS } from '../../content/roboboat2027/types';
 
 // Page 1 — RoboBoat 2027 overview (build spec §3).
-// Order: hero → fleet → one section per boat → team → sponsors → footer.
+// Order: hero → fleet → one section per boat → team → sponsors → contact.
 // RouteLine draws the boat's route between the elements marked data-route.
 
 const BoatSection = ({ boat }) => (
@@ -118,7 +118,7 @@ const RoboBoat2027 = () => {
       </Container>
 
       <div className="relative z-[1] mt-32">
-        <Footer />
+        <ContactUs fadeFrom="var(--color-bg)" />
       </div>
     </div>
   );
