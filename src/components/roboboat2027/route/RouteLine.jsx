@@ -28,9 +28,9 @@ const boxOf = (el, root) => {
 const measure = (root) => {
   const one = (name) => root.querySelector(`[data-route="${name}"]`);
   const children = (el) => (el ? [...el.children] : []);
-  const [title, fleet, dock, team] = ['fleet-title', 'fleet', 'dock', 'team'].map(one);
+  const [title, fleet, team, contact] = ['fleet-title', 'fleet', 'team', 'contact'].map(one);
   const boats = [...root.querySelectorAll('[data-route="boat"]')];
-  if (!title || !fleet || !dock || !team || !boats.length) return null;
+  if (!title || !fleet || !team || !contact || !boats.length) return null;
 
   const box = (el) => boxOf(el, root);
   const channel = parseFloat(getComputedStyle(root).getPropertyValue('--route-channel'));
@@ -38,6 +38,10 @@ const measure = (root) => {
     ...children(fleet),
     ...boats.flatMap((b) => children(b.querySelector('[data-route="areas"]'))),
   ];
+  // The route dies out over the upper part of Contact Us, before its title
+  const { top, bottom } = box(contact);
+  const end = top + Math.min(bottom - top, window.innerHeight) * 0.3;
+  const fade = { from: top - channel, to: end };
   const route = buildRoute(
     routeWaypoints({
       width: root.clientWidth,
@@ -49,13 +53,15 @@ const measure = (root) => {
         box: box(b),
         cards: children(b.querySelector('[data-route="areas"]')).map(box),
       })),
-      dock: { ...box(dock), sectionTop: box(team).top },
+      team: box(team),
+      contact: { top, end },
     }),
     channel * RADIUS,
   );
   return {
     route,
     channel,
+    fade,
     chunks: toChunks(route),
     cards: cardEls.map((el) => ({ el, box: box(el) })),
     width: root.clientWidth,
@@ -96,7 +102,7 @@ const RouteLine = ({ rootRef }) => {
 
   useEffect(() => {
     if (!plan) return undefined;
-    const { route, chunks, channel, cards } = plan;
+    const { route, chunks, channel, cards, fade } = plan;
     const viewport = window.innerHeight;
     const maxScroll = document.documentElement.scrollHeight - viewport;
     const toDistance = scrollToDistance(route.marks, viewport, maxScroll);
@@ -127,7 +133,12 @@ const RouteLine = ({ rootRef }) => {
       const turn = `rotate(${Math.atan2(by - ay, bx - ax)}rad)`;
       if (boatRef.current) {
         boatRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        boatRef.current.style.visibility = s > 0 ? 'visible' : 'hidden';
+        // Evaporates: thins out, blurs and swells as it sinks into Contact Us
+        const gone = Math.min(Math.max((y - fade.from) / (fade.to - fade.from), 0), 1);
+        boatRef.current.style.visibility = s > 0 && gone < 1 ? 'visible' : 'hidden';
+        boatRef.current.style.opacity = 1 - gone;
+        boatRef.current.style.filter = gone ? `blur(${(gone * 10).toFixed(1)}px)` : '';
+        hullRef.current.style.scale = shadowRef.current.style.scale = 1 + gone * 0.5;
         hullRef.current.style.transform = turn;
         shadowRef.current.style.transform = turn;
       }
@@ -175,12 +186,17 @@ const RouteLine = ({ rootRef }) => {
 
   const track = useMemo(() => plan?.chunks.map((c) => c.d).join(''), [plan]);
   if (!plan) return null;
-  const { chunks, channel, width, height } = plan;
+  const { chunks, channel, width, height, fade } = plan;
+  const mask = `linear-gradient(to bottom, #000 ${fade.from}px, transparent ${fade.to}px)`;
   const beam = channel * BEAM;
   const hull = { width: beam * BOAT_ASPECT, height: beam, left: (-beam * BOAT_ASPECT) / 2, top: -beam / 2 };
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+      style={{ maskImage: mask, WebkitMaskImage: mask }}
+    >
       <svg width={width} height={height} fill="none" strokeWidth={channel * STRIPE} className="absolute inset-0">
         <path d={track} className="route-track" />
         {chunks.map((c, i) => (

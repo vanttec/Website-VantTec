@@ -64,7 +64,6 @@ const RoboBoat2027 = () => {
       {/* Top when arriving from a link; last position when coming back */}
       <ScrollMemory />
       <Navbar />
-      <RouteLine rootRef={rootRef} />
       <RouteHero />
 
       <Container className="route-lanes relative z-[1]">
@@ -103,8 +102,8 @@ const RoboBoat2027 = () => {
           <HistoryDesigns />
         </Enter>
 
-        {/* Team: extra room above, where the route turns to the dock */}
-        <Enter className="pt-32 md:pt-48 xl:pt-56">
+        {/* Team */}
+        <Enter className="pt-18 md:pt-32">
           <MemberStrip
             members={team}
             teamPhoto={{ label: 'Team photo', alt: 'VantTEC RoboBoat 2027 team' }}
@@ -117,9 +116,14 @@ const RoboBoat2027 = () => {
         </Enter>
       </Container>
 
-      <div className="relative z-[1] mt-32">
+      {/* No z-index here, so the end of the route paints over the photo and
+          still passes behind the Contact Us text */}
+      <div data-route="contact" className="relative mt-32">
         <ContactUs fadeFrom="var(--color-bg)" />
       </div>
+
+      {/* After Contact Us in the DOM so it draws over it; sections with z-[1] stay on top */}
+      <RouteLine rootRef={rootRef} />
     </div>
   );
 };
