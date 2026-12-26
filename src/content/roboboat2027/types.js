@@ -60,6 +60,7 @@
  * @property {Media} cardImage
  * @property {Media} video
  * @property {Model} [model]   Interactive 3D model shown in place of the video.
+ * @property {boolean} [showcase] Electronics only: render the v4 showcase instead of this layout.
  * @property {string} summary
  * @property {Feature[]} features  Exactly 3 in the layout.
  * @property {Diagram} [diagram]

@@ -16,12 +16,13 @@ import {
 const slot = (label, alt = label) => ({ src: undefined, alt, label });
 
 /** One subsystem area, pre-shaped with the 3 feature rows the layout expects. */
-const area = (id, { summary = '', features, diagram, model } = {}) => ({
+const area = (id, { summary = '', features, diagram, model, showcase = false } = {}) => ({
   id,
   name: AREA_NAME[id],
   cardImage: slot(AREA_CARD_LABEL[id], `${AREA_NAME[id]} — ${AREA_CARD_LABEL[id]}`),
   video: slot(`${AREA_NAME[id]} video`),
   model,
+  showcase,
   summary,
   features:
     features ??

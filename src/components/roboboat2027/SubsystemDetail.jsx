@@ -5,6 +5,8 @@ import DiagramFrame from './DiagramFrame';
 
 // three.js only loads for an area that has a model.
 const ModelViewer = lazy(() => import('./ModelViewer'));
+// The Electronics showcase (v4 design) only loads where an area asks for it.
+const ElectronicsShowcase = lazy(() => import('./electronics/ElectronicsShowcase'));
 
 /**
  * One feature row (spec §4.3). Rows alternate: odd rows put the media on the
@@ -49,6 +51,19 @@ const FeatureRow = ({ feature, flip }) => {
  */
 const SubsystemDetail = ({ area }) => {
   const [expanded, setExpanded] = useState(false);
+
+  // An area can opt into its own showcase layout (Electronics, see
+  // content/roboboat2027/electronics.js). Every other area keeps the shared one.
+  if (area.showcase) {
+    return (
+      <div className="pt-12 mt-12 border-t border-border">
+        <h2 className="font-display text-m-h2 md:text-h2 text-text">{area.name}</h2>
+        <Suspense fallback={<MediaSlot label={`${area.name} · loading`} ratio="aspect-video" />}>
+          <ElectronicsShowcase />
+        </Suspense>
+      </div>
+    );
+  }
 
   return (
     <div className="pt-12 mt-12 border-t border-border">

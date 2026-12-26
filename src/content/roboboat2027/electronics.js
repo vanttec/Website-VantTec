@@ -13,6 +13,10 @@ const slot = (label) => ({ src: undefined, alt: label, label });
 /* ------------------------------------------------------------------ Boat 1 */
 
 export const boat1Electronics = {
+  // Show the full Electronics showcase (v4 design: 3D boat, wiring, PCB,
+  // failure log, gallery) instead of the shared layout. Its content lives in
+  // electronicsShowcase.js. Set to false to go back to the fields below.
+  showcase: true,
   summary:
     'Electronics takes power from two 14.8 V packs and turns the computer’s decisions into thrust. A custom STM32 board drives four ESCs and talks CAN with the Jetson and the mechanism board; sensors feed the Jetson directly.',
   model: {

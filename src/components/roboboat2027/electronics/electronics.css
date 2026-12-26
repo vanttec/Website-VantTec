@@ -1,0 +1,271 @@
+.elx{color-scheme:dark;--bg:#193962;--deep:#132d50;--card:#22487d;--card2:#2a518c;--line:rgba(255,255,255,.14);--ink:#fff;--muted:#bfd0e8;--accent:#fed23e;--pass:#6fe0a8;--fail:#ff8b8b;--prog:#f5a95c;--can:#5ad1ff;--pwm:#ffffff;--pow:#fed23e;--data:#b48cff;--mono:"JetBrains Mono",ui-monospace,monospace}
+.elx, .elx *{box-sizing:border-box;min-width:0}
+.elx{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.elx h1,.elx h2,.elx h3{font-family:Quicksand,Nunito,sans-serif;line-height:1.08;margin:0}
+.elx h1{font-size:clamp(40px,6vw,56px)}.elx h2{font-size:clamp(30px,4vw,42px)}.elx h3{font-size:20px}
+.elx a{color:inherit}
+.elx p{margin:0}
+.elx button{font:inherit;color:inherit;cursor:pointer}
+.elx :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.elx .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* viewer */
+.elx .x-hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:26px}
+@media(max-width:900px){.elx .x-hero{grid-template-columns:minmax(0,1fr)}}
+.elx .stage{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#2f5c99 0%,#1d3f6d 55%,#14304f 100%);border:1px solid var(--line);aspect-ratio:16/11;min-height:360px}
+@media(max-width:600px){.elx .stage{aspect-ratio:auto;height:64vh;min-height:420px}}
+.elx .stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.elx .pins{position:absolute;inset:0;pointer-events:none}
+.elx .pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;transform:translate(-9px,-50%);background:none;border:0;padding:0;white-space:nowrap;padding:13px;margin:-13px}
+.elx .pin i{width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(254,210,62,.28);flex:none}
+.elx .pin span{display:none;background:rgba(12,28,50,.85);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}
+.elx .pins.all .pin span,.elx .pin:hover span,.elx .pin:focus-visible span,.elx .pin[aria-pressed=true] span{display:block}
+.elx .pin[aria-pressed=true] span{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+.elx .pin.dim{opacity:.45}
+
+.elx .tools{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.elx .tools button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(12,28,50,.8);font-size:14px;font-weight:700}
+.elx .tools button[aria-pressed=true]{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+.elx .key{display:none;gap:4px;flex-wrap:wrap;font-size:13px;margin-left:auto;background:rgba(12,28,50,.85);border-radius:999px;padding:4px}
+.elx .tools .key button{min-height:32px;padding:0 12px;border:0;background:none;font-size:13px;color:var(--muted)}
+.elx .tools .key button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--ink)}
+.elx .pins.wiring .pin{visibility:hidden!important}
+.elx .pins.wiring .pin.wired{visibility:visible!important}
+.elx .pins.wiring .pin.wired i{width:8px;height:8px;box-shadow:none;background:#fff}
+.elx .pins.wiring .pin.wired span{display:block;font-size:12px;padding:2px 7px}
+.elx .pins.wiring .pin.wired.left span{position:absolute;right:calc(100% - 10px);top:50%;transform:translateY(-50%)}
+.elx .key.on{display:flex}
+.elx .key b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.elx .load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:15px}
+.elx .load .bar{width:220px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:10px auto 0;overflow:hidden}
+.elx .load .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.elx .pcbstage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(110% 90% at 50% 40%,#2f5c99,#14304f);border:1px solid var(--line);aspect-ratio:5/4}
+.elx .pcbstage canvas{display:block;width:100%;height:100%;touch-action:none}
+.elx .pcbstage .layer{position:absolute;inset:8% 8% 16%;width:84%;height:76%;object-fit:contain;opacity:0;transition:opacity .35s;pointer-events:none}
+.elx .pcbstage[data-view=top] .layer[data-for=top],.elx .pcbstage[data-view=bottom] .layer[data-for=bottom]{opacity:1}
+.elx .pcbstage:not([data-view="3d"]) canvas{visibility:hidden}.elx .pcbstage:not([data-view="3d"]) .pins{display:none}
+.elx .pcbtools{position:static;margin-top:10px}.elx .pcbtools button{background:var(--deep)}
+.elx .pcbinfo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;min-height:68px}
+.elx .pcbinfo b{display:block}.elx .pcbinfo small{font-family:var(--mono);color:var(--muted);font-weight:400;margin-left:6px}.elx .pcbinfo span{color:var(--muted);font-size:15px}
+.elx .hint{position:absolute;top:12px;left:14px;font-size:13px;color:var(--muted)}
+/* side panel */
+.elx .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.elx .panel .kicker{font-size:14px;color:var(--accent);font-weight:700}
+.elx .panel h3{font-size:24px}
+.elx .panel p{color:var(--muted)}
+.elx .specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}
+.elx .specs dt{color:var(--muted)}
+.elx .specs dd{margin:0;font-family:var(--mono);font-size:13px}
+.elx .chips{display:flex;flex-wrap:wrap;gap:6px}
+.elx .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.elx .chip.can{border-color:var(--can);color:var(--can)}.elx .chip.pwm{border-color:#fff}.elx .chip.pow{border-color:var(--pow);color:var(--pow)}.elx .chip.data{border-color:var(--data);color:var(--data)}
+.elx .mod{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.elx .mod.real{background:rgba(111,224,168,.16);color:var(--pass)}.elx .mod.ph{background:rgba(245,169,92,.16);color:var(--prog)}
+.elx .src{font-size:13px}
+.elx .pending{font-family:var(--mono);font-size:12px;color:var(--prog)}
+.elx .panel .back{align-self:flex-start;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;margin-top:auto}
+/* stats */
+.elx .x-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:700px){.elx .x-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.elx .x-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.elx .x-stat b{display:block;font-family:Quicksand;font-size:34px;line-height:1.1;color:var(--accent)}
+.elx .x-stat span{font-size:14px;color:var(--muted)}
+.elx section{padding:70px 0 0}
+.elx section>.wrap>h2{margin-bottom:8px}
+.elx .lede{color:var(--muted);max-width:68ch;margin-bottom:26px}
+/* features */
+.elx .feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:34px}
+.elx .feature.flip>figure{order:2}
+@media(max-width:800px){.elx .feature{grid-template-columns:minmax(0,1fr)}.elx .feature.flip>figure{order:0}}
+.elx figure{margin:0}
+.elx .frame{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
+.elx .frame img{display:block;width:100%;height:auto}
+.elx .frame.dark{background:var(--deep)}
+.elx figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.elx .expand{position:absolute;top:10px;right:10px;background:rgba(12,28,50,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.elx .wwar{display:grid;gap:10px}
+.elx .wwar div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.elx .wwar b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+.elx .wwar p{font-size:15px}
+/* boat 2 flow */
+.elx .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--deep);border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:24px;margin-top:20px}
+@media(max-width:800px){.elx .flow{grid-template-columns:minmax(0,1fr)}}
+.elx .col{display:grid;gap:12px}
+.elx .node{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.elx .node b{display:block}
+.elx .node small{display:block;color:var(--muted);font-size:13px}
+.elx .node .bus{float:right;margin-left:8px}
+.elx .mcu{background:var(--accent);color:#1a1a1a;border-radius:16px;padding:20px;text-align:center}
+.elx .mcu b{font-family:Quicksand;font-size:24px;display:block}
+.elx .mcu small{font-size:14px}
+.elx .fstep,.elx .fconn,.elx .floop,.elx .node .short{display:none}
+@media(max-width:800px){
+  .elx .flow{gap:0;padding:18px 14px}
+  .elx .fstep{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .elx .fstep span{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#1a1a1a;display:grid;place-items:center;font-weight:700;letter-spacing:0}
+  .elx #ins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .elx #outs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .elx .node{text-align:center;padding:10px 6px;display:flex;flex-direction:column;align-items:center}
+  .elx .node b{font-size:14px;line-height:1.2;hyphens:manual}
+  .elx .node .bus{float:none;margin:6px 0 4px;font-size:11px;padding:2px 8px}
+  .elx .node .bus em{display:none}
+  .elx .node .long{display:none}.elx .node .short{display:block;font-size:12px;line-height:1.3}
+  .elx .mcu{padding:14px 12px}.elx .mcu b{font-size:20px}.elx .mcu small{font-size:13px}
+  .elx .fconn{display:flex;justify-content:center;height:46px;position:relative;margin:4px 0 6px}
+  .elx .fconn i{position:relative;width:2px;height:100%;background:repeating-linear-gradient(to bottom,rgba(254,210,62,.55) 0 5px,transparent 5px 9px)}
+  .elx .fconn i::before{content:'';position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:7px solid var(--accent);border-bottom:0}
+  .elx .fconn i::after{content:'';position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:drip 1.6s linear infinite}
+  .elx .fconn.split i:nth-child(2)::after{animation-delay:.8s}
+  .elx .fconn.split{justify-content:space-around}
+  .elx .fconn span{position:absolute;left:calc(50% + 14px);top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .elx .floop{display:block;margin:12px 0 0;padding:8px 10px;border:1px dashed rgba(254,210,62,.45);border-radius:10px;font-size:13px;color:#ffe9a8;text-align:center}
+}
+@keyframes drip{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.elx .fconn i::after{animation:none;top:40%}}
+.elx .qs{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.elx .qs span{background:rgba(245,169,92,.15);border:1px solid var(--prog);color:#ffd0a3;border-radius:10px;padding:6px 10px;font-size:14px}
+.elx table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.elx th,.elx td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.elx th{font-size:13px;color:var(--muted);font-weight:700}
+.elx td:first-child{color:var(--muted)}
+.elx td.win{color:var(--accent);font-weight:700}
+@media(max-width:600px){.elx table{font-size:13px}.elx th,.elx td{padding:8px 6px}}
+/* cards */
+.elx .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.elx .x-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.elx button.x-card:hover{border-color:var(--accent)}
+.elx .x-card .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.elx .x-card .top em{font-style:normal;font-size:13px;color:var(--accent);white-space:nowrap}
+.elx .x-card p{color:var(--muted);font-size:15px}
+/* tests */
+.elx .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.elx .filters button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:none;padding:0 14px;font-size:14px;font-weight:700}
+.elx .filters button[aria-pressed=true]{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+.elx .log{list-style:none;margin:0;padding:0}
+.elx .log li{display:grid;grid-template-columns:150px minmax(0,1fr) 130px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.elx .log li:last-child{border-bottom:1px solid var(--line)}
+.elx .log .d{font-family:var(--mono);font-size:12px;color:var(--prog)}
+.elx .log .t b{display:block}
+.elx .log .t span{color:var(--muted);font-size:15px}
+.elx .x-badge{justify-self:start;font-family:var(--mono);font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid}
+.elx .x-badge.s-passed{color:var(--pass)}.elx .x-badge.s-failed{color:var(--fail)}.elx .x-badge.s-progress{color:var(--prog)}.elx .x-badge.s-logged{color:var(--muted)}
+@media(max-width:700px){.elx .log li{grid-template-columns:minmax(0,1fr) auto}.elx .log .t{grid-column:1/-1;grid-row:2}}
+.elx .fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+@media(max-width:700px){.elx .fix{grid-template-columns:minmax(0,1fr)}}
+.elx .fix div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.elx .fix b{display:block;margin-bottom:4px}
+.elx .fix div:first-child b{color:var(--fail)}.elx .fix div:last-child b{color:var(--pass)}
+.elx .fix p{color:var(--muted)}
+/* section nav, sticky under the top bar */
+.elx .secnav{position:sticky;top:74px;z-index:15;background:rgba(25,57,98,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+.elx .secnav div{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.elx .secnav a{flex:none;padding:12px 0;text-decoration:none;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap;border-bottom:2px solid transparent}
+.elx .secnav a.on{color:var(--ink);border-color:var(--accent)}
+/* failure log */
+.elx .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fail)}
+.elx .fcount{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.elx .fcount span{font-family:var(--mono);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.elx .fcount b{font-size:16px;margin-right:4px}
+.elx .inc{border:1px solid var(--line);border-radius:18px;background:var(--deep);margin-bottom:18px;overflow:hidden}
+.elx .inc>header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.elx .inc>header .st{border:1px solid;border-radius:999px;padding:2px 10px}
+.elx .st.s-fixed{color:var(--pass)}.elx .st.s-open{color:var(--fail)}.elx .st.s-review{color:var(--prog)}
+.elx .inc>header .area{margin-left:auto;color:var(--ink)}
+.elx .pf{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch}
+.elx .pf>div{padding:22px}
+.elx .pf small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.elx .pf .p small{color:var(--fail)}.elx .pf .s small{color:var(--pass)}
+.elx .pf h3{font-size:22px;margin-bottom:8px}
+.elx .pf p{color:var(--muted)}
+.elx .pf .p{background:linear-gradient(135deg,rgba(255,139,139,.10),transparent 70%)}
+.elx .pf .s{background:linear-gradient(135deg,rgba(111,224,168,.10),transparent 70%)}
+.elx .pf .arrow{display:grid;place-items:center;font-size:26px;color:var(--accent);padding:0}
+.elx .pf img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;margin-top:14px;display:block;background:var(--bg)}
+.elx .pf .ph{aspect-ratio:2/1;border:1px dashed rgba(245,169,92,.6);border-radius:10px;margin-top:14px;display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--mono);font-size:12px;color:var(--prog)}
+@media(max-width:760px){.elx .pf{grid-template-columns:minmax(0,1fr)}.elx .pf .arrow{padding:6px 0;transform:rotate(90deg)}}
+.elx .inc details{border-top:1px solid var(--line);padding:0 22px}
+.elx .inc summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none}
+.elx .inc summary::-webkit-details-marker{display:none}
+.elx .inc summary::before{content:'+';display:inline-block;width:20px;color:var(--accent)}
+.elx .inc details[open] summary::before{content:'–'}
+.elx .inc dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 16px;margin:0 0 16px}
+.elx .inc dt{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
+.elx .inc dd{margin:0}
+.elx .inc .acts{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 18px}
+.elx .inc .acts button,.elx .inc .acts a{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.elx .inc .acts button{background:var(--fail);color:#1a1a1a;border-color:var(--fail)}
+.elx .guards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.elx .guard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.elx .guard small{font-family:var(--mono);font-size:11px;color:var(--fail);text-transform:uppercase;letter-spacing:.06em}
+.elx .guard b{display:block;font-family:Quicksand;font-size:17px;margin:4px 0 6px}
+.elx .guard p{color:var(--muted);font-size:14px}
+.elx .guard em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--pass);margin-top:8px}
+/* failure map in the 3D viewer */
+.elx .panel .incbox{border:1px solid var(--fail);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(255,139,139,.08)}
+.elx .panel .incbox small{font-family:var(--mono);font-size:11px;color:var(--fail)}
+/* power path over the copper */
+.elx .pcbstage .path{position:absolute;inset:8% 8% 16%;width:84%;height:76%;opacity:0;transition:opacity .35s;pointer-events:none}
+.elx .pcbstage[data-view=path] .layer[data-for=top]{opacity:.35}
+.elx .pcbstage[data-view=path] .path{opacity:1}
+.elx .pcbstage:not([data-view="3d"]) canvas{visibility:hidden}
+.elx .path .tr{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 2.2;animation:flow 1.4s linear infinite;filter:drop-shadow(0 0 1.2px currentColor)}
+.elx .path .glow{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.elx .path text{font:600 2.6px Nunito,sans-serif;fill:#fff}
+.elx .path circle{stroke:#0b1a2e;stroke-width:.5}
+@keyframes flow{to{stroke-dashoffset:-10.4}}
+@media(prefers-reduced-motion:reduce){.elx .path .tr{animation:none}}
+.elx .pathkey{display:none;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.elx .pathkey.on{display:flex}
+.elx .pathkey b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+/* mobile menu, phone preview */
+.elx #pclose{border:0;border-radius:999px;background:none;color:var(--muted);font-size:13px;font-weight:700;padding:8px 12px}
+.elx #pclose{border:1px solid var(--line);color:#fff}
+.elx .swipe{display:none;font-size:13px;color:var(--muted);margin:-14px 0 10px}
+/* phones */
+@media(max-width:600px){
+  .elx .secnav{top:0;margin-top:18px}
+  .elx .secnav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+  .elx .secnav a{padding:8px 0;font-size:13px;text-align:center}
+  .elx th .pre{display:none}
+  .elx section{padding-top:52px}
+  .elx .x-hero{margin-top:16px}
+  .elx .tools{left:8px;right:8px;bottom:8px;gap:6px}
+  .elx .tools>button{min-height:36px;padding:0 11px;font-size:13px}
+  .elx .tools .key{order:-1;width:100%;margin:0;border-radius:14px;justify-content:center}
+  .elx .tools .key button{min-height:30px;padding:0 9px;font-size:12px}
+  .elx .hint{font-size:12px;max-width:70%}
+  .elx .panel{padding:18px}
+  .elx .x-stats{gap:8px}.elx .x-stat{padding:12px 14px}.elx .x-stat b{font-size:26px}.elx .x-stat span{font-size:13px}
+  .elx .swipe{display:block}
+  .elx .cards,.elx .guards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 10px;scroll-padding:0 20px;scrollbar-width:none}
+  .elx .cards>*,.elx .guards>*{flex:0 0 82%;scroll-snap-align:start}
+  .elx .pcbtools{gap:6px}.elx .pcbtools button{min-height:36px;padding:0 11px;font-size:13px}
+  .elx .inc>header{padding:12px 16px}.elx .pf>div{padding:16px}.elx .pf h3{font-size:19px}.elx .pf .ph{display:none}
+  .elx .inc details{padding:0 16px}.elx .inc .acts{padding:0 16px 16px}
+  .elx .fcount{margin-bottom:16px}
+}
+/* gallery */
+.elx .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.elx .gal figure{flex:0 0 min(560px,85%);scroll-snap-align:start}
+.elx .gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:var(--deep)}
+.elx .galnav{display:flex;gap:10px;align-items:center;margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.elx .galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:18px}
+/* pager + footer */
+.elx dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw)}
+.elx dialog::backdrop{background:rgba(5,14,28,.85)}
+.elx dialog img{width:100%;border-radius:12px;background:#fff;display:block}
+.elx dialog button{margin-top:10px;background:var(--accent);color:#1a1a1a;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+
+/* ---- Fitting the v4 preview inside the boat page ---- */
+/* Tailwind's preflight resets heading weight; the v4 headings are bold. */
+.elx h1,.elx h2,.elx h3{font-weight:700}
+/* The page's Container already sets the width and side padding. */
+.elx{background:transparent}
+.elx .wrap{max-width:none;padding:0}
+/* Sit under the site's floating navbar (fixed, top-4) and below it in z. */
+.elx .secnav{top:104px;z-index:15;margin-top:0;background:#1a3a63}
+.elx [id]{scroll-margin-top:150px}
+.elx #top3d .x-hero{margin-top:22px}
+@media(max-width:600px){
+  .elx .secnav{top:100px}
+  .elx [id]{scroll-margin-top:170px}
+}
