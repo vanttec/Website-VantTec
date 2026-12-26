@@ -50,12 +50,12 @@ const SecondCarouselDrone = () => (
 
 const DroneProject = () => {
   return (
-    <div className="min-h-screen bg-black text-white p-9 md:p-20">
+    <div className="min-h-screen bg-black text-white px-4 pb-12 pt-28 md:px-20 md:pb-20 md:pt-32">
     <FirstCarouselDrone />
     <div className="max-w-7xl mx-auto">
       <div className="space-y-12">
         <h1 className="py-8 text-5xl md:text-6xl font-bold">Drone</h1>
-          <p className="text-gray-300 leading-relaxed text-justify">
+          <p className="text-gray-300 leading-relaxed text-left md:text-justify">
           The drone project focuses on creating solutions based on autonomous drones, such as package delivery, and participating in competitions like the Mexican Robotics Tournament.
           </p>
       </div>
