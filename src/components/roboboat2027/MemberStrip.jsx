@@ -29,7 +29,7 @@ const MemberStrip = ({ members, teamPhoto }) => {
   const { ref, scrollBy } = useScroller();
 
   return (
-    <div className="flex flex-col gap-10">
+    <div data-route="team" className="flex flex-col gap-10">
       <div className="flex items-center justify-between gap-6">
         <h2 className="font-display text-m-h2 md:text-h2 text-text">
           {members.length ? `${members.length} members` : 'Team'}
@@ -54,12 +54,15 @@ const MemberStrip = ({ members, teamPhoto }) => {
         </div>
       </div>
 
-      <MediaSlot
-        label={teamPhoto.label}
-        src={teamPhoto.src}
-        alt={teamPhoto.alt}
-        ratio="aspect-[16/6]"
-      />
+      {/* The slip at the top centre is where the route ends */}
+      <div data-route="dock" className="route-slip">
+        <MediaSlot
+          label={teamPhoto.label}
+          src={teamPhoto.src}
+          alt={teamPhoto.alt}
+          ratio="aspect-[4/3] md:aspect-[16/6]"
+        />
+      </div>
 
       {members.length ? (
         <div
