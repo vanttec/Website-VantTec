@@ -17,6 +17,24 @@ const toRows = (cards) => {
   return rows.map((r) => r.sort((a, b) => a.left - b.left));
 };
 
+// Height of one swing of the wiggle between two history gates
+const SWING = 220;
+
+/**
+ * S-curves from gate `a` to gate `b`, as short straight steps. An odd number of
+ * swings lands on `b`, and the line runs straight down through both gates.
+ */
+const wiggle = (a, b) => {
+  const height = b.top - a.top;
+  const swings = Math.max(1, 2 * Math.round((height / SWING - 1) / 2) + 1);
+  const steps = Math.ceil(height / 14);
+  return Array.from({ length: steps - 1 }, (_, i) => {
+    const t = (i + 1) / steps;
+    const across = (1 - Math.cos(swings * Math.PI * t)) / 2;
+    return { x: a.left + (b.left - a.left) * across, y: a.top + height * t, smooth: true };
+  });
+};
+
 /** Zigzag through one group of cards, from the `from` lane to the `to` lane. */
 const slalom = (cards, from, to, half) => {
   const rows = toRows(cards);
@@ -64,7 +82,7 @@ const slalom = (cards, from, to, half) => {
  * Waypoints of the whole route. `f` is the height on screen (0 top, 1 bottom)
  * where the boat should be when it reaches that point.
  */
-export const routeWaypoints = ({ width, channel, content, title, fleet, sections, team, contact }) => {
+export const routeWaypoints = ({ width, channel, content, title, fleet, sections, course, team, contact }) => {
   const half = channel / 2;
   const laneL = content.left - half;
   const laneR = content.right + half;
@@ -108,6 +126,23 @@ export const routeWaypoints = ({ width, channel, content, title, fleet, sections
     if (n < sections.length - 1) add(out, lane, rowBottom + channel, 0.42);
   });
 
+  // History: out of the lane above the timeline, wiggling from gate to gate,
+  // and back below it. Tighter corners so the line is straight at the first gate.
+  if (course) {
+    const { gates } = course;
+    const [firstX, lastX] = [gates[0].left, gates[gates.length - 1].left];
+    const inY = course.top - Math.min(24, half);
+    const outY = course.bottom + 36;
+    const r = half;
+    out.push({ x: lane, y: inY, f: 0.8, r }, { x: firstX, y: inY, f: 0.65, r });
+    // f matches CourseHub's ANCHOR, so a year lights up as the boat arrives
+    gates.forEach((gate, i) => {
+      if (i) out.push(...wiggle(gates[i - 1], gate));
+      out.push({ x: gate.left, y: gate.top, f: 0.6, smooth: true });
+    });
+    out.push({ x: lastX, y: outY, f: 0.6, r }, { x: lane, y: outY, f: 0.5, r });
+  }
+
   // Down the side lane past the team and sponsors, then across to the centre
   // above Contact Us and into it, where the route evaporates
   const x = width / 2;
@@ -150,6 +185,13 @@ export const buildRoute = (waypoints, radius) => {
   let previous = pts[0];
   for (let i = 1; i < pts.length - 1; i += 1) {
     const p = pts[i];
+    // Points on a curve are joined as they are, with no corner rounding
+    if (p.smooth) {
+      line(p.x, p.y);
+      mark(p, s);
+      previous = p;
+      continue;
+    }
     const turn = turnAt(i);
     if (!turn) {
       mark(p, s + Math.hypot(p.x - at[0], p.y - at[1]));
@@ -158,7 +200,7 @@ export const buildRoute = (waypoints, radius) => {
       while (k < pts.length - 1 && !turnAt(k)) k += 1;
       const inLen = Math.hypot(p.x - previous.x, p.y - previous.y);
       const outLen = Math.hypot(pts[k].x - p.x, pts[k].y - p.y);
-      const r = Math.min(radius, inLen / 2, outLen / 2);
+      const r = Math.min(p.r ?? radius, inLen / 2, outLen / 2);
       const [ux, uy] = [(p.x - previous.x) / inLen, (p.y - previous.y) / inLen];
       const [vx, vy] = [(pts[k].x - p.x) / outLen, (pts[k].y - p.y) / outLen];
       line(p.x - ux * r, p.y - uy * r);

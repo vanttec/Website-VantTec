@@ -1,28 +1,30 @@
 import { useEffect, useRef } from 'react';
-import { BoatMark, EventBlock, Photo, TdrLink } from './parts';
+import { EventBlock, Photo, TdrLink } from './parts';
 import { Season2026Summary } from './Season2026';
+import redBuoy from '../../../assets/perception/buoy-red-ball.webp';
+import greenBuoy from '../../../assets/perception/buoy-green-ball.webp';
 import { seasons } from '../../../content/roboboat2027/history';
 import { clamp, prefersReducedMotion, useScrollFrame } from './useHubMotion';
 
-// Option A · Course. The boat sails a wake line through one buoy gate per year.
+// Option A · Course. One buoy gate per year; the page's route boat
+// (route/RouteLine.jsx) sails through them and each year lights up as it passes.
 // 2026 links to the full season on the boat's own page.
 
-const WAVE_AMPLITUDE = 5;
-const WAVE_LENGTH = 120; // height of the wave tile in history.css
 const GATE_OFFSET = 24; // vertical centre of each stop's heading
-const ANCHOR = 0.6; // the boat sits at 60% of the viewport height
-const EASE_MS = 90; // lower feels tighter, higher feels floatier
-const TAU = Math.PI * 2;
-
-const waveX = (y) => WAVE_AMPLITUDE * Math.sin((TAU * y) / WAVE_LENGTH);
+const ANCHOR = 0.6; // the route boat crosses each gate at 60% of the viewport height
+const EASE_MS = 180; // matches how fast the route boat catches up with the scroll
 
 const stops = seasons;
 
-/** One buoy gate: red to port, green to starboard. */
+/** One buoy gate: red to port, green to starboard. Photos of the course buoys. */
 const Gate = () => (
-  <span className="course-gate" aria-hidden="true">
-    <span className="course-buoy course-buoy-port" />
-    <span className="course-buoy course-buoy-star" />
+  <span className="course-gate" data-route="gate" aria-hidden="true">
+    <span className="course-buoy course-buoy-port">
+      <img src={redBuoy} alt="" />
+    </span>
+    <span className="course-buoy course-buoy-star">
+      <img src={greenBuoy} alt="" />
+    </span>
   </span>
 );
 
@@ -50,9 +52,6 @@ const YearStop = ({ season }) => (
 
 const CourseHub = () => {
   const listRef = useRef(null);
-  const railRef = useRef(null);
-  const coverRef = useRef(null);
-  const boatRef = useRef(null);
   const readRefs = useRef({});
   const stopRefs = useRef([]);
   const state = useRef({ top: 0, vh: 0, gates: [], end: 0, position: null, active: -1 });
@@ -79,7 +78,7 @@ const CourseHub = () => {
     }
   };
 
-  // Reduced motion: no boat, every gate already passed.
+  // Reduced motion: nothing travels, every gate already passed.
   useEffect(() => {
     if (!prefersReducedMotion()) return;
     stopRefs.current.forEach((el) => { el.dataset.state = 'passed'; });
@@ -92,10 +91,6 @@ const CourseHub = () => {
       s.vh = vh;
       s.gates = stopRefs.current.map((el) => el.offsetTop + GATE_OFFSET);
       s.end = s.gates[s.gates.length - 1];
-      railRef.current.style.height = `${s.end}px`;
-      stopRefs.current.forEach((el, i) => {
-        el.style.setProperty('--gate-x', `${waveX(s.gates[i]).toFixed(2)}px`);
-      });
     },
     frame(scrollY, dt) {
       const s = state.current;
@@ -106,10 +101,6 @@ const CourseHub = () => {
       s.position += (target - s.position) * (1 - Math.exp(-dt / EASE_MS));
       if (Math.abs(target - s.position) < 0.25) s.position = target;
       const y = s.position;
-
-      // The bright line never changes. An opaque cover slides off it instead.
-      coverRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
-      boatRef.current.style.transform = `translate3d(${waveX(y).toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
 
       let index = -1;
       while (index + 1 < s.gates.length && s.gates[index + 1] <= y + 1) index += 1;
@@ -135,22 +126,13 @@ const CourseHub = () => {
         </div>
       </aside>
 
-      <ol ref={listRef} className="relative min-w-0">
-        <li className="course-rail-holder" aria-hidden="true">
-          <div ref={railRef} className="course-rail">
-            <div ref={coverRef} className="course-rail-cover" />
-          </div>
-          <div ref={boatRef} className="course-boat">
-            <BoatMark className="block w-full h-full" />
-          </div>
-        </li>
-
+      <ol ref={listRef} data-route="course" className="relative min-w-0">
         {stops.map((season, i) => (
           <li
             key={season.year}
             ref={(el) => { stopRefs.current[i] = el; }}
             data-state="ahead"
-            className="group relative pl-12 md:pl-14 pb-18 md:pb-24 last:pb-0"
+            className="group relative pl-14 md:pl-20 xl:pl-24 pb-18 md:pb-24 last:pb-0"
           >
             <Gate />
             <YearStop season={season} />

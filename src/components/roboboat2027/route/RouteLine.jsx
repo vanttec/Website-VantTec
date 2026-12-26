@@ -30,6 +30,9 @@ const measure = (root) => {
   const children = (el) => (el ? [...el.children] : []);
   const [title, fleet, team, contact] = ['fleet-title', 'fleet', 'team', 'contact'].map(one);
   const boats = [...root.querySelectorAll('[data-route="boat"]')];
+  // History timeline: the route leaves its lane to thread the buoy gates
+  const course = one('course');
+  const gates = [...root.querySelectorAll('[data-route="gate"]')];
   if (!title || !fleet || !team || !contact || !boats.length) return null;
 
   const box = (el) => boxOf(el, root);
@@ -54,6 +57,7 @@ const measure = (root) => {
         cards: children(b.querySelector('[data-route="areas"]')).map(box),
       })),
       team: box(team),
+      course: course && gates.length ? { ...box(course), gates: gates.map(box) } : null,
       contact: { top, end },
     }),
     channel * RADIUS,
