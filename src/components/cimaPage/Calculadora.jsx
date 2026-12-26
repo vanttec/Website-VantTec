@@ -7,13 +7,14 @@ import "./Calculadora.css";
 
 const Calculadora = () => {
   const [fechaInicial, setFechaInicial] = useState("");
-  const [rangoDias, setRangoDias] = useState(0);
-  const [cicloDias, setCicloDias] = useState(0);
+  const [rangoDias, setRangoDias] = useState(5);
+  const [cicloDias, setCicloDias] = useState(28);
 
   const computeRange = (f, r, c) => {
-    let start = f ? new Date(f) : new Date();
+    let start = f ? new Date(`${f}T00:00`) : new Date();
     start = new Date(start.getTime() + c * 24 * 60 * 60 * 1000);
-    let end = new Date(start.getTime() + r * 24 * 60 * 60 * 1000);
+    // both ends are highlighted, so a 5 day period ends 4 days after it starts
+    let end = new Date(start.getTime() + (r - 1) * 24 * 60 * 60 * 1000);
     return [{ startDate: start, endDate: end, key: "selection" }];
   };
 
@@ -35,9 +36,10 @@ const Calculadora = () => {
 
       <div className="inputs-container grid grid-cols-1 md:grid-cols-3 gap-4">
   <div className="input-box">
-    <label>¿Cuándo inició tu último <br />periodo?</label>
+    <label htmlFor="cima-fecha">¿Cuándo inició tu último <br />periodo?</label>
     <div className="input-wrapper">
       <input
+        id="cima-fecha"
         type="date"
         value={fechaInicial}
         onChange={(e) => setFechaInicial(e.target.value)}
@@ -47,9 +49,10 @@ const Calculadora = () => {
   </div>
 
   <div className="input-box">
-  <label>¿Cuánto dura tu periodo <br />normalmente?</label>
+  <label htmlFor="cima-periodo">¿Cuánto dura tu periodo <br />normalmente?</label>
   <div className="input-wrapper">
     <select
+      id="cima-periodo"
       value={rangoDias}
       onChange={(e) => setRangoDias(Number(e.target.value))}
       className="input-numero"
@@ -64,9 +67,10 @@ const Calculadora = () => {
 </div>
 
 <div className="input-box">
-  <label>¿Cuánto dura tu ciclo?</label>
+  <label htmlFor="cima-ciclo">¿Cuánto dura tu ciclo?</label>
   <div className="input-wrapper">
     <select
+      id="cima-ciclo"
       value={cicloDias}
       onChange={(e) => setCicloDias(Number(e.target.value))}
       className="input-numero"

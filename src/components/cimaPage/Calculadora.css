@@ -213,6 +213,27 @@ body {
   background-color: #ffbdb8;
 }
 
+.input-fecha:focus-visible,
+.input-numero:focus-visible {
+  outline: 3px solid #7b649f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .calculadora-container {
+    padding: 2rem 1rem;
+  }
+
+  .titulo {
+    font-size: 1.6rem;
+  }
+
+  .calculadora-container .rdrDateRangeWrapper,
+  .calculadora-container .rdrCalendarWrapper {
+    max-width: 100%;
+  }
+}
+
 .nota {
   font-size: 0.9rem;
   margin-top: 2rem;
