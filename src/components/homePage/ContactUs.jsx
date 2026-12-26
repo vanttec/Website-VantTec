@@ -31,12 +31,14 @@ const ContactUs = ({ fadeFrom = '#010521' }) => {
                 viewport={{ once: true, amount: 0.3 }}
                 className="relative w-full min-h-screen overflow-hidden flex flex-col justify-between"
             >
-                {/* Background photo */}
-                <motion.div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-cover bg-center will-change-transform"
-                    style={{ backgroundImage: `url(${Barco})`, scale: bgScale }}
-                />
+                {/* Background photo — clipped 1px inside the section, so the zoomed layer can't
+                    leak a light hairline past the edges */}
+                <div aria-hidden="true" className="absolute inset-px overflow-hidden">
+                    <motion.div
+                        className="absolute inset-0 bg-cover bg-center will-change-transform"
+                        style={{ backgroundImage: `url(${Barco})`, scale: bgScale }}
+                    />
+                </div>
 
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/60 z-0" />
