@@ -14,7 +14,7 @@ const TestimonialsSMALC = () => {
   ];
 
   return (
-    <section className="relative py-16 md:py-24 overflow-hidden" style={{
+    <section className="relative py-16 md:py-24 px-4 md:px-12 overflow-hidden" style={{
       background: 'transparent'
     }}>
       <div className="max-w-7xl mx-auto">
@@ -56,7 +56,7 @@ const TestimonialsSMALC = () => {
       </div>
 
       {/* CSS for animations - continuous, never stops */}
-      <style jsx>{`
+      <style>{`
         @keyframes scroll-left {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
@@ -70,6 +70,24 @@ const TestimonialsSMALC = () => {
         }
         .animate-scroll-right {
           animation: scroll-right 30s linear infinite;
+        }
+        /* let people stop the cards to read them */
+        .animate-scroll-left:hover,
+        .animate-scroll-right:hover,
+        .animate-scroll-left:active,
+        .animate-scroll-right:active {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-scroll-left,
+          .animate-scroll-right {
+            animation: none;
+          }
+          .animate-scroll-left,
+          .animate-scroll-right {
+            overflow-x: auto;
+            transform: none;
+          }
         }
       `}</style>
     </section>

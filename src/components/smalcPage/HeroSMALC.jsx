@@ -1,5 +1,8 @@
 import React from 'react';
-import { PrimaryButton, OutlineButton, smalcGradient } from './shared';
+import { PrimaryButton, OutlineButton } from './shared';
+import heroImg from '../../assets/SMALChero.png';
+
+const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 const HeroSMALC = () => {
   return (
@@ -12,7 +15,7 @@ const HeroSMALC = () => {
         <div className="w-full md:w-1/2 flex justify-center md:justify-center order-2 md:order-1">
           <div className="w-full max-w-md h-auto">
             {/* Placeholder SVG - replace with actual SMALC illustration */}
-            <img src="src/assets/SMALChero.png" alt="" />
+            <img src={heroImg} alt="" />
           </div>
         </div>
 
@@ -30,8 +33,8 @@ const HeroSMALC = () => {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <PrimaryButton>Conoce más</PrimaryButton>
-            <OutlineButton>Ver Próximos Talleres</OutlineButton>
+            <PrimaryButton onClick={() => scrollToId('smalc-about')}>Conoce más</PrimaryButton>
+            <OutlineButton onClick={() => scrollToId('smalc-talleres')}>Ver Próximos Talleres</OutlineButton>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { BorderedContainer, ProjectCard, STEMIcons } from './shared';
 
 const AboutSMALC = () => {
   return (
-    <section className="relative py-16 md:py-24 px-6 md:px-12 overflow-hidden" style={{
+    <section id="smalc-about" className="relative py-16 md:py-24 px-6 md:px-12 overflow-hidden" style={{
       background: 'transparent'
     }}>
       <div className="max-w-7xl mx-auto">

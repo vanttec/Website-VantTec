@@ -5,7 +5,7 @@ import engineering from '../../../assets/icons/engineering.png';
 import mathematics from '../../../assets/icons/mathematics.png';
 
 const STEMIcons = () => (
-  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
     <div className="flex flex-col items-center gap-2">
       <img src={science} alt="Science" className="w-20 h-20  object-contain" />
       <p className="text-xs md:text-sm text-[#E5E8EF] text-center font-semibold" style={{fontFamily: 'Montserrat, sans-serif'}}>Science</p>
