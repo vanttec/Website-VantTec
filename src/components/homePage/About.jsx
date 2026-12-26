@@ -60,7 +60,7 @@ const FirstCarousel = () => (
 
 const SecondCarousel = () => (
     <div className="flex-row">
-        <h1 className="text-4xl md:text-3xl tracking-tight mb-5">
+        <h1 className="text-3xl tracking-tight mb-5 text-center md:text-left">
             Previous Members Whereabouts
         </h1>
         <Carousel images={home_about_us_companies_images} isHoverable={true} arrows={false} autoplay={true} autoplaySpeed={0} speed={7000} slidesToShow={7}
@@ -116,14 +116,9 @@ const Achievements = () => {
     );
 };
 
+// go to the section that follows, whatever the screen height
 const scrollToSection = () => {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-    const targetScroll = currentScroll + 1000; 
-
-    window.scrollTo({
-        top: targetScroll,
-        behavior: 'smooth',
-    });
+    document.getElementById('whatdrivesus')?.scrollIntoView({ behavior: 'smooth' });
 };
 const About = () => {
     return (
@@ -176,7 +171,7 @@ const About = () => {
                     <SecondCarousel />
                 </motion.div>
             <div className="flex justify-center"> 
-                <a onClick={scrollToSection}>
+                <button type="button" onClick={scrollToSection} aria-label="Scroll to the next section" className="cursor-pointer">
                     <div className='w-[48px] h-[48px] rounded-[10px] 
                         bg-gradient-to-r from-blue-500 via-indigo-500 
                         to-cyan-500 flex justify-center items-start p-[2px] 
@@ -193,11 +188,11 @@ const About = () => {
                             repeatType: "loop",
                             }}
                         >
-                            <img src={arrow} alt="Flecha hacia abajo" className="" />
+                            <img src={arrow} alt="" />
                         </motion.div>
                         </div>
                     </div>
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>

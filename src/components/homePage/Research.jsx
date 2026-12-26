@@ -37,25 +37,25 @@ const Research = () => {
 
       <div className="absolute top-[100px] right-[2000px] h-[500px] w-[5000px] rounded-full bg-blue-500/20 blur-3xl"></div>
 
-      <div className="relative z-10 mb-24 px-10 md:px-20">
+      <div className="relative z-10 mb-12 md:mb-24 px-6 md:px-20">
         <div className="mb-8 flex items-center gap-[0px]">
           <img src={vanttecarrow} alt="vanttecarrow" className="w-[120px] opacity-100" />
           <p className="font-raleway font-light text-lg text-white/80 md:text-xl">Research Publications</p>
         </div>
         <div className="leading-[0.9] pl-6">
           <p className="font-urbanist text-3xl font-light text-[#B8CDE9]/80 md:text-5xl tracking-[0.02em]">The ideas that move</p>
-          <h2 className="mt-2 font-urbanist font-extrabold text-6xl text-white md:text-8xl">OUR FUTURE</h2>
-          <h2 className="font-urbanist text-6xl font-extrabold text-white md:text-8xl">FORWARD</h2>
+          <h2 className="mt-2 font-urbanist font-extrabold text-5xl sm:text-6xl text-white md:text-8xl">OUR FUTURE</h2>
+          <h2 className="font-urbanist text-5xl sm:text-6xl font-extrabold text-white md:text-8xl">FORWARD</h2>
         </div>
       </div>
 
-      <div className="scrollbar-hide relative z-10 flex gap-6 overflow-x-auto px-16 pb-10">
+      <div className="scrollbar-hide relative z-10 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-6 md:scroll-px-16 px-6 md:px-16 pb-10">
         {papers.map((paper, index) => (
-          <a key={index} href={paper.link} target="_blank" rel="noopener noreferrer" className="group relative w-[500px] flex-shrink-0 overflow-hidden rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-md transition duration-500 hover:scale-[1.02] hover:border-white/20">
+          <a key={index} href={paper.link} target="_blank" rel="noopener noreferrer" className="group relative w-[85%] max-w-[500px] snap-start flex-shrink-0 overflow-hidden rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-md transition duration-500 hover:scale-[1.02] hover:border-white/20">
             <div className="relative h-[420px] w-full overflow-hidden bg-[#020B2D]">
               <img src={paper.image} alt={paper.title} className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-              <div className="absolute bottom-0 left-0 z-20 p-16">
+              <div className="absolute bottom-0 left-0 z-20 p-6 md:p-16">
                 <p className="mb-3 font-raleway text-sm text-white/70">{paper.date}</p>
                 <h3 className="font-urbanist text-2xl font-light leading-tight text-white">{paper.title}</h3>
                 {paper.subtitle && (
