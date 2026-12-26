@@ -63,20 +63,20 @@ const ContactUs = () => {
                 {/* Social Media */}
                 <div className="flex flex-col items-center gap-3">
                     <p className="font-bold text-sm font-urbanist">Social Media</p>
-                    <div className="flex flex-row gap-4">
-                        <a href='https://www.facebook.com/VantTec' target='_blank' rel='noopener noreferrer'>
+                    <div className="flex flex-row gap-2">
+                        <a href='https://www.facebook.com/VantTec' target='_blank' rel='noopener noreferrer' aria-label='Facebook' className='p-2'>
                             <FontAwesomeIcon icon={faFacebook} size='2x' className="text-white hover:text-gray-300 transition-colors duration-300" />
                         </a>
-                        <a href='https://www.youtube.com/@vanttecmty' target='_blank' rel='noopener noreferrer'>
+                        <a href='https://www.youtube.com/@vanttecmty' target='_blank' rel='noopener noreferrer' aria-label='YouTube' className='p-2'>
                             <FontAwesomeIcon icon={faYoutube} size='2x' className="text-white hover:text-gray-300 transition-colors duration-300" />
                         </a>
-                        <a href='https://github.com/vanttec' target='_blank' rel='noopener noreferrer'>
+                        <a href='https://github.com/vanttec' target='_blank' rel='noopener noreferrer' aria-label='GitHub' className='p-2'>
                             <FontAwesomeIcon icon={faGithub} size='2x' className="text-white hover:text-gray-300 transition-colors duration-300" />
                         </a>
-                        <a href='https://www.instagram.com/vanttec/' target='_blank' rel='noopener noreferrer'>
+                        <a href='https://www.instagram.com/vanttec/' target='_blank' rel='noopener noreferrer' aria-label='Instagram' className='p-2'>
                             <FontAwesomeIcon icon={faInstagram} size='2x' className="text-white hover:text-gray-300 transition-colors duration-300" />
                         </a>
-                        <a href='https://twitter.com/vantTECmx' target='_blank' rel='noopener noreferrer'>
+                        <a href='https://twitter.com/vantTECmx' target='_blank' rel='noopener noreferrer' aria-label='X (Twitter)' className='p-2'>
                             <FontAwesomeIcon icon={faXTwitter} size='2x' className="text-white hover:text-gray-300 transition-colors duration-300" />
                         </a>
                     </div>

@@ -4,8 +4,8 @@ const HeroCIMA = () => (
     <section className="relative flex flex-col md:flex-row items-center min-h-[100vh] overflow-hidden pt-16 md:pt-0">
         {/* Left side - Text content */}
         {/* Text block: on mobile this will overlay the image; on md+ it stays in its column */}
-    <div className="z-10 absolute md:relative md:w-1/2 inset-0 md:inset-auto flex items-center justify-center md:block px-6 md:pl-24 py-12 md:py-16 text-center md:text-left">
-            <div className="max-w-[1000px] w-full">
+    <div className="z-10 absolute md:relative md:w-1/2 inset-0 md:inset-auto flex items-center justify-center md:block px-6 md:pl-8 lg:pl-16 py-12 md:py-16 text-center md:text-left">
+            <div className="max-w-[1000px] w-full md:max-w-md lg:max-w-lg md:rounded-2xl md:bg-[#F8EDE8]/90 md:p-6 md:backdrop-blur-sm">
                 <div className="inline-block bg-white/80 md:bg-transparent rounded-md px-4 py-3 md:px-0 md:py-0">
                     <h1 className="text-4xl md:text-[56px] font-bold m-0 font-nunito text-gray-800 tracking-wide leading-tight">
                         C. I. M. A.
@@ -20,11 +20,14 @@ const HeroCIMA = () => (
                 </p>
 
                 {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <button className="w-full md:w-auto relative px-6 py-3 bg-white text-gray-800 rounded-xl font-semibold text-base md:text-[24px] hover:bg-gray-50 transition-all duration-300 shadow-lg border-3 border-transparent" style={{ background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #FFB5A7 0%, #E8A4C7 30%, #D093D4 70%, #8E7AB5 100%) border-box' }}>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center md:justify-start">
+                    <button type="button" className="w-full md:w-auto whitespace-nowrap relative px-6 py-3 bg-white text-gray-800 rounded-xl font-semibold text-base md:text-[24px] hover:bg-gray-50 transition-all duration-300 shadow-lg border-3 border-transparent" style={{ background: 'linear-gradient(white, white) padding-box, linear-gradient(90deg, #FFB5A7 0%, #E8A4C7 30%, #D093D4 70%, #8E7AB5 100%) border-box' }}>
                         Habla con CIMA
                     </button>
-                    <button className="w-full md:w-auto px-6 py-3 bg-[#FFB5A7] text-gray-800 rounded-xl font-semibold text-base md:text-[24px] shadow-lg">
+                    <button
+                        type="button"
+                        onClick={() => document.getElementById('cima-about')?.scrollIntoView({ behavior: 'smooth' })}
+                        className="w-full md:w-auto whitespace-nowrap px-6 py-3 bg-[#FFB5A7] text-gray-800 rounded-xl font-semibold text-base md:text-[24px] shadow-lg">
                         Conoce más
                     </button>
                 </div>

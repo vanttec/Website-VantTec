@@ -123,7 +123,7 @@ const MemberCard = ({ name, role, linkedin, img }) => {
 
       {/* Photo */}
       <div
-        className={`relative overflow-hidden ${isNoPerson ? 'w-96 h-64 sm:w-96 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 z-30 -translate-y-3' : 'w-88 h-52 sm:w-88 sm:h-60 md:w-60 md:h-64 lg:w-72 lg:h-72'} shrink-0`}
+        className={`relative overflow-hidden ${isNoPerson ? 'w-96 h-64 sm:w-96 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 z-30 -translate-y-3' : 'w-88 h-52 sm:w-88 sm:h-60 md:w-60 md:h-64 2xl:w-72 2xl:h-72'} shrink-0`}
       >
         {img ? (
           <img
@@ -171,14 +171,14 @@ const MobileCard = ({ name, role, linkedin, img }) => {
         <p className="text-white font-quicksand font-bold text-xs leading-tight">
           {name}
         </p>
-        <p className="text-[#49C1D2]/70 font-quicksand text-[10px] mt-0.5">
+        <p className="text-[#49C1D2] font-quicksand text-xs mt-0.5">
           {role}
         </p>
         <a
           href={linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block text-[#F0900D] font-quicksand text-[10px] mt-1 hover:text-[#EFA232] transition-colors duration-200"
+          className="inline-block text-[#F0900D] font-quicksand text-xs px-3 py-2 hover:text-[#EFA232] transition-colors duration-200"
           aria-label={`LinkedIn profile of ${name}`}
         >
           LinkedIn
@@ -218,7 +218,7 @@ const TeamUUV = () => (
   <section className="bg-[#1a1a1a] w-full py-16 md:py-24 overflow-hidden">
 
     {/* === Desktop Layout (md+) === */}
-    <div className="hidden md:block px-8 md:-px-16">
+    <div className="hidden xl:block px-8">
 
       {/* Row 1: Title block + 2 members */}
       <div className="relative z-30 px-4">
@@ -229,7 +229,7 @@ const TeamUUV = () => (
           style={{ transform: "skewY(-3deg)" }}
         >
           {/* Title block — acts as the "first column" so members align with rows below */}
-          <div className="shrink-0 py-8 md:py-14 md:px-2 max-w-[44rem]">
+          <div className="min-w-0 py-14 px-2 max-w-[44rem]">
             <h2 className="font-quicksand text-white text-4xl md:text-3xl lg:text-6xl font-bold leading-tight">
               The minds behind the submarine.
             </h2>
@@ -292,7 +292,7 @@ const TeamUUV = () => (
     </div>
 
     {/* === Mobile Layout (< md) === */}
-    <div className="md:hidden px-6">
+    <div className="xl:hidden px-6 md:px-10 max-w-5xl mx-auto">
       <div className="mb-10">
         <h2 className="font-quicksand text-white text-3xl font-bold leading-tight">
           The minds behind the submarine.
@@ -301,7 +301,7 @@ const TeamUUV = () => (
           2026.
         </h2>
       </div>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {members.map((m) => (
           <MobileCard key={m.name} {...m} />
         ))}

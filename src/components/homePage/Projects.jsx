@@ -103,12 +103,12 @@ const ProjectCard = ({ project, index }) => {
       />
 
       {/* Mobile layout — image on top full width, text below */}
-      <div className="relative z-10 flex flex-col md:hidden">
+      <div className="relative z-10 flex flex-col lg:hidden">
         {project.highlight ? (
           // Square glow tile, inset from the card edges
           <div className="p-6 pb-0">
             <div
-              className="w-full aspect-square rounded-2xl overflow-hidden"
+              className="w-full max-w-md mx-auto aspect-square rounded-2xl overflow-hidden"
               style={{ background: PANEL_BG, boxShadow: PANEL_RING }}
             >
               <img
@@ -124,7 +124,7 @@ const ProjectCard = ({ project, index }) => {
             </div>
           </div>
         ) : (
-          <div className="w-full h-[240px] overflow-hidden rounded-t-[30px]">
+          <div className="w-full h-[240px] md:h-[380px] overflow-hidden rounded-t-[30px]">
             <img
               src={project.img}
               alt={project.title}
@@ -173,7 +173,7 @@ const ProjectCard = ({ project, index }) => {
       </div>
 
       {/* Desktop layout — square image left, text right */}
-      <div className="relative z-10 hidden md:flex flex-row md:aspect-video items-center">
+      <div className="relative z-10 hidden lg:flex flex-row lg:aspect-video items-center">
         <div className="flex-shrink-0 p-10 flex items-center justify-center">
           <div
             className="w-[420px] h-[420px] rounded-2xl overflow-hidden"
@@ -258,7 +258,7 @@ const Projects = () => {
           className="mb-20 md:mb-28 text-center"
         >
           <h2
-            className="text-white font-extrabold uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none mb-6"
+            className="text-white font-extrabold uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none mb-6 text-balance"
             style={{ fontFamily: "'Urbanist', sans-serif" }}
           >
             What we are up to

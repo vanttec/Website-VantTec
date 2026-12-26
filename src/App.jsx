@@ -9,6 +9,7 @@ import SDVProject from "./projectsPage/SDVProject";
 import ContactUs from "./components/homePage/ContactUs";
 import FooterCIMA from "./components/cimaPage/FooterCIMA";
 import HomeTop from "./components/homePage/HomeTop";
+import ScrollManager from "./components/ScrollManager";
 import Projects from "./components/homePage/Projects";
 import WhatDrivesUs from './components/homePage/WhatDrivesUs';
 
@@ -37,6 +38,7 @@ import WorkshopSMALC from "./components/smalcPage/WorkshopSMALC";
 const App = () => {
   return (
     <div className="relative z-0" style={{ backgroundColor: "#020B2D" }}>
+      <ScrollManager />
       <Routes>
         <Route
           path="/"

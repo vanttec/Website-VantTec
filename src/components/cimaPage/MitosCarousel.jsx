@@ -19,11 +19,11 @@ const MitosCarousel = () => {
     };
 
     return (
-        <div className="relative w-full max-h-[80vh] max-w-6xl mx-auto px-4">
+        <div className="relative w-full max-w-6xl mx-auto">
             {/* Navigation buttons */}
             <button
                 onClick={prevCard}
-                className="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg border-2 border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all duration-200"
+                className="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 w-11 h-11 bg-white rounded-full shadow-lg border-2 border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all duration-200"
                 aria-label="Tarjeta anterior"
             >
                 <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -33,7 +33,7 @@ const MitosCarousel = () => {
 
             <button
                 onClick={nextCard}
-                className="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white rounded-full shadow-lg border-2 border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all duration-200"
+                className="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 w-11 h-11 bg-white rounded-full shadow-lg border-2 border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all duration-200"
                 aria-label="Siguiente tarjeta"
             >
                 <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -47,8 +47,13 @@ const MitosCarousel = () => {
                     className="flex transition-transform duration-500 ease-in-out"
                     style={{ transform: `translateX(-${currentIndex * 100}%)` }}
                 >
-                    {mitos.map((mito) => (
-                        <div key={mito.id} className="w-full flex-shrink-0 flex justify-center py-8">
+                    {mitos.map((mito, index) => (
+                        <div
+                            key={mito.id}
+                            // off-screen cards must not be reachable with Tab
+                            inert={index === currentIndex ? undefined : ''}
+                            className="w-full flex-shrink-0 flex justify-center px-12 sm:px-16 py-8"
+                        >
                             <Flashcard
                                 mito={mito.mito}
                                 esVerdad={mito.esVerdad}
@@ -61,17 +66,22 @@ const MitosCarousel = () => {
             </div>
 
             {/* Dots indicator */}
-            <div className="flex justify-center mt-6 space-x-2">
+            <div className="flex flex-wrap justify-center mt-4">
                 {mitos.map((_, index) => (
                     <button
                         key={index}
                         onClick={() => goToCard(index)}
-                        className={`w-3 h-3 rounded-full transition-all duration-200 ${index === currentIndex
-                            ? 'bg-purple-500 scale-110'
-                            : 'bg-gray-300 hover:bg-gray-400'
-                            }`}
+                        className="group flex items-center justify-center w-7 h-8"
                         aria-label={`Ir a tarjeta ${index + 1}`}
-                    />
+                        aria-current={index === currentIndex}
+                    >
+                        <span
+                            className={`block w-3 h-3 rounded-full transition-all duration-200 ${index === currentIndex
+                                ? 'bg-purple-500 scale-110'
+                                : 'bg-gray-300 group-hover:bg-gray-400'
+                                }`}
+                        />
+                    </button>
                 ))}
             </div>
 

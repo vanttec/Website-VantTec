@@ -14,6 +14,7 @@ const Navbar = ({ background, backgroundStyle }) => {
   const [toggle, setToggle] = useState(false);
   const [mobileCommunityOpen, setMobileCommunityOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [communityOpen, setCommunityOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,15 +30,27 @@ const Navbar = ({ background, backgroundStyle }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Escape closes whichever menu is open
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === "Escape") {
+        setToggle(false);
+        setCommunityOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
+
   const computedBgClass = scrolled
-    ? "bg-[#B8CDE9]/20 backdrop-blur-md border-white/10 px-6"
-    : "bg-[#B8CDE9]/10 backdrop-blur-sm border-white/5 px-6";
+    ? "bg-[#B8CDE9]/20 backdrop-blur-md border-white/10"
+    : "bg-[#B8CDE9]/10 backdrop-blur-sm border-white/5";
 
   const bgClass = background ?? computedBgClass;
 
   return (
     <nav
-      className={`flex items-center py-3 fixed top-4 left-4 right-4 sm:left-8 sm:right-8 lg:left-12 lg:right-12 z-20 rounded-[30px] border transition-all duration-300 ${bgClass}`}
+      className={`flex items-center px-6 py-3 fixed top-4 left-4 right-4 sm:left-8 sm:right-8 lg:left-12 lg:right-12 z-20 rounded-[30px] border transition-all duration-300 ${bgClass}`}
       style={backgroundStyle}
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
@@ -55,7 +68,7 @@ const Navbar = ({ background, backgroundStyle }) => {
           </p>
         </Link>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
+        <ul className="list-none hidden lg:flex flex-row items-center gap-6 xl:gap-10 whitespace-nowrap">
           {navLinks.map((nav) => (
             <li
               key={nav.id}
@@ -63,7 +76,8 @@ const Navbar = ({ background, backgroundStyle }) => {
               onClick={() => setActive(nav.title)}
             >
               {location.pathname === "/" ? (
-                <ScrollLink to={nav.id} smooth={true} duration={500} offset={-70}>
+                // href makes the link reachable with the keyboard
+                <ScrollLink to={nav.id} href={`#/#${nav.id}`} smooth={true} duration={500} offset={-70}>
                   {nav.title}
                 </ScrollLink>
               ) : (
@@ -75,9 +89,21 @@ const Navbar = ({ background, backgroundStyle }) => {
           <li
             className={`${active === "Community" ? "text-white" : "text-white/70"} hover:text-white text-[18px] font-medium cursor-pointer flex items-center relative group`}
             onClick={() => setActive("Community")}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setCommunityOpen(false);
+            }}
           >
-            <div className="flex items-center">Community</div>
-            <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all flex-col absolute top-full right-0 mt-2 min-w-[150px] bg-primary rounded-md shadow-lg z-50 p-2">
+            <button
+              type="button"
+              className="flex items-center"
+              aria-expanded={communityOpen}
+              onClick={() => setCommunityOpen((v) => !v)}
+            >
+              Community
+            </button>
+            {/* pt-2 (not mt-2) keeps the pointer inside the group while moving down */}
+            <div className={`${communityOpen ? "visible opacity-100" : "invisible opacity-0"} group-hover:visible group-hover:opacity-100 transition-all absolute top-full right-0 pt-2 z-50`}>
+            <div className="min-w-[150px] bg-primary rounded-md shadow-lg p-2">
               <Link
                 to="/cima"
                 className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 rounded"
@@ -93,32 +119,51 @@ const Navbar = ({ background, backgroundStyle }) => {
                 SMALC
               </Link>
             </div>
+            </div>
           </li>
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain cursor-pointer"
+        <div className="lg:hidden flex flex-1 justify-end items-center">
+          <button
+            type="button"
+            className="flex items-center justify-center w-11 h-11 -mr-2"
+            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-expanded={toggle}
             onClick={() => setToggle(!toggle)}
-          />
+          >
+            <img
+              src={toggle ? close : menu}
+              alt=""
+              className="w-[28px] h-[28px] object-contain"
+            />
+          </button>
 
           <div
-            className={`${!toggle ? "hidden" : "flex"} p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+            className={`${!toggle ? "hidden" : "flex"} p-6 black-gradient absolute top-full right-0 mt-2 min-w-[200px] max-h-[calc(100dvh-7rem)] overflow-y-auto z-10 rounded-xl`}
           >
-            <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
+            <ul className="list-none flex items-stretch flex-1 flex-col gap-1">
               {navLinks.map((nav) => (
                 <li
                   key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${active === nav.title ? "text-white" : "text-white/70"}`}
+                  className={`font-poppins font-medium cursor-pointer text-[16px] [&>a]:block [&>a]:py-2 ${active === nav.title ? "text-white" : "text-white/70"}`}
                   onClick={() => {
                     setToggle(!toggle);
                     setActive(nav.title);
                   }}
                 >
                   {location.pathname === "/" ? (
-                    <ScrollLink to={nav.id} smooth={true} duration={500} offset={-70}>
+                    // react-scroll stops the click here, so close the menu from the link
+                    <ScrollLink
+                      to={nav.id}
+                      href={`#/#${nav.id}`}
+                      smooth={true}
+                      duration={500}
+                      offset={-70}
+                      onClick={() => {
+                        setToggle(false);
+                        setActive(nav.title);
+                      }}
+                    >
                       {nav.title}
                     </ScrollLink>
                   ) : (
@@ -130,7 +175,7 @@ const Navbar = ({ background, backgroundStyle }) => {
               <li className={`font-poppins font-medium text-[16px] ${active === "Community" || location.pathname.startsWith("/cima") ? "text-white" : "text-white/70"}`}>
                 <button
                   type="button"
-                  className="w-full text-left flex items-center justify-between px-0 py-1"
+                  className="w-full text-left flex items-center justify-between px-0 py-2"
                   onClick={() => {
                     setMobileCommunityOpen((v) => !v);
                     setActive("Community");
@@ -150,17 +195,20 @@ const Navbar = ({ background, backgroundStyle }) => {
                 </button>
 
                 <div className={`${mobileCommunityOpen ? "flex" : "hidden"} flex-col mt-2 ml-2 space-y-1`}>
-                  <Link
-                    to="/cima"
-                    className="block w-full text-sm text-white hover:bg-white/10 rounded px-3 py-2"
-                    onClick={() => {
-                      setToggle(false);
-                      setMobileCommunityOpen(false);
-                      setActive("Community");
-                    }}
-                  >
-                    CIMA
-                  </Link>
+                  {[["/cima", "CIMA"], ["/smalc", "SMALC"]].map(([to, label]) => (
+                    <Link
+                      key={to}
+                      to={to}
+                      className="block w-full text-sm text-white hover:bg-white/10 rounded px-3 py-3"
+                      onClick={() => {
+                        setToggle(false);
+                        setMobileCommunityOpen(false);
+                        setActive("Community");
+                      }}
+                    >
+                      {label}
+                    </Link>
+                  ))}
                 </div>
               </li>
             </ul>

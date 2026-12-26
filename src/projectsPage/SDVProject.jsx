@@ -45,12 +45,12 @@ const SecondCarouselSDV = () => (
 
 const SDVProject = () => {
   return (
-    <div className="min-h-screen bg-black text-white p-9 md:p-20">
+    <div className="min-h-screen bg-black text-white px-4 pb-12 pt-28 md:px-20 md:pb-20 md:pt-32">
     <FirstCarouselSDV />
     <div className="max-w-7xl mx-auto">
       <div className="space-y-12">
         <h1 className="py-8 text-5xl md:text-6xl font-bold">SDV</h1>
-          <p className="text-gray-300 leading-relaxed text-justify">
+          <p className="text-gray-300 leading-relaxed text-left md:text-justify">
           We proudly present a fully electric, Level 3 autonomous vehicle, designed and programmed by talented students at Tec de Monterrey. This cutting-edge project integrates advanced control algorithms and a sensor system, including Lidar and cameras, to detect obstacles and navigate precisely within lanes. Built for autonomous tours around campus, it showcases the potential of our students in developing smart and sustainable mobility technologies, turning ideas into real-world solutions.
 
          </p>

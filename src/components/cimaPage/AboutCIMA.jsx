@@ -6,30 +6,30 @@ import gyoImg from "../../assets/GYO.jpeg";
 
 const AboutCIMA = () => (
   <>
-    <section className="flex flex-col md:flex-row min-h-[60vh] p-6 md:p-8 pb-0 text-center md:text-left items-center">
+    <section id="cima-about" className="flex flex-col md:flex-row min-h-[60vh] p-6 md:p-8 pb-0 text-center md:text-left items-center">
       <div className="w-full md:w-1/2 mb-6 md:mb-0 flex justify-center">
         <img src={aboutImg} alt="CIMA Logo" className="max-w-full h-auto" />
       </div>
       <div className="w-full md:w-1/2 md:pl-8 flex flex-col justify-center">
         <h2 className="font-nunito text-3xl font-bold text-[#8E7AB5] mb-4">¿Por qué lo Hacemos?</h2>
         {/* Lista con iconos */}
-        <ul className="text-base md:text-lg max-w-2xl text-[#6D6875] space-y-3">
+        <ul className="text-base md:text-lg max-w-2xl text-[#6D6875] space-y-3 text-left">
           <li className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 mt-1 text-[#8E7AB5]" />
+            <CheckCircle className="w-5 h-5 shrink-0 mt-1 text-[#8E7AB5]" />
             <span>
               Información confiable y accesible sobre el ciclo menstrual, pensada para niñas y jóvenes.
             </span>
           </li>
 
           <li className="flex items-start gap-3">
-            <BookOpen className="w-5 h-5 mt-1 text-[#8E7AB5]" />
+            <BookOpen className="w-5 h-5 shrink-0 mt-1 text-[#8E7AB5]" />
             <span>
               Romper tabúes y fomentar el diálogo abierto en escuelas y comunidades.
             </span>
           </li>
 
           <li className="flex items-start gap-3">
-            <Users className="w-5 h-5 mt-1 text-[#8E7AB5]" />
+            <Users className="w-5 h-5 shrink-0 mt-1 text-[#8E7AB5]" />
             <span>
               Empoderamiento para tomar decisiones informadas y confianza en el autocuidado.
             </span>
@@ -39,7 +39,7 @@ const AboutCIMA = () => (
     </section>
 
     {/* Sección de la asociación estudiantil */}
-    <section className="flex flex-col md:flex-row min-h-[40vh] p-6 md:p-8 pt-0 items-center">
+    <section className="flex flex-col md:flex-row min-h-[40vh] p-6 md:p-8 pt-8 md:pt-0 items-center">
       <div className="w-full md:w-1/2 md:pl-24 flex flex-col justify-center text-left">
         <h2 className="font-nunito text-3xl font-bold text-[#8E7AB5] mb-4">En asociación con la Asociación estudiantil de Ginecología y Obstetricia</h2>
         <p className="text-lg max-w-2xl text-[#6D6875]">

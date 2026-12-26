@@ -10,14 +10,14 @@ const BorderedContainer = ({
   titleProps = {},
 }) => {
   const positionClass = titlePosition === 'center'
-    ? 'left-1/2 -translate-x-1/2'
-    : 'left-6 md:left-8';
+    ? 'justify-center px-4'
+    : 'justify-start px-4 md:px-8';
   const paddingTop = title ? 'pt-12 md:pt-14' : '';
 
   return (
     <div className="relative w-full">
       {title && (
-        <div className={`absolute -top-8 md:-top-11 ${positionClass} z-10`}>
+        <div className={`relative z-10 flex -mb-8 md:-mb-11 ${positionClass}`}>
           <SectionTitle
             centered={titlePosition === 'center'}
             noMargin
@@ -29,7 +29,7 @@ const BorderedContainer = ({
         </div>
       )}
 
-      <div className={`border-4 border-[#2800AD]/60 rounded-3xl p-8 md:p-12 bg-[#01072E]/40 backdrop-blur-sm ${paddingTop} ${className}`}>
+      <div className={`border-4 border-[#2800AD]/60 rounded-3xl p-5 sm:p-8 md:p-12 bg-[#01072E]/40 backdrop-blur-sm ${paddingTop} ${className}`}>
         {children}
       </div>
     </div>

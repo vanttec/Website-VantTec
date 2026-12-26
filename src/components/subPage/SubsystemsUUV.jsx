@@ -105,7 +105,7 @@ const ImageSlideshow = ({ slides }) => {
           <button
             onClick={prev}
             aria-label="Previous image"
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/40 hover:bg-[#0491AD]/60 text-white/60 hover:text-white text-2xl flex items-center justify-center transition-all duration-200 backdrop-blur-sm"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-[#0491AD]/60 text-white/60 hover:text-white text-2xl flex items-center justify-center transition-all duration-200 backdrop-blur-sm"
           >
             ‹
           </button>
@@ -116,7 +116,7 @@ const ImageSlideshow = ({ slides }) => {
           <button
             onClick={next}
             aria-label="Next image"
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/40 hover:bg-[#0491AD]/60 text-white/60 hover:text-white text-2xl flex items-center justify-center transition-all duration-200 backdrop-blur-sm"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-[#0491AD]/60 text-white/60 hover:text-white text-2xl flex items-center justify-center transition-all duration-200 backdrop-blur-sm"
           >
             ›
           </button>
@@ -125,22 +125,27 @@ const ImageSlideshow = ({ slides }) => {
 
       {/* Caption + dot indicators */}
       <div className="mt-4 flex flex-col items-center gap-2.5">
-        <p className="font-quicksand text-white/40 text-xs uppercase tracking-widest text-center">
+        <p className="font-quicksand text-white/60 text-xs uppercase tracking-widest text-center">
           {caption}
         </p>
         {total > 1 && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {slides.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`rounded-full transition-all duration-300 ${
-                  i === current
-                    ? "w-5 h-1.5 bg-[#49C1D2]"
-                    : "w-1.5 h-1.5 bg-white/20 hover:bg-white/40"
-                }`}
-              />
+                aria-current={i === current}
+                className="group flex items-center justify-center min-w-[24px] h-8 px-1"
+              >
+                <span
+                  className={`block rounded-full transition-all duration-300 ${
+                    i === current
+                      ? "w-5 h-1.5 bg-[#49C1D2]"
+                      : "w-1.5 h-1.5 bg-white/30 group-hover:bg-white/50"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}
@@ -152,7 +157,7 @@ const ImageSlideshow = ({ slides }) => {
 
 const SpecCard = ({ label, value }) => (
   <div className="bg-[#062a35] border border-[#49C1D2]/15 rounded-xl p-4">
-    <p className="font-quicksand text-white/40 text-xs uppercase tracking-wide">{label}</p>
+    <p className="font-quicksand text-white/60 text-xs uppercase tracking-wide">{label}</p>
     <p className="font-quicksand text-white text-sm font-bold mt-1">{value}</p>
   </div>
 );
@@ -513,10 +518,10 @@ const SubsystemsUUV = () => {
               aria-label={label}
               onClick={() => setActiveTab(id)}
               className={[
-                "flex-1 py-4 font-quicksand text-sm uppercase tracking-widest transition-all duration-200",
+                "flex-1 px-2 py-4 font-quicksand text-xs sm:text-sm uppercase tracking-wide sm:tracking-widest transition-all duration-200",
                 activeTab === id
                   ? "text-[#E4D321] border-b-2 border-[#E4D321] bg-[#49C1D2]/5"
-                  : "text-white/40 hover:text-white/70",
+                  : "text-white/60 hover:text-white/80",
               ].join(" ")}
             >
               {label}
@@ -538,7 +543,7 @@ const SubsystemsUUV = () => {
               "flex-1 py-4 font-quicksand text-sm uppercase tracking-widest transition-all duration-200",
               activeTab === id
                 ? "text-[#E4D321] border-b-2 border-[#E4D321] bg-[#49C1D2]/5"
-                : "text-white/40 hover:text-white/70",
+                : "text-white/60 hover:text-white/80",
             ].join(" ")}
           >
             {label}

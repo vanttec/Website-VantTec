@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 
 const PDF_PATH = "/sub/RS26_TDR_Tec_de_Monterrey.pdf";
 
@@ -18,7 +18,7 @@ const OptionsDropdown = ({ onClose }) => (
       <span className="text-[#49C1D2] text-base">&#8599;</span>
       <div>
         <p className="font-urbanist text-white text-sm font-bold">View Online</p>
-        <p className="font-urbanist text-white/40 text-xs mt-0.5">Opens in a new tab</p>
+        <p className="font-urbanist text-white/70 text-xs mt-0.5">Opens in a new tab</p>
       </div>
     </a>
 
@@ -33,7 +33,7 @@ const OptionsDropdown = ({ onClose }) => (
       <span className="text-[#F0900D] text-base">&#8595;</span>
       <div>
         <p className="font-urbanist text-white text-sm font-bold">Download PDF</p>
-        <p className="font-urbanist text-white/40 text-xs mt-0.5">Saves to your device</p>
+        <p className="font-urbanist text-white/70 text-xs mt-0.5">Saves to your device</p>
       </div>
     </a>
   </div>
@@ -41,6 +41,19 @@ const OptionsDropdown = ({ onClose }) => (
 
 const TDRDownloadUUV = () => {
   const [open, setOpen] = useState(false);
+
+  // close the menu with Escape or a tap anywhere outside it
+  useEffect(() => {
+    if (!open) return undefined;
+    const handleKey = (e) => e.key === "Escape" && setOpen(false);
+    const handlePointer = (e) => !e.target.closest("[data-tdr-menu]") && setOpen(false);
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("pointerdown", handlePointer);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", handlePointer);
+    };
+  }, [open]);
 
   return (
     <section className="relative w-full py-20 md:py-32 bg-[#0491AD] overflow-hidden">
@@ -60,16 +73,15 @@ const TDRDownloadUUV = () => {
             <p className="font-urbanist text-white/60 text-sm mt-3">
               Full vehicle design, testing strategy, and system architecture
             </p>
-            <p className="font-urbanist text-white/40 text-xs mt-1">
+            <p className="font-urbanist text-white/70 text-xs mt-1">
               RoboSub 2026 — VantTec, Tecnológico de Monterrey
             </p>
           </div>
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex flex-col items-center" data-tdr-menu>
             <button
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
-              aria-label="Open TDR options"
-              className="bg-[#F0900D] hover:bg-[#F86515] text-white font-urbanist font-bold text-sm uppercase tracking-widest px-10 py-4 rounded-full transition-colors duration-200"
+                            className="bg-[#F0900D] hover:bg-[#F86515] text-white font-urbanist font-bold text-sm uppercase tracking-widest px-10 py-4 rounded-full transition-colors duration-200"
             >
               {open ? "Close" : "Access TDR"}
             </button>
@@ -93,12 +105,11 @@ const TDRDownloadUUV = () => {
               RoboSub 2026 — VantTec, Tecnológico de Monterrey
             </p>
           </div>
-          <div className="relative flex-shrink-0">
+          <div className="relative flex-shrink-0" data-tdr-menu>
             <button
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
-              aria-label="Open TDR options"
-              className="bg-[#F0900D] hover:bg-[#F86515] text-white font-urbanist font-bold text-sm uppercase tracking-widest px-10 py-5 rounded-full transition-colors duration-200 whitespace-nowrap"
+                            className="bg-[#F0900D] hover:bg-[#F86515] text-white font-urbanist font-bold text-sm uppercase tracking-widest px-10 py-5 rounded-full transition-colors duration-200 whitespace-nowrap"
             >
               {open ? "Close" : "Access TDR"}
             </button>
