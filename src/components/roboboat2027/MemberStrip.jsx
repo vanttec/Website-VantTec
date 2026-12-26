@@ -54,15 +54,12 @@ const MemberStrip = ({ members, teamPhoto }) => {
         </div>
       </div>
 
-      {/* The slip at the top centre is where the route ends */}
-      <div data-route="dock" className="route-slip">
-        <MediaSlot
-          label={teamPhoto.label}
-          src={teamPhoto.src}
-          alt={teamPhoto.alt}
-          ratio="aspect-[4/3] md:aspect-[16/6]"
-        />
-      </div>
+      <MediaSlot
+        label={teamPhoto.label}
+        src={teamPhoto.src}
+        alt={teamPhoto.alt}
+        ratio="aspect-[4/3] md:aspect-[16/6]"
+      />
 
       {members.length ? (
         <div

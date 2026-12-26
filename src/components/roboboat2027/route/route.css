@@ -25,15 +25,6 @@
 /* A card lights up while the boat passes it */
 .rb27 .route-near { border-color: var(--color-data); }
 
-/* Dock: a slip cut into the top of the team photo */
-.rb27 .route-slip {
-  --slip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 190' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V140A50 50 0 0 1 0 140Z'/%3E%3C/svg%3E");
-  -webkit-mask: var(--slip) top center / var(--route-channel) calc(1.9 * var(--route-channel)) no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: var(--slip) top center / var(--route-channel) calc(1.9 * var(--route-channel)) no-repeat, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
 /* The hero stripe comes from below the screen, so its lower end fades out */
 .rb27 .route-scene {
   -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);

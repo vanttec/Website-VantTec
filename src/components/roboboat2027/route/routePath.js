@@ -64,7 +64,7 @@ const slalom = (cards, from, to, half) => {
  * Waypoints of the whole route. `f` is the height on screen (0 top, 1 bottom)
  * where the boat should be when it reaches that point.
  */
-export const routeWaypoints = ({ width, channel, content, title, fleet, sections, dock }) => {
+export const routeWaypoints = ({ width, channel, content, title, fleet, sections, team, contact }) => {
   const half = channel / 2;
   const laneL = content.left - half;
   const laneR = content.right + half;
@@ -108,12 +108,14 @@ export const routeWaypoints = ({ width, channel, content, title, fleet, sections
     if (n < sections.length - 1) add(out, lane, rowBottom + channel, 0.42);
   });
 
-  // Across to the centre and into the slip
-  const x = (dock.left + dock.right) / 2;
-  const turnY = dock.sectionTop - channel * 0.75;
-  add(out, lane, turnY, 0.54);
-  add(out, x, turnY, 0.34);
-  add(out, x, dock.top + channel * 1.2, 0.42);
+  // Down the side lane past the team and sponsors, then across to the centre
+  // above Contact Us and into it, where the route evaporates
+  const x = width / 2;
+  const turnY = contact.top - channel * 0.75;
+  add(out, lane, team.top, 0.5);
+  add(out, lane, turnY, 0.7);
+  add(out, x, turnY, 0.55);
+  add(out, x, contact.end, 0.3);
   return out;
 };
 
