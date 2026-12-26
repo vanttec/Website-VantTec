@@ -55,7 +55,8 @@ const Navbar = ({ background, backgroundStyle }) => {
           </p>
         </Link>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
+        {/* Full links from lg (1024px): below that they don't fit in one row */}
+        <ul className="list-none hidden lg:flex flex-row gap-10">
           {navLinks.map((nav) => (
             <li
               key={nav.id}
@@ -96,7 +97,7 @@ const Navbar = ({ background, backgroundStyle }) => {
           </li>
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
+        <div className="lg:hidden flex flex-1 justify-end items-center">
           <img
             src={toggle ? close : menu}
             alt="menu"
@@ -171,4 +172,4 @@ const Navbar = ({ background, backgroundStyle }) => {
   );
 };
 
-export default Navbar;
+export default Navbar;

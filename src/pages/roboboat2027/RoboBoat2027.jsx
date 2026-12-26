@@ -9,6 +9,8 @@ import FleetCard from '../../components/roboboat2027/FleetCard';
 import AreaCard from '../../components/roboboat2027/AreaCard';
 import MemberStrip from '../../components/roboboat2027/MemberStrip';
 import LogoGrid from '../../components/roboboat2027/LogoGrid';
+import HistoryDesigns from '../../components/roboboat2027/history/HistoryDesigns';
+import { ScrollMemory } from '../../components/roboboat2027/useScrollMemory';
 import RouteHero from '../../components/roboboat2027/route/RouteHero';
 import RouteLine from '../../components/roboboat2027/route/RouteLine';
 
@@ -40,6 +42,7 @@ const BoatSection = ({ boat }) => (
       ratio="aspect-[16/7]"
     />
 
+    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
     {/* Gaps are one channel wide, so the route fits between the cards */}
     <div data-route="areas" className="route-gap grid grid-cols-2 xl:grid-cols-4 md:pt-6 xl:pt-12">
       {AREA_IDS.map((id) => (
@@ -54,6 +57,11 @@ const BoatSection = ({ boat }) => (
   </Enter>
 );
 
+const RoboBoat2027 = () => (
+  <div className="rb27 min-h-screen">
+    {/* Top when arriving from a link; last position when coming back */}
+    <ScrollMemory />
+    <Navbar />
 const RoboBoat2027 = () => {
   const rootRef = useRef(null);
 
@@ -63,6 +71,21 @@ const RoboBoat2027 = () => {
       <RouteLine rootRef={rootRef} />
       <RouteHero />
 
+      {/* Hero */}
+      <Enter className="mt-8 h-auto aspect-[4/5] md:aspect-auto md:h-[600px] rounded-lg overflow-hidden relative">
+        <MediaSlot
+          label="Both boats on the water"
+          ratio="absolute inset-0 w-full h-full"
+          rounded="rounded-none"
+        />
+        {/* Scrim: the only gradient in the system (guide §7) */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0F2240]/80 to-transparent"
+        />
+        <div className="absolute left-5 right-5 bottom-8 md:left-14 md:right-14 md:bottom-13 flex flex-col gap-5">
+          <h2 className="font-display text-[34px] leading-[38px] min-[360px]:text-[40px] min-[360px]:leading-[44px] md:text-[72px] md:leading-[74px] font-bold text-text max-w-[900px]">
+            Two boats, one autonomous mission.
       <Container className="route-lanes relative z-[1]">
         {/* Meet the fleet */}
         <Enter className="pt-18 md:pt-24 flex flex-col gap-10">
@@ -83,6 +106,29 @@ const RoboBoat2027 = () => {
           </div>
         ))}
 
+      {/* RoboBoat history: design options A–C (history/HistoryDesigns.jsx) */}
+      <Enter as="section" id="history" className="pt-18 md:pt-32 flex flex-col gap-8 md:gap-12">
+        {/* Section header (guide §10.1): eyebrow with the yellow line, h2, intro */}
+        <header className="flex flex-col gap-3 md:gap-4 max-w-prose">
+          <p className="font-mono text-[11px] md:text-eyebrow uppercase tracking-[.14em] text-muted inline-flex items-center gap-3">
+            <span className="w-6 h-0.5 bg-accent" aria-hidden="true" />
+            History
+          </p>
+          <h2 className="font-display text-m-h2 md:text-h2 text-text">Our RoboBoat history</h2>
+          <p className="text-m-body-lg md:text-body-lg text-text-2">
+            Every season since 2017, with the boat we raced and its design report.
+          </p>
+        </header>
+        <HistoryDesigns />
+      </Enter>
+
+      {/* Team */}
+      <Enter className="pt-18 md:pt-32">
+        <MemberStrip
+          members={team}
+          teamPhoto={{ label: 'Team photo', alt: 'VantTEC RoboBoat 2027 team' }}
+        />
+      </Enter>
         {/* Team: extra room above, where the route turns to the dock */}
         <Enter className="pt-32 md:pt-48 xl:pt-56">
           <MemberStrip

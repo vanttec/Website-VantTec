@@ -92,7 +92,7 @@ export const Badge = ({ variant = 'neutral', icon: Icon, children, className = '
   };
   return (
     <span
-      className={`font-mono text-[11px] tracking-[.1em] uppercase px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 whitespace-nowrap ${variants[variant]} ${className}`}
+      className={`font-mono text-[11px] tracking-[.1em] uppercase px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 max-w-full whitespace-normal sm:whitespace-nowrap ${variants[variant]} ${className}`}
     >
       {Icon && <Icon size={12} strokeWidth={1.75} aria-hidden="true" />}
       {children}
@@ -107,7 +107,8 @@ export const StatBlock = ({ value, unit, prefix, label, unofficial }) => {
   }
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-baseline gap-1.5">
+      {/* flex-wrap: on narrow phones the unit drops under a long number instead of overflowing */}
+      <div className="flex flex-wrap items-baseline gap-x-1.5">
         {prefix && <span className="font-mono text-data text-m-body md:text-body">{prefix}</span>}
         <span className="font-sans text-m-stat md:text-stat tabular-nums text-text">{value}</span>
         {unit && <span className="font-mono text-data text-m-body md:text-body">{unit}</span>}
