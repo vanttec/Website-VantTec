@@ -47,7 +47,7 @@ const AboutCIMA = () => (
         </p>
       </div>
       <div className="w-full md:w-1/2 flex items-center justify-center mt-6 md:mt-0">
-        <div className="w-3/4 md:w-1/2 bg-gray-100 rounded-md flex items-center justify-center">
+        <div className="w-3/4 md:w-1/2 bg-gray-100 rounded-[6px] flex items-center justify-center">
           <img src={gyoImg} alt="Logo" className="max-w-full max-h-full object-contain" />
         </div>
       </div>

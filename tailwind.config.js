@@ -10,6 +10,23 @@ const config = {
   theme: {
     extend: {
       colors: {
+        // RoboBoat 2027 (Theme C) — see docs/roboboat-2027/
+        bg: 'var(--color-bg)',
+        surface: 'var(--color-surface)',
+        'surface-raised': 'var(--color-surface-raised)',
+        glass: 'var(--color-glass)',
+        border: 'var(--color-border)',
+        'border-strong': 'var(--color-border-strong)',
+        text: 'var(--color-text)',
+        'text-2': 'var(--color-text-2)',
+        muted: 'var(--color-muted)',
+        accent: 'var(--color-accent)',
+        'accent-ink': 'var(--color-accent-ink)',
+        focus: 'var(--color-focus)',
+        data: 'var(--color-data)',
+        success: 'var(--color-success)',
+        pending: 'var(--color-pending)',
+        error: 'var(--color-error)',
         primary: "#050816",
         secondary: "#aaa6c3",
         tertiary: "#151030",
@@ -29,6 +46,7 @@ const config = {
       },
       boxShadow: {
         card: "0px 35px 120px -15px #211e35",
+        float: "0 12px 32px rgb(6 18 40 / .40)",
       },
       screens: {
         xs: "450px",
@@ -45,7 +63,44 @@ const config = {
         urbanist:     ['Urbanist', 'sans-serif'],
         leagueSpartan:['League Spartan', 'sans-serif'],
         inter:        ['Inter', 'sans-serif'],
-      }
+        // RoboBoat 2027 (Theme C)
+        display:      ['Quicksand', 'Nunito', 'system-ui', 'sans-serif'],
+        mono:         ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'monospace'],
+      },
+
+      // ── RoboBoat 2027 design tokens (Theme C · Navy & Buoy Yellow) ──
+      // Values resolve from CSS vars defined under .rb27 in index.css, so these
+      // utilities only render Theme C inside the RoboBoat pages. See
+      // docs/roboboat-2027/ for the design guide these names come from.
+      fontSize: {
+        display: ['96px', { lineHeight: '92px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        h1: ['64px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        h2: ['48px', { lineHeight: '52px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        h3: ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        h4: ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['20px', '32px'],
+        body: ['17px', '28px'],
+        small: ['15px', '24px'],
+        caption: ['13px', { lineHeight: '20px', fontWeight: '600' }],
+        eyebrow: ['12px', { lineHeight: '16px', letterSpacing: '0.14em', fontWeight: '500' }],
+        stat: ['72px', { lineHeight: '72px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'm-display': ['48px', '50px'],
+        'm-h1': ['40px', '44px'],
+        'm-h2': ['32px', '36px'],
+        'm-h3': ['24px', '30px'],
+        'm-h4': ['19px', '26px'],
+        'm-body-lg': ['18px', '28px'],
+        'm-body': ['16px', '26px'],
+        'm-small': ['14px', '22px'],
+        'm-stat': ['48px', '48px'],
+      },
+      spacing: { 18: '72px' },
+      maxWidth: { content: '1280px', prose: '720px' },
+      // Existing call sites were pinned to literal values before this override,
+      // so the rest of the site keeps Tailwind's original 2/6/8px radii.
+      borderRadius: { sm: '8px', md: '16px', lg: '24px' },
+      transitionTimingFunction: { sea: 'cubic-bezier(.22,.8,.24,1)' },
+      transitionDuration: { hover: '180ms', expand: '320ms', enter: '520ms' },
     },
   },
   darkMode: "class",

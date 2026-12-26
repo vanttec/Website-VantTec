@@ -236,3 +236,93 @@
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
+/* ─────────────────────────────────────────────────────────────────────────
+   RoboBoat 2027 — Theme C (Navy & Buoy Yellow)
+   Scoped to .rb27 on purpose: the tokens only exist inside the RoboBoat
+   pages, so the rest of vanttec.com keeps its own look untouched.
+   Source of truth: docs/roboboat-2027/RBWeb2027-Design-Guide.md
+   ───────────────────────────────────────────────────────────────────────── */
+.rb27 {
+  --color-bg: #1B3A63;
+  --color-surface: #23467A;
+  --color-surface-raised: #2B528C;
+  --color-glass: rgb(184 205 233 / .12);
+  --color-border: #3A5F94;
+  --color-border-strong: #6E8DBA;
+  --color-text: #FFFFFF;
+  --color-text-2: #D2DDEE;
+  --color-muted: #B3C3DC;
+  --color-accent: #FFD23F;
+  --color-accent-ink: #1B3A63;
+  --color-focus: #FFD23F;
+  --color-data: #8FD8FF;
+  --color-success: #8DEBB4;
+  --color-pending: #FFB27A;
+  --color-error: #FFB0A8;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+/* Light "foam" sections. Scoped under .rb27 so daisyUI's own [data-theme]
+   handling never reaches the rest of the site. */
+.rb27 [data-theme="light"] {
+  --color-bg: #EEF2F8;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #E2E8F2;
+  --color-glass: rgb(255 255 255 / .60);
+  --color-border: #CFD9E8;
+  --color-border-strong: #94A6C2;
+  --color-text: #0F2240;
+  --color-text-2: #3E5677;
+  --color-muted: #526887;
+  --color-accent: #FFD23F;
+  --color-accent-ink: #1B3A63;
+  --color-focus: #1F5FA8;
+  --color-data: #1F5FA8;
+  --color-success: #11744A;
+  --color-pending: #9A4A0E;
+  --color-error: #B4232B;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: light;
+}
+
+/* Pending slot: content the boat team hasn't sent yet. Never a gray box. */
+.rb27 .pending-hatch {
+  background: repeating-linear-gradient(135deg,
+    color-mix(in srgb, var(--color-pending) 12%, transparent) 0 10px,
+    transparent 10px 20px);
+  border: 1px dashed color-mix(in srgb, var(--color-pending) 60%, transparent);
+}
+
+/* Enter pattern — toggle .is-in with IntersectionObserver (threshold .2, once) */
+.rb27 .enter {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms cubic-bezier(.22, .8, .24, 1),
+              transform 520ms cubic-bezier(.22, .8, .24, 1);
+}
+.rb27 .enter.is-in { opacity: 1; transform: none; }
+
+/* Hide the scrollbar on swipe rows without killing keyboard/touch scrolling */
+.rb27 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.rb27 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rb27 .enter { opacity: 1; transform: none; transition-duration: 150ms; }
+  .rb27 *, .rb27 *::before, .rb27 *::after {
+    transition-duration: 150ms !important;
+    animation: none !important;
+  }
+}
+
+/* Tab / area swap: 200ms fade only (guide §6). Separate from .enter, which is
+   scroll-triggered — a swapped-in panel must be visible immediately. */
+.rb27 .swap-in { animation: rb27-fade 200ms cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes rb27-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rb27 .swap-in { animation-duration: 150ms; }
+}

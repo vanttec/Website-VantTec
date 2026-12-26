@@ -26,7 +26,7 @@ const TestimonialCard = ({ id, name, role, text, img, cards, setCards }) => {
 
   return (
     <motion.div 
-      className="w-[300px] h-[450px] p-[1.5px] rounded-lg bg-gradient-to-r 
+      className="w-[300px] h-[450px] p-[1.5px] rounded-[8px] bg-gradient-to-r 
       from-blue-500 via-indigo-500 to-cyan-500 shadow-card"
       whileDrag={{ scale: 1.1 }}
       drag="x"
@@ -43,7 +43,7 @@ const TestimonialCard = ({ id, name, role, text, img, cards, setCards }) => {
       animate={{scale: isFront ? 1: 0.98,}}
       onDragEnd={handleDragEnd}
     >
-      <div className="bg-gray-600 rounded-lg p-6 shadow-md flex flex-col items-center hover:cursor-grab origin-bottom active:cursor-grabbing w-full h-full">
+      <div className="bg-gray-600 rounded-[8px] p-6 shadow-md flex flex-col items-center hover:cursor-grab origin-bottom active:cursor-grabbing w-full h-full">
         <img src={img} alt={name} className="w-32 h-32 object-cover 
         rounded-full border border-gray-300" />
         <div className="p-6 text-center">

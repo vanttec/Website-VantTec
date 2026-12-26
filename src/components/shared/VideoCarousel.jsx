@@ -27,7 +27,7 @@ const VideoCarousel = ({ videos = [], width = "100%", height = "400px" }) => {
         src={videos[currentIndex].src}
         poster={videos[currentIndex].poster}
         controls
-        className="w-full h-full object-cover rounded-lg"
+        className="w-full h-full object-cover rounded-[8px]"
       />
 
       {/* Navigation Arrows */}
@@ -45,7 +45,7 @@ const VideoCarousel = ({ videos = [], width = "100%", height = "400px" }) => {
       </button>
 
       {/* Video Title */}
-      <div className="absolute bottom-5 left-5 text-white text-lg font-bold bg-black bg-opacity-50 px-4 py-2 rounded-md">
+      <div className="absolute bottom-5 left-5 text-white text-lg font-bold bg-black bg-opacity-50 px-4 py-2 rounded-[6px]">
         {videos[currentIndex].title}
       </div>
     </div>

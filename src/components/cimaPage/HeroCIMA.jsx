@@ -6,7 +6,7 @@ const HeroCIMA = () => (
         {/* Text block: on mobile this will overlay the image; on md+ it stays in its column */}
     <div className="z-10 absolute md:relative md:w-1/2 inset-0 md:inset-auto flex items-center justify-center md:block px-6 md:pl-24 py-12 md:py-16 text-center md:text-left">
             <div className="max-w-[1000px] w-full">
-                <div className="inline-block bg-white/80 md:bg-transparent rounded-md px-4 py-3 md:px-0 md:py-0">
+                <div className="inline-block bg-white/80 md:bg-transparent rounded-[6px] px-4 py-3 md:px-0 md:py-0">
                     <h1 className="text-4xl md:text-[56px] font-bold m-0 font-nunito text-gray-800 tracking-wide leading-tight">
                         C. I. M. A.
                     </h1>
