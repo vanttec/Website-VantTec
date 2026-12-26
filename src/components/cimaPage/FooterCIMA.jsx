@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 // Import assets so Vite bundles them into dist during build
 import fbIcon from '../../assets/icons/minimalistFB.png';
 import xIcon from '../../assets/icons/minimalistX.png';
@@ -21,12 +22,12 @@ const FooterCIMA = () => {
                     <div className="w-1/2 flex sm:flex-row flex-col">
                         <div className="w-1/2 sm:mt-0 mt-4">
                             <p className='font-bold text-lg'>Navigation</p>
-                            <div className='flex flex-col space-y-2'>
-                                <a href='#about'>About</a>
-                                <a href='#projects'>Projects</a>
-                                <a href='#research'>Research</a>
-                                <a href='#awards'>Awards</a>
-                                <a href='#sponsors'>Sponsors</a>
+                            <div className='flex flex-col'>
+                                <Link to='/#about' className='py-1.5'>About</Link>
+                                <Link to='/#projects' className='py-1.5'>Projects</Link>
+                                <Link to='/#research' className='py-1.5'>Research</Link>
+                                <Link to='/#awards' className='py-1.5'>Awards</Link>
+                                <Link to='/#sponsors' className='py-1.5'>Sponsors</Link>
                             </div>
                         </div>
                     </div>
