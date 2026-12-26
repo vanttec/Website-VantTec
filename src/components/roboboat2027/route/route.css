@@ -1,0 +1,41 @@
+/* Route line (hero + overview page). Loaded only by the route components. */
+.rb27 {
+  --color-route: #0165C5;
+  --color-route-plan: #CCEAFF;
+  --color-route-track: #21426F;
+  --color-route-shadow: #01072E;
+
+  /* One width drives everything: side lanes, card gaps, stripe and boat. */
+  --route-channel: 32px;
+}
+@media (min-width: 768px)  { .rb27 { --route-channel: 56px; } }
+@media (min-width: 1280px) { .rb27 { --route-channel: 80px; } }
+
+/* Side lanes: a channel of free space on both sides of the content */
+.rb27 .route-lanes {
+  max-width: calc(1280px + 2 * var(--route-channel));
+  padding-inline: var(--route-channel);
+}
+.rb27 .route-gap { gap: var(--route-channel); }
+
+.rb27 .route-track { stroke: var(--color-route-track); }
+.rb27 .route-plan { stroke: var(--color-route-plan); }
+.rb27 .route-done { stroke: var(--color-route); }
+
+/* A card lights up while the boat passes it */
+.rb27 .route-near { border-color: var(--color-data); }
+
+/* Dock: a slip cut into the top of the team photo */
+.rb27 .route-slip {
+  --slip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 190' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V140A50 50 0 0 1 0 140Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--slip) top center / var(--route-channel) calc(1.9 * var(--route-channel)) no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--slip) top center / var(--route-channel) calc(1.9 * var(--route-channel)) no-repeat, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* The hero stripe comes from below the screen, so its lower end fades out */
+.rb27 .route-scene {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);
+  mask-image: linear-gradient(to top, transparent, #000 22%);
+}
