@@ -30,3 +30,33 @@
   -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);
   mask-image: linear-gradient(to top, transparent, #000 22%);
 }
+
+/* Poster: the opening frame of the hero in plain images, shown until the 3D
+   scene is ready. Each image sits where the scene draws it. Same numbers as
+   FRAMING in course.js; 0.7071 and 0.3871 are the camera's 45° and 33°. */
+.rb27 .route-scene { container-type: size; }
+.rb27 .route-poster > * {
+  --zoom: calc(100cqw / 30);
+  --left: 57cqw;
+  --top: 66cqh;
+  position: absolute;
+  max-width: none;
+  width: calc(var(--w) * var(--zoom));
+  left: calc(var(--left) + (var(--x) + var(--z)) * 0.7071 * var(--zoom));
+  top: calc(var(--top) - (var(--x) - var(--z)) * 0.3871 * var(--zoom));
+  transform: translate(calc(var(--ax) * -100%), calc(var(--ay) * -100%));
+}
+@container (orientation: portrait) {
+  .rb27 .route-poster > * { --zoom: calc(100cqw / 16); --left: 38cqw; --top: 74cqh; }
+}
+
+/* The boat glides in 1.2 m along its heading once its image has loaded */
+.rb27 .route-arrive { opacity: 0; }
+.rb27 .route-arrive.is-loaded { opacity: 1; animation: route-arrive 1s cubic-bezier(.32,.699,.6,1); }
+@keyframes route-arrive {
+  from {
+    opacity: 0;
+    translate: calc(-1.2 * 0.7071 * var(--zoom)) calc(1.2 * 0.3871 * var(--zoom));
+  }
+  40% { opacity: 1; }
+}

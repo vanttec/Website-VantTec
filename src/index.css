@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Nunito';
-  src: url('./assets/fonts/Nunito-VariableFont_wght.ttf') format('truetype');
+  src: url('./assets/fonts/Nunito-latin.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: 'Quicksand';
-  src: url('./assets/fonts/Quicksand-VariableFont_wght.ttf') format('truetype');
+  src: url('./assets/fonts/Quicksand-latin.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
