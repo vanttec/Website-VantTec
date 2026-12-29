@@ -263,13 +263,38 @@ function paint(){
 }
 
 // Pins: HTML buttons projected from each part's top.
-pinsEl.innerHTML=live.map(p=>`<button class="pin" data-id="${p.id}" aria-pressed="false"><i></i><span>${p.label}</span></button>`).join('');
+pinsEl.innerHTML=live.map(p=>`<button class="pin" data-id="${p.id}" aria-pressed="false"><i></i><span>${p.label}</span><b class="lead" aria-hidden="true"></b></button>`).join('');
 const pinBtns=[...pinsEl.children];
 const v=new THREE.Vector3();
 function placePins(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  pinBtns.forEach((b,i)=>{v.copy(live[i].anchor).project(camera);
-    b.style.transform=`translate(${(v.x+1)/2*w-9}px,${(1-v.y)/2*h}px) translateY(-50%)`;b.style.visibility=v.z<1?'visible':'hidden'});
+  const w=canvas.clientWidth,h=canvas.clientHeight,pts=[];
+  pinBtns.forEach((b,i)=>{v.copy(live[i].anchor).project(camera);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;pts.push([x,y,v.z<1]);
+    b.style.transform=`translate(${x-9}px,${y}px) translateY(-50%)`;b.style.visibility=v.z<1?'visible':'hidden'});
+  declutter(pinBtns,pts);
+}
+
+// Labels never cover each other: each dot stays on its part, and a label that
+// would overlap one above it slides down, joined to its dot by a thin leader line.
+function declutter(btns,pts){
+  const items=[],dots=[];
+  btns.forEach((b,i)=>{const sp=b.children[1],ld=b.children[2];if(!sp||!ld)return;
+    if(!pts[i][2]||getComputedStyle(b).visibility==='hidden'){sp.style.translate='';ld.style.height='0px';return}
+    const wiring=b.parentElement.classList.contains('wiring'),r=wiring?5:10,[x,y]=pts[i];
+    // Other labels also steer clear of every visible dot.
+    const dot={own:b,y,dy:0,h:2*r,x0:x-r,x1:x+r};dots.push(dot);
+    if(!sp.offsetWidth){sp.style.translate='';ld.style.height='0px';return}
+    const left=wiring&&b.classList.contains('left'),sw=sp.offsetWidth,sh=sp.offsetHeight;
+    items.push({own:b,sp,ld,y,h:sh,x0:left?x-8-sw:x+12,x1:left?x-8:x+16+sw,dy:0})});
+  items.sort((a,b)=>a.y-b.y);
+  const placed=dots;
+  for(const it of items){
+    for(let n=0;n<items.length+dots.length;n++){let moved=false;
+      for(const p of placed){if(p.own===it.own||it.x1<p.x0-4||it.x0>p.x1+4)continue;const c=it.y+it.dy,pc=p.y+p.dy,need=(it.h+p.h)/2+3;
+        if(Math.abs(c-pc)<need){it.dy=pc+need-it.y;moved=true}}
+      if(!moved)break}
+    placed.push(it);
+    it.sp.style.translate=it.dy?`0 ${Math.round(it.dy)}px`:'';
+    it.ld.style.height=it.dy>4?`${Math.round(it.dy)}px`:'0px'}
 }
 
 // Wiring: thick cables with a flowing stripe, one colour per signal type. No pulse dots.
@@ -389,7 +414,7 @@ if(pcbGltf&&pst){
   new ResizeObserver(sz2).observe(pst);sz2();
   // KiCad mm → scene units: x and y on the board become X and Z.
   const hp=HOT.map(h=>new THREE.Vector3((h[1]-127.7)/1000*S,.04,(h[2]-95.1)/1000*S));
-  ppins.innerHTML=HOT.map((h,i)=>`<button class="pin" data-i="${i}" aria-pressed="false"><i></i><span>${h[3]}</span></button>`).join('');
+  ppins.innerHTML=HOT.map((h,i)=>`<button class="pin" data-i="${i}" aria-pressed="false"><i></i><span>${h[3]}</span><b class="lead" aria-hidden="true"></b></button>`).join('');
   const pb=[...ppins.children];let sel=-1;
   const show=i=>{sel=i;pb.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.classList.toggle('dim',i>=0&&j!==i)});
     pinfo.innerHTML=i<0?'<b>Tap a dot</b><span>Each one is a real part on the RevA board.</span>':`<b>${HOT[i][3]} <small>${HOT[i][0]}</small></b><span>${HOT[i][4]}</span>`};
@@ -397,7 +422,7 @@ if(pcbGltf&&pst){
   let pv=true;new IntersectionObserver(([en])=>pv=en.isIntersecting).observe(pst);
   const w=new THREE.Vector3();
   r2.setAnimationLoop(()=>{if(!pv||pst.dataset.view!=='3d')return;o2.update();r2.render(s2,c2);
-    const W=pc.clientWidth,H=pc.clientHeight;pb.forEach((b,i)=>{w.copy(hp[i]).project(c2);b.style.transform=`translate(${(w.x+1)/2*W-9}px,${(1-w.y)/2*H}px) translateY(-50%)`;b.style.visibility=w.z<1?'visible':'hidden'})});
+    const W=pc.clientWidth,H=pc.clientHeight,pp=[];pb.forEach((b,i)=>{w.copy(hp[i]).project(c2);const x=(w.x+1)/2*W,y=(1-w.y)/2*H;pp.push([x,y,w.z<1]);b.style.transform=`translate(${x-9}px,${y}px) translateY(-50%)`;b.style.visibility=w.z<1?'visible':'hidden'});declutter(pb,pp)});
   $('pcbviews').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;pst.dataset.view=b.dataset.v;$('pathkey').classList.toggle('on',b.dataset.v==='path');
     [...$('pcbviews').querySelectorAll('button[data-v]')].forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('pcbload').remove();

@@ -255,6 +255,12 @@
 .elx dialog img{width:100%;border-radius:12px;background:#fff;display:block}
 .elx dialog button{margin-top:10px;background:var(--accent);color:#1a1a1a;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
 
+/* Leader line from a dot to its label when the label slides down to avoid another one. */
+.elx .pin .lead{position:absolute;left:22px;top:50%;width:9px;height:0;border-left:1px solid rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.75);pointer-events:none}
+.elx .pin .lead[style*="height: 0px"]{display:none}
+.elx .pins.wiring .pin.wired .lead{left:17px}
+.elx .pins.wiring .pin.wired.left .lead{left:auto;right:17px;border-left:0;border-right:1px solid rgba(255,255,255,.75)}
+
 /* ---- Fitting the v4 preview inside the boat page ---- */
 /* Tailwind's preflight resets heading weight; the v4 headings are bold. */
 .elx h1,.elx h2,.elx h3{font-weight:700}
