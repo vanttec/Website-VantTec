@@ -4,11 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Billboard, useTexture } from "@react-three/drei";
 import { cubicBezier } from "framer-motion";
 import * as THREE from "three";
-import boatIso from "../../../assets/perception/boat-iso.webp";
-import greenBall from "../../../assets/perception/buoy-green-ball.webp";
-import redBall from "../../../assets/perception/buoy-red-ball.webp";
-import greenPole from "../../../assets/perception/buoy-green-pole.webp";
-import redPole from "../../../assets/perception/buoy-red-pole.webp";
+import { BOAT_SPRITE, BUOYS, FRAMING, HOLD_X } from "./course";
 
 // Hero scene of the RoboBoat 2027 page, adapted from Pedro's CourseScene on
 // feature/usv-perception-page. Same boat, buoys, scan and line, with two changes:
@@ -17,26 +13,19 @@ import redPole from "../../../assets/perception/buoy-red-pole.webp";
 // Local axes: +x forward along the line, +z starboard. Units are meters.
 
 const easeOut = cubicBezier(0.23, 1, 0.32, 1);
-// The curves of the Waymo Driver hero (its Lottie keyframes): the car's
-// glide in, and the draw and erase of its path.
-const easeEntry = cubicBezier(0.32, 0.699, 0.6, 1);
 const easeInOut = cubicBezier(0.76, 0, 0.24, 1);
 
-// Timeline in seconds, from the first rendered frame
+// Timeline in seconds, from the moment the scene replaces the poster. The boat
+// has already glided in by then (see .route-poster in route.css).
 const T = {
-  entry: 0,
-  entryDur: 1,
-  pulses: [0.375, 1.292],
+  pulses: [0.1, 1.017],
   pulseDur: 0.917,
-  draw: 1.8,
+  draw: 1.5,
   drawDur: 1.5,
-  drive: 3.7,
+  drive: 3.4,
   driveDur: 3,
-  end: 6.7,
+  end: 6.4,
 };
-const ENTRY_DISTANCE = 1.2;
-// Where the boat holds, past both gates
-const HOLD_X = 9;
 // Slow pull-away, long coast to the hold
 const easeDrive = cubicBezier(0.5, 0, 0.25, 1);
 // Scroll that sends the boat off screen, as a fraction of the scene height
@@ -91,23 +80,7 @@ const PATH_POINTS = [
   [40, 0],
 ].map(([x, z]) => new THREE.Vector3(x, 0, z));
 
-// The boat image: its width in meters, and the point of the image, as
-// fractions from its top left, that sits on the water at the boat's position.
-// The catamaran is flatter than the Waymo car, so it is a little wider to
-// cover about the same area on screen.
-const BOAT_SPRITE = { url: boatIso, width: 2.8, anchor: [0.48, 0.61] };
-
-// Only the buoys the boat has to pass: green to port, red to starboard.
-// The red pole stands far enough out that its top does not cover the line.
-const BALL = { width: 0.6, anchor: [0.5, 0.9] };
-const POLE = { width: 0.55, anchor: [0.5, 0.92] };
-const BUOYS = [
-  { ...BALL, url: greenBall, x: 2.6, z: -1.2 },
-  { ...BALL, url: redBall, x: 2.6, z: 1.2 },
-  { ...POLE, url: greenPole, x: 5.4, z: -1.6 },
-  { ...POLE, url: redPole, x: 5.4, z: 1.6 },
-];
-useTexture.preload([boatIso, greenBall, redBall, greenPole, redPole]);
+useTexture.preload([BOAT_SPRITE, ...BUOYS].map((sprite) => sprite.url));
 
 // The camera looks down at about 33 degrees from this offset to its target.
 const CAMERA_OFFSET = new THREE.Vector3(20, 18.5, 20);
@@ -160,7 +133,6 @@ function springStep(age, { omega, zeta }) {
 
 // Boat position on the straight part. `out` is the scroll-driven distance.
 const boatX = (t, out) =>
-  -ENTRY_DISTANCE * (1 - easeEntry(progress(t, T.entry, T.entryDur))) +
   HOLD_X * easeDrive(progress(t, T.drive, T.driveDur)) +
   out;
 
@@ -500,7 +472,7 @@ function visibleRange(camera) {
   return { uIn: Math.max(0, first), uOut: Math.min(1, last) };
 }
 
-const Course = ({ still }) => {
+const Course = ({ still, started, onReady }) => {
   const blob = useMemo(makeBlobTexture, []);
   const boatRef = useRef();
   const pulseUniforms = useRef();
@@ -510,6 +482,7 @@ const Course = ({ still }) => {
   const view = useRef({ uIn: 0, uOut: 1, exit: 20 });
   const clock = useRef(still ? T.end : 0);
   const out = useRef(0);
+  const frames = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const colors = useMemo(() => readColors(gl.domElement), [gl]);
 
@@ -517,8 +490,9 @@ const Course = ({ still }) => {
   // Portrait screens: 16 m across, boat lower, so the title keeps the top half.
   useEffect(() => {
     const portrait = size.width < size.height;
-    const zoom = size.width / (portrait ? 16 : 30);
-    const [fx, fy] = portrait ? [0.38, 0.74] : [0.57, 0.66];
+    const { meters, at } = portrait ? FRAMING.portrait : FRAMING.landscape;
+    const zoom = size.width / meters;
+    const [fx, fy] = at;
     const right = new THREE.Vector3(1, 0, -1).normalize();
     const up = new THREE.Vector3().crossVectors(right, CAMERA_OFFSET.clone().negate().normalize());
     const target = new THREE.Vector3()
@@ -541,6 +515,12 @@ const Course = ({ still }) => {
   const buoyDist = useMemo(() => BUOYS.map((b) => Math.hypot(b.x, b.z)), []);
 
   useFrame((_, delta) => {
+    // The first frame is on screen when the second one starts
+    frames.current += 1;
+    if (frames.current === 2) onReady();
+    if (still && frames.current < 2) invalidate();
+    if (!started && !still) return;
+
     const dt = Math.min(delta, 0.1);
     const { uIn, uOut, exit } = view.current;
 
@@ -629,8 +609,11 @@ const Course = ({ still }) => {
   );
 };
 
-/** playing: false stops the render loop. still: draws only the final frame. */
-const CourseScene = ({ playing, still }) => (
+/**
+ * playing: false stops the render loop. still: draws only the final frame.
+ * started: the intro clock runs. onReady: called once the first frame is up.
+ */
+const CourseScene = ({ playing, still, started, onReady }) => (
   <Canvas
     orthographic
     frameloop={still ? 'demand' : playing ? 'always' : 'never'}
@@ -640,7 +623,7 @@ const CourseScene = ({ playing, still }) => (
     aria-hidden="true"
   >
     <Suspense fallback={null}>
-      <Course still={still} />
+      <Course still={still} started={started} onReady={onReady} />
     </Suspense>
   </Canvas>
 );

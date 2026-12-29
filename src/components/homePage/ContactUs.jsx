@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import Barco from '../../assets/Barco.jpeg';
+import Barco from '../../assets/Barco-1920.webp';
 import TecLogo from '../../assets/tecLogo.png';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { contactEmail, socialLinks } from '../../constants';
@@ -34,9 +34,13 @@ const ContactUs = ({ fadeFrom = '#010521' }) => {
                 {/* Background photo — clipped 1px inside the section, so the zoomed layer can't
                     leak a light hairline past the edges */}
                 <div aria-hidden="true" className="absolute inset-px overflow-hidden">
-                    <motion.div
-                        className="absolute inset-0 bg-cover bg-center will-change-transform"
-                        style={{ backgroundImage: `url(${Barco})`, scale: bgScale }}
+                    <motion.img
+                        src={Barco}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
+                        style={{ scale: bgScale }}
                     />
                 </div>
 
@@ -118,7 +122,7 @@ const ContactUs = ({ fadeFrom = '#010521' }) => {
                     </div>
 
                     {/* Tec Logo */}
-                    <img src={TecLogo} alt="Tec de Monterrey" className="h-12 md:h-16" />
+                    <img src={TecLogo} alt="Tec de Monterrey" loading="lazy" className="h-12 md:h-16" />
                 </motion.div>
             </motion.section>
         </MotionConfig>

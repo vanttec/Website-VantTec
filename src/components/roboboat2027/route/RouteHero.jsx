@@ -1,14 +1,15 @@
-import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 import { hero } from '../../../content/roboboat2027/hero';
 import { Container } from '../primitives';
+import { BOAT_SPRITE, BUOYS, HOLD_X } from './course';
 import './route.css';
 
-// three.js loads after the title is on screen
+// three.js is heavy, so the title and the poster show first
 const CourseScene = lazy(() => import('./CourseScene'));
 
-/** Without WebGL the hero keeps its title and drops the scene. */
+/** Without WebGL the hero keeps its title and the poster. */
 class SceneBoundary extends Component {
   state = { failed: false };
 
@@ -21,11 +22,50 @@ class SceneBoundary extends Component {
   }
 }
 
+const place = ({ x, z, width, anchor }) => ({
+  '--x': x,
+  '--z': z,
+  '--w': width,
+  '--ax': anchor[0],
+  '--ay': anchor[1],
+});
+
+/**
+ * The opening frame as plain images. onArrive: the boat has glided in.
+ * gone: hides it once the scene on top has faded in.
+ */
+const Poster = ({ still, gone, loaded, onLoad, onArrive }) => (
+  <div
+    className={`route-poster absolute inset-0 ${gone ? 'opacity-0 transition-opacity duration-0 delay-300' : ''}`}
+    aria-hidden="true"
+  >
+    {BUOYS.map((buoy) => (
+      <img key={buoy.url} src={buoy.url} alt="" style={place(buoy)} />
+    ))}
+    <img
+      src={BOAT_SPRITE.url}
+      alt=""
+      className={`route-arrive ${loaded ? 'is-loaded' : ''}`}
+      style={place({ ...BOAT_SPRITE, x: still ? HOLD_X : 0, z: 0 })}
+      onLoad={onLoad}
+      onError={onLoad}
+      onAnimationEnd={onArrive}
+    />
+  </div>
+);
+
 /** Overview hero: the boat scans the gates and drives through them. */
 const RouteHero = () => {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const [inView, setInView] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [arrived, setArrived] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+
+  // The scene takes over once it has drawn a frame and the boat has arrived
+  const live = ready && (arrived || reduce);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
@@ -36,11 +76,21 @@ const RouteHero = () => {
   return (
     <section ref={ref} className="relative z-[1] h-[100svh] min-h-[560px] overflow-hidden">
       <div className="route-scene absolute inset-0">
-        <SceneBoundary>
-          <Suspense fallback={null}>
-            <CourseScene playing={inView} still={reduce} />
-          </Suspense>
-        </SceneBoundary>
+        <Poster
+          still={reduce}
+          gone={live}
+          loaded={loaded}
+          onLoad={() => setLoaded(true)}
+          onArrive={() => setArrived(true)}
+        />
+        {/* The boat image downloads first, then the 3D code */}
+        <div className={`absolute inset-0 transition-opacity duration-300 ${live ? 'opacity-100' : 'opacity-0'}`}>
+          <SceneBoundary>
+            <Suspense fallback={null}>
+              {loaded && <CourseScene playing={inView} still={reduce} started={live} onReady={onReady} />}
+            </Suspense>
+          </SceneBoundary>
+        </div>
       </div>
 
       <Container className="route-lanes relative h-full flex flex-col justify-between pt-28 pb-6 md:pt-36 md:pb-10 pointer-events-none">
