@@ -1,7 +1,13 @@
 # VantTEC · RoboBoat 2027 Boat Page — Build Spec
 
+> **Status (Dec 2026):** this is the original spec. The site is not Next.js: it is Vite + React + React Router with `HashRouter`, in plain JavaScript.
+> - URLs start with `/#/roboboat-2027`. Pages: `src/pages/roboboat2027/`. Components: `src/components/roboboat2027/`. Data: `src/content/roboboat2027/*.js`.
+> - Ignore the file structure in §8, `router.replace` and `notFound()`.
+> - The hero, the History section, the Timeline tab and the end of page 1 changed after this spec. For those, the code is right.
+> - Visual rules: `DESIGN-GUIDE.md`, in this folder.
+
 > **What this is:** the spec for turning the canvas blueprint into code. It covers pages, routes, layout, components, interactions and data.
-> **Visual rules** (colors, type, spacing, states): see `VantTEC-Boat-Page-Design-Guide-Theme-C.md`. This file only repeats the tokens you need to start.
+> **Visual rules** (colors, type, spacing, states): see `DESIGN-GUIDE.md`. This file only repeats the tokens you need to start.
 > **Canvas:** https://claude.ai/artifact/DM5jcXovhzh25qVEZtG4r9 → page "Boat page blueprint"
 > **Stack:** Next.js (App Router) + Tailwind · **Theme:** C · Navy & Buoy Yellow · **Copy:** English
 
