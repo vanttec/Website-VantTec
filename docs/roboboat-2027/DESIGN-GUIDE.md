@@ -1,5 +1,9 @@
 # VantTEC Boat Page — Design Guide (RoboBoat 2027)
 
+> **Status (Dec 2026):** the visual rules apply. The setup in §12 does not: the site is Vite + React, not Next.js.
+> - Tokens are in `src/index.css`, scoped to `.rb27`. The Tailwind names are in the shared `tailwind.config.js`. Don't paste §12 over them.
+> - `<Section>`, `SectionNav` and `MediaGallery` were not built as shared components. Look in `src/components/roboboat2027/` first.
+
 > **Read this before you build your section.** Five people build separately, and the result has to look like one page. If you can't build your section with what's here, don't improvise. Ask Danny and we'll add it here first.
 
 **Theme:** C · Navy & Buoy Yellow · **Stack:** Next.js + Tailwind · **Copy language:** English
